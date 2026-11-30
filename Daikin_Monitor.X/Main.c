@@ -85,7 +85,7 @@ void main(void) {
     Uart_Init(UART_BAUD);  //Configura EUSART + RCIP/TXIP en alta prioridad
     INTCONbits.GIE = 1;    //GIEH: habilita alta prioridad
     INTCONbits.PEIE = 1;   //GIEL: habilita baja prioridad
-    State_Proceso = 2;
+    State_Proceso = 1;
 
     Uart_WriteLine("Daikin Monitor listo");
     Uart_WriteString("Baud real: ");
@@ -93,7 +93,7 @@ void main(void) {
     Uart_WriteString("  error: ");
     Uart_WriteInt(Uart_GetBaudError());
     Uart_WriteLine(" /1000");
-    
+    Relay_Init();
     while (1) {
         Display_Print();
         Clock_System();
@@ -107,6 +107,13 @@ void main(void) {
             Uart_WriteString("): ");
             Uart_WriteBuffer(Rx_Comando, Rx_Largo);
             Uart_WriteLine("");
+        }
+        
+        if(Rele_Test_Tiempo >= 2){
+            if(Rele_paso == 0b11111111) Rele_paso = 0;
+            Rele_paso = (Rele_paso << 1) | 1;
+            Set_Port_Rele(Rele_paso);
+            Rele_Test_Tiempo = 0;
         }
         CLRWDT();
     }

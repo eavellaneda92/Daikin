@@ -1,7 +1,7 @@
 ### HEXMate logfile and output summary ###
 
 ### Command-line arguments ###
- C:\Users\LENOVO\AppData\Local\Temp\xcDs84k.3\driver_tmp_3.o
+ C:\Users\LENOVO\AppData\Local\Temp\xcAs2fg.\driver_tmp_3.o
  -Odist/default/production\Daikin_Monitor.X.production.hex
  -logfile=dist/default/production\Daikin_Monitor.X.production.hxl
  -addressing=1
@@ -9,23 +9,23 @@
 
 ### Memory Usage ###
  Input file ranges:
-  0h - 3h		(C:\Users\LENOVO\AppData\Local\Temp\xcDs84k.3\driver_tmp_3.o)
-  8h - Dh		(C:\Users\LENOVO\AppData\Local\Temp\xcDs84k.3\driver_tmp_3.o)
-  18h - 61h		(C:\Users\LENOVO\AppData\Local\Temp\xcDs84k.3\driver_tmp_3.o)
-  600h - 64Ch		(C:\Users\LENOVO\AppData\Local\Temp\xcDs84k.3\driver_tmp_3.o)
-  64Eh - 2001h		(C:\Users\LENOVO\AppData\Local\Temp\xcDs84k.3\driver_tmp_3.o)
-  300000h - 30000Dh		(C:\Users\LENOVO\AppData\Local\Temp\xcDs84k.3\driver_tmp_3.o)
+  0h - 3h		(C:\Users\LENOVO\AppData\Local\Temp\xcAs2fg.\driver_tmp_3.o)
+  8h - Dh		(C:\Users\LENOVO\AppData\Local\Temp\xcAs2fg.\driver_tmp_3.o)
+  18h - 61h		(C:\Users\LENOVO\AppData\Local\Temp\xcAs2fg.\driver_tmp_3.o)
+  600h - 64Ch		(C:\Users\LENOVO\AppData\Local\Temp\xcAs2fg.\driver_tmp_3.o)
+  64Eh - 2141h		(C:\Users\LENOVO\AppData\Local\Temp\xcAs2fg.\driver_tmp_3.o)
+  300000h - 30000Dh		(C:\Users\LENOVO\AppData\Local\Temp\xcAs2fg.\driver_tmp_3.o)
  Unused ranges:
   4h - 7h
   Eh - 17h
   62h - 5FFh
   64Dh - 64Dh
-  2002h - 2FFFFFh
+  2142h - 2FFFFFh
 
 ### Hex Memory Map ###
  Legend:
   -- = Unused memory
-  H1 = Input file             (C:\Users\LENOVO\AppData\Local\Temp\xcDs84k.3\driver_tmp_3.o)
+  H1 = Input file             (C:\Users\LENOVO\AppData\Local\Temp\xcAs2fg.\driver_tmp_3.o)
 ----------------------------------------------------------
          | 00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F
 ----------------------------------------------------------
@@ -453,7 +453,27 @@
 00001FD0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
 00001FE0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
 00001FF0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
-00002000 | H1 H1 -- -- -- -- -- -- -- -- -- -- -- -- -- --
+00002000 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002010 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002020 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002030 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002040 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002050 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002060 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002070 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002080 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002090 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+000020A0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+000020B0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+000020C0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+000020D0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+000020E0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+000020F0 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002100 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002110 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002120 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002130 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1
+00002140 | H1 H1 -- -- -- -- -- -- -- -- -- -- -- -- -- --
 ----------------------------------------------------------
 00300000 | H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 H1 -- --
 00300010 | --

@@ -167,6 +167,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 "79
 [; ;./Uart.h: 79: int16_t Uart_GetBaudError(void);
 [v _Uart_GetBaudError `(s ~T0 @X0 0 ef ]
+"73 ./Control.h
+[; ;./Control.h: 73:     void Relay_Init(void);
+[v _Relay_Init `(v ~T0 @X0 0 ef ]
 "89 ./Display.h
 [; ;./Display.h: 89:     void Display_Print(void);
 [v _Display_Print `(v ~T0 @X0 0 ef ]
@@ -188,72 +191,53 @@ Version 4.0 HI-TECH Software Intermediate Code
 "86
 [; ;./Uart.h: 86: void Uart_WriteBuffer(const uint8_t *Datos, uint8_t Largo);
 [v _Uart_WriteBuffer `(v ~T0 @X0 0 ef2`*Cuc`uc ]
-"16 ./Config.h
+"74 ./Control.h
+[; ;./Control.h: 74:     void Set_Port_Rele(unsigned char Valor);
+[v _Set_Port_Rele `(v ~T0 @X0 0 ef1`uc ]
+"10 Main.c
 [p x OSC  =  HS          ]
-"17
-[p x FCMEN  =  OFF       ]
-"18
-[p x IESO  =  OFF        ]
-"21
-[p x PWRT  =  OFF        ]
-"22
+"11
+[p x FCMEN  =  ON        ]
+"12
+[p x IESO  =  ON         ]
+"15
+[p x PWRT  =  ON         ]
+"16
 [p x BOREN  =  SBORDIS   ]
-"23
-[p x BORV  =  3          ]
-"26
+"17
+[p x BORV  =  1          ]
+"20
 [p x WDT  =  ON          ]
-"27
+"21
 [p x WDTPS  =  32768     ]
-"30
+"24
 [p x CCP2MX  =  PORTC    ]
-"31
-[p x PBADEN  =  ON       ]
-"32
+"25
+[p x PBADEN  =  OFF      ]
+"26
 [p x LPT1OSC  =  OFF     ]
-"33
+"27
 [p x MCLRE  =  ON        ]
-"36
+"30
 [p x STVREN  =  ON       ]
-"37
-[p x LVP  =  ON          ]
-"38
+"31
+[p x LVP  =  OFF         ]
+"32
 [p x XINST  =  OFF       ]
+"33
+[p x DEBUG  =  OFF       ]
+"36
+[p x CP0  =  OFF   CP1  =  OFF   CP2  =  OFF   CP3  =  OFF ]
+"37
+[p x CPB  =  OFF   CPD  =  OFF ]
+"40
+[p x WRT0  =  OFF   WRT1  =  OFF   WRT2  =  OFF   WRT3  =  OFF ]
 "41
-[p x CP0  =  OFF         ]
-"42
-[p x CP1  =  OFF         ]
-"43
-[p x CP2  =  OFF         ]
+[p x WRTC  =  OFF   WRTB  =  OFF   WRTD  =  OFF ]
 "44
-[p x CP3  =  OFF         ]
-"47
-[p x CPB  =  OFF         ]
-"48
-[p x CPD  =  OFF         ]
-"51
-[p x WRT0  =  OFF        ]
-"52
-[p x WRT1  =  OFF        ]
-"53
-[p x WRT2  =  OFF        ]
-"54
-[p x WRT3  =  OFF        ]
-"57
-[p x WRTC  =  OFF        ]
-"58
-[p x WRTB  =  OFF        ]
-"59
-[p x WRTD  =  OFF        ]
-"62
-[p x EBTR0  =  OFF       ]
-"63
-[p x EBTR1  =  OFF       ]
-"64
-[p x EBTR2  =  OFF       ]
-"65
-[p x EBTR3  =  OFF       ]
-"68
-[p x EBTRB  =  OFF       ]
+[p x EBTR0  =  OFF   EBTR1  =  OFF   EBTR2  =  OFF   EBTR3  =  OFF ]
+"45
+[p x EBTRB  =  OFF ]
 "54 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 54: __asm("PORTA equ 0F80h");
 [; <" PORTA equ 0F80h ;# ">
@@ -838,188 +822,225 @@ Version 4.0 HI-TECH Software Intermediate Code
 [i _T_Run
 -> -> 0 `i `uc
 ]
+"76
+[; ;./Control.h: 76:     unsigned char Rele_Test_Tiempo = 0;
+[v _Rele_Test_Tiempo `uc ~T0 @X0 1 e ]
+[i _Rele_Test_Tiempo
+-> -> 0 `i `uc
+]
+"77
+[; ;./Control.h: 77:     unsigned char Rele_paso = 0;
+[v _Rele_paso `uc ~T0 @X0 1 e ]
+[i _Rele_paso
+-> -> 0 `i `uc
+]
 "28 ./hc595.h
 [; ;./hc595.h: 28:     unsigned int Buffer_595 = 0x0000;
 [v _Buffer_595 `ui ~T0 @X0 1 e ]
 [i _Buffer_595
 -> -> 0 `i `ui
 ]
-"17 Main.c
-[; ;Main.c: 17: uint8_t Rx_Comando[32];
+"55 Main.c
+[; ;Main.c: 55: uint8_t Rx_Comando[32];
 [v _Rx_Comando `uc ~T0 @X0 -> 32 `i e ]
-"18
-[; ;Main.c: 18: uint8_t Rx_Largo = 0;
+"56
+[; ;Main.c: 56: uint8_t Rx_Largo = 0;
 [v _Rx_Largo `uc ~T0 @X0 1 e ]
 [i _Rx_Largo
 -> -> 0 `i `uc
 ]
 [v $root$_isr_alta `(v ~T0 @X0 0 e ]
-"20
-[; ;Main.c: 20: void __attribute__((picinterrupt(("high_priority")))) isr_alta(void){
+"58
+[; ;Main.c: 58: void __attribute__((picinterrupt(("high_priority")))) isr_alta(void){
 [v _isr_alta `(v ~T41 @X0 1 ef ]
 {
 [e :U _isr_alta ]
 [f ]
-"21
-[; ;Main.c: 21:     Uart_ISR();
+"59
+[; ;Main.c: 59:     Uart_ISR();
 [e ( _Uart_ISR ..  ]
-"22
-[; ;Main.c: 22: }
+"60
+[; ;Main.c: 60: }
 [e :UE 281 ]
 }
 [v $root$_isr_baja `(v ~T0 @X0 0 e ]
-"24
-[; ;Main.c: 24: void __attribute__((picinterrupt(("low_priority")))) isr_baja(void){
+"62
+[; ;Main.c: 62: void __attribute__((picinterrupt(("low_priority")))) isr_baja(void){
 [v _isr_baja `(v ~T42 @X0 1 ef ]
 {
 [e :U _isr_baja ]
 [f ]
-"25
-[; ;Main.c: 25:     if(INTCONbits.TMR0IF){
+"63
+[; ;Main.c: 63:     if(INTCONbits.TMR0IF){
 [e $ ! != -> . . _INTCONbits 0 2 `i -> 0 `i 283  ]
 {
-"26
-[; ;Main.c: 26:         Flag_Display = 1;
+"64
+[; ;Main.c: 64:         Flag_Display = 1;
 [e = _Flag_Display -> -> 1 `i `uc ]
-"27
-[; ;Main.c: 27:         INTCONbits.TMR0IF = 0;
+"65
+[; ;Main.c: 65:         INTCONbits.TMR0IF = 0;
 [e = . . _INTCONbits 0 2 -> -> 0 `i `uc ]
-"28
-[; ;Main.c: 28:     }
+"66
+[; ;Main.c: 66:     }
 }
 [e :U 283 ]
-"29
-[; ;Main.c: 29:     if(PIR1bits.TMR2IF){
+"67
+[; ;Main.c: 67:     if(PIR1bits.TMR2IF){
 [e $ ! != -> . . _PIR1bits 0 1 `i -> 0 `i 284  ]
 {
-"30
-[; ;Main.c: 30:         Clock_Interruptor();
+"68
+[; ;Main.c: 68:         Clock_Interruptor();
 [e ( _Clock_Interruptor ..  ]
-"31
-[; ;Main.c: 31:         PIR1bits.TMR2IF = 0;
+"69
+[; ;Main.c: 69:         PIR1bits.TMR2IF = 0;
 [e = . . _PIR1bits 0 1 -> -> 0 `i `uc ]
-"32
-[; ;Main.c: 32:     }
+"70
+[; ;Main.c: 70:     }
 }
 [e :U 284 ]
-"33
-[; ;Main.c: 33: }
+"71
+[; ;Main.c: 71: }
 [e :UE 282 ]
 }
 [v $root$_main `(v ~T0 @X0 0 e ]
-"35
-[; ;Main.c: 35: void main(void) {
+"73
+[; ;Main.c: 73: void main(void) {
 [v _main `(v ~T0 @X0 1 ef ]
 {
 [e :U _main ]
 [f ]
-"36
-[; ;Main.c: 36:     CMCON = 0x07;
+"74
+[; ;Main.c: 74:     CMCON = 0x07;
 [e = _CMCON -> -> 7 `i `uc ]
-"37
-[; ;Main.c: 37:     ADCON1bits.PCFG = 0x0F;
+"75
+[; ;Main.c: 75:     ADCON1bits.PCFG = 0x0F;
 [e = . . _ADCON1bits 0 0 -> -> 15 `i `uc ]
-"38
-[; ;Main.c: 38:     Display_Init();
+"76
+[; ;Main.c: 76:     Display_Init();
 [e ( _Display_Init ..  ]
-"39
-[; ;Main.c: 39:     HC595_Init();
+"77
+[; ;Main.c: 77:     HC595_Init();
 [e ( _HC595_Init ..  ]
-"41
-[; ;Main.c: 41:     LED_Init();
+"79
+[; ;Main.c: 79:     LED_Init();
 [e ( _LED_Init ..  ]
-"42
-[; ;Main.c: 42:     Clock_Init();
+"80
+[; ;Main.c: 80:     Clock_Init();
 [e ( _Clock_Init ..  ]
-"44
-[; ;Main.c: 44:     RCONbits.IPEN = 1;
+"82
+[; ;Main.c: 82:     RCONbits.IPEN = 1;
 [e = . . _RCONbits 5 7 -> -> 1 `i `uc ]
-"45
-[; ;Main.c: 45:     INTCON2bits.TMR0IP = 0;
+"83
+[; ;Main.c: 83:     INTCON2bits.TMR0IP = 0;
 [e = . . _INTCON2bits 1 2 -> -> 0 `i `uc ]
-"46
-[; ;Main.c: 46:     IPR1bits.TMR2IP = 0;
+"84
+[; ;Main.c: 84:     IPR1bits.TMR2IP = 0;
 [e = . . _IPR1bits 0 1 -> -> 0 `i `uc ]
-"47
-[; ;Main.c: 47:     Uart_Init(9600);
+"85
+[; ;Main.c: 85:     Uart_Init(9600);
 [e ( _Uart_Init (1 -> -> -> 9600 `i `l `ul ]
-"48
-[; ;Main.c: 48:     INTCONbits.GIE = 1;
+"86
+[; ;Main.c: 86:     INTCONbits.GIE = 1;
 [e = . . _INTCONbits 1 7 -> -> 1 `i `uc ]
-"49
-[; ;Main.c: 49:     INTCONbits.PEIE = 1;
+"87
+[; ;Main.c: 87:     INTCONbits.PEIE = 1;
 [e = . . _INTCONbits 1 6 -> -> 1 `i `uc ]
-"50
-[; ;Main.c: 50:     State_Proceso = 2;
-[e = _State_Proceso -> -> 2 `i `uc ]
-"52
-[; ;Main.c: 52:     Uart_WriteLine("Daikin Monitor listo");
+"88
+[; ;Main.c: 88:     State_Proceso = 1;
+[e = _State_Proceso -> -> 1 `i `uc ]
+"90
+[; ;Main.c: 90:     Uart_WriteLine("Daikin Monitor listo");
 [e ( _Uart_WriteLine (1 :s 1C ]
-"53
-[; ;Main.c: 53:     Uart_WriteString("Baud real: ");
+"91
+[; ;Main.c: 91:     Uart_WriteString("Baud real: ");
 [e ( _Uart_WriteString (1 :s 2C ]
-"54
-[; ;Main.c: 54:     Uart_WriteULong(Uart_GetBaudReal());
+"92
+[; ;Main.c: 92:     Uart_WriteULong(Uart_GetBaudReal());
 [e ( _Uart_WriteULong (1 ( _Uart_GetBaudReal ..  ]
-"55
-[; ;Main.c: 55:     Uart_WriteString("  error: ");
+"93
+[; ;Main.c: 93:     Uart_WriteString("  error: ");
 [e ( _Uart_WriteString (1 :s 3C ]
-"56
-[; ;Main.c: 56:     Uart_WriteInt(Uart_GetBaudError());
+"94
+[; ;Main.c: 94:     Uart_WriteInt(Uart_GetBaudError());
 [e ( _Uart_WriteInt (1 ( _Uart_GetBaudError ..  ]
-"57
-[; ;Main.c: 57:     Uart_WriteLine(" /1000");
+"95
+[; ;Main.c: 95:     Uart_WriteLine(" /1000");
 [e ( _Uart_WriteLine (1 :s 4C ]
-"59
-[; ;Main.c: 59:     while (1) {
+"96
+[; ;Main.c: 96:     Relay_Init();
+[e ( _Relay_Init ..  ]
+"97
+[; ;Main.c: 97:     while (1) {
 [e :U 287 ]
 {
-"60
-[; ;Main.c: 60:         Display_Print();
+"98
+[; ;Main.c: 98:         Display_Print();
 [e ( _Display_Print ..  ]
-"61
-[; ;Main.c: 61:         Clock_System();
+"99
+[; ;Main.c: 99:         Clock_System();
 [e ( _Clock_System ..  ]
-"62
-[; ;Main.c: 62:         Print_State();
+"100
+[; ;Main.c: 100:         Print_State();
 [e ( _Print_State ..  ]
-"64
-[; ;Main.c: 64:         if(Flag_Uart){
+"102
+[; ;Main.c: 102:         if(Flag_Uart){
 [e $ ! != -> _Flag_Uart `i -> 0 `i 289  ]
 {
-"65
-[; ;Main.c: 65:             Rx_Largo = Uart_GetCommand(Rx_Comando, sizeof(Rx_Comando));
+"103
+[; ;Main.c: 103:             Rx_Largo = Uart_GetCommand(Rx_Comando, sizeof(Rx_Comando));
 [e = _Rx_Largo ( _Uart_GetCommand (2 , &U _Rx_Comando -> -> # _Rx_Comando `ui `uc ]
-"67
-[; ;Main.c: 67:             Uart_WriteString("RX(");
+"105
+[; ;Main.c: 105:             Uart_WriteString("RX(");
 [e ( _Uart_WriteString (1 :s 5C ]
-"68
-[; ;Main.c: 68:             Uart_WriteUInt(Rx_Largo);
+"106
+[; ;Main.c: 106:             Uart_WriteUInt(Rx_Largo);
 [e ( _Uart_WriteUInt (1 -> _Rx_Largo `us ]
-"69
-[; ;Main.c: 69:             Uart_WriteString("): ");
+"107
+[; ;Main.c: 107:             Uart_WriteString("): ");
 [e ( _Uart_WriteString (1 :s 6C ]
-"70
-[; ;Main.c: 70:             Uart_WriteBuffer(Rx_Comando, Rx_Largo);
+"108
+[; ;Main.c: 108:             Uart_WriteBuffer(Rx_Comando, Rx_Largo);
 [e ( _Uart_WriteBuffer (2 , -> &U _Rx_Comando `*Cuc _Rx_Largo ]
-"71
-[; ;Main.c: 71:             Uart_WriteLine("");
+"109
+[; ;Main.c: 109:             Uart_WriteLine("");
 [e ( _Uart_WriteLine (1 :s 7C ]
-"72
-[; ;Main.c: 72:         }
+"110
+[; ;Main.c: 110:         }
 }
 [e :U 289 ]
-"73
-[; ;Main.c: 73:         __asm(" clrwdt");
+"112
+[; ;Main.c: 112:         if(Rele_Test_Tiempo >= 2){
+[e $ ! >= -> _Rele_Test_Tiempo `i -> 2 `i 290  ]
+{
+"113
+[; ;Main.c: 113:             if(Rele_paso == 0b11111111) Rele_paso = 0;
+[e $ ! == -> _Rele_paso `i -> 255 `i 291  ]
+[e = _Rele_paso -> -> 0 `i `uc ]
+[e :U 291 ]
+"114
+[; ;Main.c: 114:             Rele_paso = (Rele_paso << 1) | 1;
+[e = _Rele_paso -> | << -> _Rele_paso `i -> 1 `i -> 1 `i `uc ]
+"115
+[; ;Main.c: 115:             Set_Port_Rele(Rele_paso);
+[e ( _Set_Port_Rele (1 _Rele_paso ]
+"116
+[; ;Main.c: 116:             Rele_Test_Tiempo = 0;
+[e = _Rele_Test_Tiempo -> -> 0 `i `uc ]
+"117
+[; ;Main.c: 117:         }
+}
+[e :U 290 ]
+"118
+[; ;Main.c: 118:         __asm(" clrwdt");
 [; <"  clrwdt ;# ">
-"74
-[; ;Main.c: 74:     }
+"119
+[; ;Main.c: 119:     }
 }
 [e :U 286 ]
 [e $U 287  ]
 [e :U 288 ]
-"75
-[; ;Main.c: 75: }
+"120
+[; ;Main.c: 120: }
 [e :UE 285 ]
 }
 [a 1C 68 97 105 107 105 110 32 77 111 110 105 116 111 114 32 108 105 115 116 111 0 ]

@@ -57,7 +57,7 @@ void Display_Print(void) {
             HC595_Refresh();
             Display_Duration(T_OFF_SEG);
         }
-        //DIGITO 2
+        //DIGITO 3
         if(Display_Vector == 4){
             Display_Write(3);
             HC595_Ubicacion(0b0100);
@@ -71,7 +71,7 @@ void Display_Print(void) {
             HC595_Refresh();
             Display_Duration(T_OFF_SEG);
         }
-        //DIGITO 2
+        //DIGITO 4
         if(Display_Vector == 6){
             Display_Write(4);
             HC595_Ubicacion(0b1000);

@@ -150,72 +150,39 @@ Version 4.0 HI-TECH Software Intermediate Code
 "33 ./hc595.h
 [; ;./hc595.h: 33:     void HC595_Leds(unsigned char Valve);
 [v _HC595_Leds `(v ~T0 @X0 0 ef1`uc ]
-"16 ./Config.h
-[p x OSC  =  HS          ]
-"17
-[p x FCMEN  =  OFF       ]
-"18
-[p x IESO  =  OFF        ]
-"21
-[p x PWRT  =  OFF        ]
-"22
-[p x BOREN  =  SBORDIS   ]
-"23
-[p x BORV  =  3          ]
-"26
-[p x WDT  =  ON          ]
-"27
-[p x WDTPS  =  32768     ]
-"30
-[p x CCP2MX  =  PORTC    ]
-"31
-[p x PBADEN  =  ON       ]
-"32
-[p x LPT1OSC  =  OFF     ]
-"33
-[p x MCLRE  =  ON        ]
-"36
-[p x STVREN  =  ON       ]
-"37
-[p x LVP  =  ON          ]
-"38
-[p x XINST  =  OFF       ]
-"41
-[p x CP0  =  OFF         ]
-"42
-[p x CP1  =  OFF         ]
-"43
-[p x CP2  =  OFF         ]
-"44
-[p x CP3  =  OFF         ]
-"47
-[p x CPB  =  OFF         ]
-"48
-[p x CPD  =  OFF         ]
-"51
-[p x WRT0  =  OFF        ]
-"52
-[p x WRT1  =  OFF        ]
-"53
-[p x WRT2  =  OFF        ]
-"54
-[p x WRT3  =  OFF        ]
-"57
-[p x WRTC  =  OFF        ]
-"58
-[p x WRTB  =  OFF        ]
-"59
-[p x WRTD  =  OFF        ]
-"62
-[p x EBTR0  =  OFF       ]
-"63
-[p x EBTR1  =  OFF       ]
-"64
-[p x EBTR2  =  OFF       ]
-"65
-[p x EBTR3  =  OFF       ]
-"68
-[p x EBTRB  =  OFF       ]
+"2154 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 2154:     struct {
+[s S78 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S78 . TRISD0 TRISD1 TRISD2 TRISD3 TRISD4 TRISD5 TRISD6 TRISD7 ]
+"2164
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 2164:     struct {
+[s S79 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S79 . RD0 RD1 RD2 RD3 RD4 RD5 RD6 RD7 ]
+"2153
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 2153: typedef union {
+[u S77 `S78 1 `S79 1 ]
+[n S77 . . . ]
+"2175
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 2175: extern volatile TRISDbits_t TRISDbits __attribute__((address(0xF95)));
+[v _TRISDbits `VS77 ~T0 @X0 0 e@3989 ]
+"74 ./Control.h
+[; ;./Control.h: 74:     void Set_Port_Rele(unsigned char Valor);
+[v _Set_Port_Rele `(v ~T0 @X0 0 ef1`uc ]
+"1319 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 1319:     struct {
+[s S54 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S54 . LATD0 LATD1 LATD2 LATD3 LATD4 LATD5 LATD6 LATD7 ]
+"1329
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 1329:     struct {
+[s S55 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S55 . LD0 LD1 LD2 LD3 LD4 LD5 LD6 LD7 ]
+"1318
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 1318: typedef union {
+[u S53 `S54 1 `S55 1 ]
+[n S53 . . . ]
+"1340
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 1340: extern volatile LATDbits_t LATDbits __attribute__((address(0xF8C)));
+[v _LATDbits `VS53 ~T0 @X0 0 e@3980 ]
 "54 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 54: __asm("PORTA equ 0F80h");
 [; <" PORTA equ 0F80h ;# ">
@@ -708,6 +675,18 @@ Version 4.0 HI-TECH Software Intermediate Code
 [i _T_Run
 -> -> 0 `i `uc
 ]
+"76
+[; ;./Control.h: 76:     unsigned char Rele_Test_Tiempo = 0;
+[v _Rele_Test_Tiempo `uc ~T0 @X0 1 e ]
+[i _Rele_Test_Tiempo
+-> -> 0 `i `uc
+]
+"77
+[; ;./Control.h: 77:     unsigned char Rele_paso = 0;
+[v _Rele_paso `uc ~T0 @X0 1 e ]
+[i _Rele_paso
+-> -> 0 `i `uc
+]
 "35 ./Display.h
 [; ;./Display.h: 35:     unsigned char D_Numero[10] = {
 [v _D_Numero `uc ~T0 @X0 -> 10 `i e ]
@@ -978,6 +957,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;Control.c: 56:     if (Flag_1000ms) {
 [e $ ! != -> _Flag_1000ms `i -> 0 `i 292  ]
 {
+"58
+[; ;Control.c: 58:         Rele_Test_Tiempo++;
+[e ++ _Rele_Test_Tiempo -> -> 1 `i `uc ]
 "59
 [; ;Control.c: 59:         Flag_1000ms = 0;
 [e = _Flag_1000ms -> -> 0 `i `uc ]
@@ -1078,17 +1060,17 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _pos4 `uc ~T0 @X0 1 a ]
 [e = _pos4 -> + -> _V_Inicio `i -> 3 `i `uc ]
 "89
-[; ;Control.c: 89:             if(pos2 > 7) pos2 -= 8;
+[; ;Control.c: 89:             if (pos2 > 7) pos2 -= 8;
 [e $ ! > -> _pos2 `i -> 7 `i 297  ]
 [e =- _pos2 -> -> 8 `i `uc ]
 [e :U 297 ]
 "90
-[; ;Control.c: 90:             if(pos3 > 7) pos3 -= 8;
+[; ;Control.c: 90:             if (pos3 > 7) pos3 -= 8;
 [e $ ! > -> _pos3 `i -> 7 `i 298  ]
 [e =- _pos3 -> -> 8 `i `uc ]
 [e :U 298 ]
 "91
-[; ;Control.c: 91:             if(pos4 > 7) pos4 -= 8;
+[; ;Control.c: 91:             if (pos4 > 7) pos4 -= 8;
 [e $ ! > -> _pos4 `i -> 7 `i 299  ]
 [e =- _pos4 -> -> 8 `i `uc ]
 [e :U 299 ]
@@ -1112,7 +1094,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e :U 296 ]
 "98
-[; ;Control.c: 98:         if(T_Inicio > 2){
+[; ;Control.c: 98:         if (T_Inicio > 2) {
 [e $ ! > -> _T_Inicio `i -> 2 `i 300  ]
 {
 "99
@@ -1122,7 +1104,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;Control.c: 100:             Old_State = 100;
 [e = _Old_State -> -> 100 `i `uc ]
 "101
-[; ;Control.c: 101:             if(V_Inicio > 7) V_Inicio = 0;
+[; ;Control.c: 101:             if (V_Inicio > 7) V_Inicio = 0;
 [e $ ! > -> _V_Inicio `i -> 7 `i 301  ]
 [e = _V_Inicio -> -> 0 `i `uc ]
 [e :U 301 ]
@@ -1146,7 +1128,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e $ ! != -> _Old_State `i -> _State_Proceso `i 303  ]
 {
 "108
-[; ;Control.c: 108:             if(V_Run == 0){
+[; ;Control.c: 108:             if (V_Run == 0) {
 [e $ ! == -> _V_Run `i -> 0 `i 304  ]
 {
 "109
@@ -1160,7 +1142,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e :U 304 ]
 "113
-[; ;Control.c: 113:             if(V_Run == 1){
+[; ;Control.c: 113:             if (V_Run == 1) {
 [e $ ! == -> _V_Run `i -> 1 `i 305  ]
 {
 "114
@@ -1174,7 +1156,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e :U 305 ]
 "118
-[; ;Control.c: 118:             if(V_Run == 2){
+[; ;Control.c: 118:             if (V_Run == 2) {
 [e $ ! == -> _V_Run `i -> 2 `i 306  ]
 {
 "119
@@ -1195,14 +1177,14 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 [e :U 303 ]
 "124
-[; ;Control.c: 124:         if(T_Run >= 10){
+[; ;Control.c: 124:         if (T_Run >= 10) {
 [e $ ! >= -> _T_Run `i -> 10 `i 307  ]
 {
 "125
 [; ;Control.c: 125:             V_Run++;
 [e ++ _V_Run -> -> 1 `i `uc ]
 "126
-[; ;Control.c: 126:             if(V_Run > 2) V_Run = 0;
+[; ;Control.c: 126:             if (V_Run > 2) V_Run = 0;
 [e $ ! > -> _V_Run `i -> 2 `i 308  ]
 [e = _V_Run -> -> 0 `i `uc ]
 [e :U 308 ]
@@ -1223,4 +1205,79 @@ Version 4.0 HI-TECH Software Intermediate Code
 "131
 [; ;Control.c: 131: }
 [e :UE 294 ]
+}
+"133
+[; ;Control.c: 133: void Relay_Init(void) {
+[v _Relay_Init `(v ~T0 @X0 1 ef ]
+{
+[e :U _Relay_Init ]
+[f ]
+"134
+[; ;Control.c: 134:     TRISBbits.TRISB5 = 0;
+[e = . . _TRISBbits 0 5 -> -> 0 `i `uc ]
+"135
+[; ;Control.c: 135:     TRISBbits.TRISB4 = 0;
+[e = . . _TRISBbits 0 4 -> -> 0 `i `uc ]
+"136
+[; ;Control.c: 136:     TRISBbits.TRISB3 = 0;
+[e = . . _TRISBbits 0 3 -> -> 0 `i `uc ]
+"137
+[; ;Control.c: 137:     TRISBbits.TRISB2 = 0;
+[e = . . _TRISBbits 0 2 -> -> 0 `i `uc ]
+"138
+[; ;Control.c: 138:     TRISBbits.TRISB1 = 0;
+[e = . . _TRISBbits 0 1 -> -> 0 `i `uc ]
+"139
+[; ;Control.c: 139:     TRISBbits.TRISB0 = 0;
+[e = . . _TRISBbits 0 0 -> -> 0 `i `uc ]
+"140
+[; ;Control.c: 140:     TRISDbits.TRISD6 = 0;
+[e = . . _TRISDbits 0 6 -> -> 0 `i `uc ]
+"141
+[; ;Control.c: 141:     TRISDbits.TRISD5 = 0;
+[e = . . _TRISDbits 0 5 -> -> 0 `i `uc ]
+"142
+[; ;Control.c: 142:     Set_Port_Rele(0);
+[e ( _Set_Port_Rele (1 -> -> 0 `i `uc ]
+"143
+[; ;Control.c: 143: }
+[e :UE 309 ]
+}
+"145
+[; ;Control.c: 145: void Set_Port_Rele(unsigned char Valor) {
+[v _Set_Port_Rele `(v ~T0 @X0 1 ef1`uc ]
+{
+[e :U _Set_Port_Rele ]
+[v _Valor `uc ~T0 @X0 1 r1 ]
+[f ]
+"146
+[; ;Control.c: 146:     Valor = ~Valor;
+[e = _Valor -> ~ -> _Valor `i `uc ]
+"147
+[; ;Control.c: 147:     LATBbits.LATB5 = Valor & 0b1;
+[e = . . _LATBbits 0 5 -> & -> _Valor `i -> 1 `i `uc ]
+"148
+[; ;Control.c: 148:     LATBbits.LATB4 = (Valor >> 1) & 0b1;
+[e = . . _LATBbits 0 4 -> & >> -> _Valor `i -> 1 `i -> 1 `i `uc ]
+"149
+[; ;Control.c: 149:     LATBbits.LATB3 = (Valor >> 2) & 0b1;
+[e = . . _LATBbits 0 3 -> & >> -> _Valor `i -> 2 `i -> 1 `i `uc ]
+"150
+[; ;Control.c: 150:     LATBbits.LATB2 = (Valor >> 3) & 0b1;
+[e = . . _LATBbits 0 2 -> & >> -> _Valor `i -> 3 `i -> 1 `i `uc ]
+"151
+[; ;Control.c: 151:     LATBbits.LATB1 = (Valor >> 4) & 0b1;
+[e = . . _LATBbits 0 1 -> & >> -> _Valor `i -> 4 `i -> 1 `i `uc ]
+"152
+[; ;Control.c: 152:     LATBbits.LATB0 = (Valor >> 5) & 0b1;
+[e = . . _LATBbits 0 0 -> & >> -> _Valor `i -> 5 `i -> 1 `i `uc ]
+"153
+[; ;Control.c: 153:     LATDbits.LATD6 = (Valor >> 6) & 0b1;
+[e = . . _LATDbits 0 6 -> & >> -> _Valor `i -> 6 `i -> 1 `i `uc ]
+"154
+[; ;Control.c: 154:     LATDbits.LATD5 = (Valor >> 7) & 0b1;
+[e = . . _LATDbits 0 5 -> & >> -> _Valor `i -> 7 `i -> 1 `i `uc ]
+"155
+[; ;Control.c: 155: }
+[e :UE 310 ]
 }

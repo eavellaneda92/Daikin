@@ -10,64 +10,7 @@
 # 1 "./Display.h" 1
 # 14 "./Display.h"
 # 1 "./Config.h" 1
-# 16 "./Config.h"
-#pragma config OSC = HS
-#pragma config FCMEN = OFF
-#pragma config IESO = OFF
-
-
-#pragma config PWRT = OFF
-#pragma config BOREN = SBORDIS
-#pragma config BORV = 3
-
-
-#pragma config WDT = ON
-#pragma config WDTPS = 32768
-
-
-#pragma config CCP2MX = PORTC
-#pragma config PBADEN = ON
-#pragma config LPT1OSC = OFF
-#pragma config MCLRE = ON
-
-
-#pragma config STVREN = ON
-#pragma config LVP = ON
-#pragma config XINST = OFF
-
-
-#pragma config CP0 = OFF
-#pragma config CP1 = OFF
-#pragma config CP2 = OFF
-#pragma config CP3 = OFF
-
-
-#pragma config CPB = OFF
-#pragma config CPD = OFF
-
-
-#pragma config WRT0 = OFF
-#pragma config WRT1 = OFF
-#pragma config WRT2 = OFF
-#pragma config WRT3 = OFF
-
-
-#pragma config WRTC = OFF
-#pragma config WRTB = OFF
-#pragma config WRTD = OFF
-
-
-#pragma config EBTR0 = OFF
-#pragma config EBTR1 = OFF
-#pragma config EBTR2 = OFF
-#pragma config EBTR3 = OFF
-
-
-#pragma config EBTRB = OFF
-
-
-
-
+# 15 "./Config.h"
 # 1 "C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\\pic\\include/xc.h" 1 3
 # 18 "C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\\pic\\include/xc.h" 3
 extern const char __xc8_OPTIM_SPEED;
@@ -4681,7 +4624,7 @@ __attribute__((__unsupported__("The " "Write_b_eep" " routine is no longer suppo
 unsigned char __t1rd16on(void);
 unsigned char __t3rd16on(void);
 # 34 "C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\\pic\\include/xc.h" 2 3
-# 74 "./Config.h" 2
+# 16 "./Config.h" 2
 # 15 "./Display.h" 2
 # 35 "./Display.h"
     unsigned char D_Numero[10] = {
@@ -4786,7 +4729,7 @@ void Display_Print(void) {
 
         if(Display_Vector == 0){
             Display_Write(1);
-            Display_Duration(10000);
+            Display_Duration(2000);
             HC595_Ubicacion(0b0001);
             HC595_Refresh();
         }
@@ -4795,49 +4738,49 @@ void Display_Print(void) {
             HC595_Display(D_Clear);
             HC595_Ubicacion(0b0000);
             HC595_Refresh();
-            Display_Duration(1000);
+            Display_Duration(50);
         }
 
         if(Display_Vector == 2){
             Display_Write(2);
             HC595_Ubicacion(0b0010);
             HC595_Refresh();
-            Display_Duration(10000);
+            Display_Duration(2000);
         }
 
         if(Display_Vector == 3){
             HC595_Ubicacion(0b0000);
             HC595_Display(D_Clear);
             HC595_Refresh();
-            Display_Duration(1000);
+            Display_Duration(50);
         }
 
         if(Display_Vector == 4){
             Display_Write(3);
             HC595_Ubicacion(0b0100);
             HC595_Refresh();
-            Display_Duration(10000);
+            Display_Duration(2000);
         }
 
         if(Display_Vector == 5){
             HC595_Display(D_Clear);
             HC595_Ubicacion(0b0000);
             HC595_Refresh();
-            Display_Duration(1000);
+            Display_Duration(50);
         }
 
         if(Display_Vector == 6){
             Display_Write(4);
             HC595_Ubicacion(0b1000);
             HC595_Refresh();
-            Display_Duration(10000);
+            Display_Duration(2000);
         }
 
         if(Display_Vector == 7){
             HC595_Display(D_Clear);
             HC595_Ubicacion(0b0000);
             HC595_Refresh();
-            Display_Duration(1000);
+            Display_Duration(50);
         }
         Display_Vector++;
         if(Display_Vector >= 8) Display_Vector = 0;

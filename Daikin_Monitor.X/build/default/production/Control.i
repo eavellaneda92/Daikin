@@ -10,64 +10,7 @@
 # 1 "./Control.h" 1
 # 15 "./Control.h"
 # 1 "./Config.h" 1
-# 16 "./Config.h"
-#pragma config OSC = HS
-#pragma config FCMEN = OFF
-#pragma config IESO = OFF
-
-
-#pragma config PWRT = OFF
-#pragma config BOREN = SBORDIS
-#pragma config BORV = 3
-
-
-#pragma config WDT = ON
-#pragma config WDTPS = 32768
-
-
-#pragma config CCP2MX = PORTC
-#pragma config PBADEN = ON
-#pragma config LPT1OSC = OFF
-#pragma config MCLRE = ON
-
-
-#pragma config STVREN = ON
-#pragma config LVP = ON
-#pragma config XINST = OFF
-
-
-#pragma config CP0 = OFF
-#pragma config CP1 = OFF
-#pragma config CP2 = OFF
-#pragma config CP3 = OFF
-
-
-#pragma config CPB = OFF
-#pragma config CPD = OFF
-
-
-#pragma config WRT0 = OFF
-#pragma config WRT1 = OFF
-#pragma config WRT2 = OFF
-#pragma config WRT3 = OFF
-
-
-#pragma config WRTC = OFF
-#pragma config WRTB = OFF
-#pragma config WRTD = OFF
-
-
-#pragma config EBTR0 = OFF
-#pragma config EBTR1 = OFF
-#pragma config EBTR2 = OFF
-#pragma config EBTR3 = OFF
-
-
-#pragma config EBTRB = OFF
-
-
-
-
+# 15 "./Config.h"
 # 1 "C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\\pic\\include/xc.h" 1 3
 # 18 "C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\\pic\\include/xc.h" 3
 extern const char __xc8_OPTIM_SPEED;
@@ -4681,7 +4624,7 @@ __attribute__((__unsupported__("The " "Write_b_eep" " routine is no longer suppo
 unsigned char __t1rd16on(void);
 unsigned char __t3rd16on(void);
 # 34 "C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\\pic\\include/xc.h" 2 3
-# 74 "./Config.h" 2
+# 16 "./Config.h" 2
 # 16 "./Control.h" 2
 # 30 "./Control.h"
     char cnt_100ms = 0;
@@ -4709,6 +4652,12 @@ unsigned char __t3rd16on(void);
 
     char V_Run = 0;
     char T_Run = 0;
+# 73 "./Control.h"
+    void Relay_Init(void);
+    void Set_Port_Rele(unsigned char Valor);
+
+    unsigned char Rele_Test_Tiempo = 0;
+    unsigned char Rele_paso = 0;
 # 2 "Control.c" 2
 # 1 "./Display.h" 1
 # 35 "./Display.h"
@@ -4842,7 +4791,7 @@ void Clock_System(void) {
     }
     if (Flag_1000ms) {
 
-
+        Rele_Test_Tiempo++;
         Flag_1000ms = 0;
     }
 }
@@ -4873,46 +4822,70 @@ void Print_State(void) {
             char pos2 = V_Inicio + 1;
             char pos3 = V_Inicio + 2;
             char pos4 = V_Inicio + 3;
-            if(pos2 > 7) pos2 -= 8;
-            if(pos3 > 7) pos3 -= 8;
-            if(pos4 > 7) pos4 -= 8;
+            if (pos2 > 7) pos2 -= 8;
+            if (pos3 > 7) pos3 -= 8;
+            if (pos4 > 7) pos4 -= 8;
             Show_Display[0] = D_INIT[pos1];
             Show_Display[1] = D_INIT[pos2];
             Show_Display[2] = D_INIT[pos3];
             Show_Display[3] = D_INIT[pos4];
             Old_State = State_Proceso;
         }
-        if(T_Inicio > 2){
+        if (T_Inicio > 2) {
             V_Inicio++;
             Old_State = 100;
-            if(V_Inicio > 7) V_Inicio = 0;
+            if (V_Inicio > 7) V_Inicio = 0;
             T_Inicio = 0;
         }
     }
     if (State_Proceso == 2) {
         if (Old_State != State_Proceso) {
 
-            if(V_Run == 0){
+            if (V_Run == 0) {
                 Display_Upload(Reefer_Suministro);
                 HC595_Leds(0b0001);
             }
 
-            if(V_Run == 1){
+            if (V_Run == 1) {
                 Display_Upload(Reefer_Retorno);
                 HC595_Leds(0b0010);
             }
 
-            if(V_Run == 2){
+            if (V_Run == 2) {
                 Display_Upload(Reefer_Evaporador);
                 HC595_Leds(0b0100);
             }
             Old_State = State_Proceso;
         }
-        if(T_Run >= 10){
+        if (T_Run >= 10) {
             V_Run++;
-            if(V_Run > 2) V_Run = 0;
+            if (V_Run > 2) V_Run = 0;
             Old_State = 100;
             T_Run = 0;
         }
     }
+}
+
+void Relay_Init(void) {
+    TRISBbits.TRISB5 = 0;
+    TRISBbits.TRISB4 = 0;
+    TRISBbits.TRISB3 = 0;
+    TRISBbits.TRISB2 = 0;
+    TRISBbits.TRISB1 = 0;
+    TRISBbits.TRISB0 = 0;
+    TRISDbits.TRISD6 = 0;
+    TRISDbits.TRISD5 = 0;
+    Set_Port_Rele(0);
+}
+
+void Set_Port_Rele(unsigned char Valor) {
+    Valor = ~Valor;
+    LATBbits.LATB5 = Valor & 0b1;
+    LATBbits.LATB4 = (Valor >> 1) & 0b1;
+    LATBbits.LATB3 = (Valor >> 2) & 0b1;
+    LATBbits.LATB2 = (Valor >> 3) & 0b1;
+    LATBbits.LATB1 = (Valor >> 4) & 0b1;
+    LATBbits.LATB0 = (Valor >> 5) & 0b1;
+    LATDbits.LATD6 = (Valor >> 6) & 0b1;
+    LATDbits.LATD5 = (Valor >> 7) & 0b1;
 }

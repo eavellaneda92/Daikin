@@ -7,24 +7,15 @@
 # 1 "C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\\pic\\include/language_support.h" 1 3
 # 2 "<built-in>" 2
 # 1 "Main.c" 2
-
-
-
-
-
-
-
-
-# 1 "./Config.h" 1
-# 16 "./Config.h"
+# 10 "Main.c"
 #pragma config OSC = HS
-#pragma config FCMEN = OFF
-#pragma config IESO = OFF
+#pragma config FCMEN = ON
+#pragma config IESO = ON
 
 
-#pragma config PWRT = OFF
+#pragma config PWRT = ON
 #pragma config BOREN = SBORDIS
-#pragma config BORV = 3
+#pragma config BORV = 1
 
 
 #pragma config WDT = ON
@@ -32,48 +23,30 @@
 
 
 #pragma config CCP2MX = PORTC
-#pragma config PBADEN = ON
+#pragma config PBADEN = OFF
 #pragma config LPT1OSC = OFF
 #pragma config MCLRE = ON
 
 
 #pragma config STVREN = ON
-#pragma config LVP = ON
+#pragma config LVP = OFF
 #pragma config XINST = OFF
+#pragma config DEBUG = OFF
 
 
-#pragma config CP0 = OFF
-#pragma config CP1 = OFF
-#pragma config CP2 = OFF
-#pragma config CP3 = OFF
+#pragma config CP0 = OFF, CP1 = OFF, CP2 = OFF, CP3 = OFF
+#pragma config CPB = OFF, CPD = OFF
 
 
-#pragma config CPB = OFF
-#pragma config CPD = OFF
+#pragma config WRT0 = OFF, WRT1 = OFF, WRT2 = OFF, WRT3 = OFF
+#pragma config WRTC = OFF, WRTB = OFF, WRTD = OFF
 
 
-#pragma config WRT0 = OFF
-#pragma config WRT1 = OFF
-#pragma config WRT2 = OFF
-#pragma config WRT3 = OFF
-
-
-#pragma config WRTC = OFF
-#pragma config WRTB = OFF
-#pragma config WRTD = OFF
-
-
-#pragma config EBTR0 = OFF
-#pragma config EBTR1 = OFF
-#pragma config EBTR2 = OFF
-#pragma config EBTR3 = OFF
-
-
+#pragma config EBTR0 = OFF, EBTR1 = OFF, EBTR2 = OFF, EBTR3 = OFF
 #pragma config EBTRB = OFF
 
-
-
-
+# 1 "./Config.h" 1
+# 15 "./Config.h"
 # 1 "C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\\pic\\include/xc.h" 1 3
 # 18 "C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\\pic\\include/xc.h" 3
 extern const char __xc8_OPTIM_SPEED;
@@ -4687,8 +4660,8 @@ __attribute__((__unsupported__("The " "Write_b_eep" " routine is no longer suppo
 unsigned char __t1rd16on(void);
 unsigned char __t3rd16on(void);
 # 34 "C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\\pic\\include/xc.h" 2 3
-# 74 "./Config.h" 2
-# 10 "Main.c" 2
+# 16 "./Config.h" 2
+# 48 "Main.c" 2
 # 1 "./Display.h" 1
 # 35 "./Display.h"
     unsigned char D_Numero[10] = {
@@ -4750,7 +4723,7 @@ unsigned char __t3rd16on(void);
     void Display_Init(void);
     void Display_Write(char Indicador);
     void Display_Duration(unsigned int Ton);
-# 11 "Main.c" 2
+# 49 "Main.c" 2
 # 1 "./Control.h" 1
 # 30 "./Control.h"
     char cnt_100ms = 0;
@@ -4778,7 +4751,13 @@ unsigned char __t3rd16on(void);
 
     char V_Run = 0;
     char T_Run = 0;
-# 12 "Main.c" 2
+# 73 "./Control.h"
+    void Relay_Init(void);
+    void Set_Port_Rele(unsigned char Valor);
+
+    unsigned char Rele_Test_Tiempo = 0;
+    unsigned char Rele_paso = 0;
+# 50 "Main.c" 2
 # 1 "./hc595.h" 1
 # 28 "./hc595.h"
     unsigned int Buffer_595 = 0x0000;
@@ -4788,7 +4767,7 @@ unsigned char __t3rd16on(void);
     void HC595_Ubicacion(unsigned char Valve);
     void HC595_Leds(unsigned char Valve);
     void HC595_Refresh(void);
-# 13 "Main.c" 2
+# 51 "Main.c" 2
 # 1 "./Uart.h" 1
 # 63 "./Uart.h"
 extern volatile uint8_t Flag_Uart;
@@ -4831,7 +4810,7 @@ uint8_t Uart_Read(void);
 uint8_t Uart_ReadLine(char *Destino, uint8_t Max);
 uint8_t Uart_GetCommand(uint8_t *Destino, uint8_t Max);
 void Uart_ClearRx(void);
-# 14 "Main.c" 2
+# 52 "Main.c" 2
 
 
 
@@ -4868,7 +4847,7 @@ void main(void) {
     Uart_Init(9600);
     INTCONbits.GIE = 1;
     INTCONbits.PEIE = 1;
-    State_Proceso = 2;
+    State_Proceso = 1;
 
     Uart_WriteLine("Daikin Monitor listo");
     Uart_WriteString("Baud real: ");
@@ -4876,7 +4855,7 @@ void main(void) {
     Uart_WriteString("  error: ");
     Uart_WriteInt(Uart_GetBaudError());
     Uart_WriteLine(" /1000");
-
+    Relay_Init();
     while (1) {
         Display_Print();
         Clock_System();
@@ -4890,6 +4869,13 @@ void main(void) {
             Uart_WriteString("): ");
             Uart_WriteBuffer(Rx_Comando, Rx_Largo);
             Uart_WriteLine("");
+        }
+
+        if(Rele_Test_Tiempo >= 2){
+            if(Rele_paso == 0b11111111) Rele_paso = 0;
+            Rele_paso = (Rele_paso << 1) | 1;
+            Set_Port_Rele(Rele_paso);
+            Rele_Test_Tiempo = 0;
         }
         __asm(" clrwdt");
     }

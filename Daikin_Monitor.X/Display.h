@@ -14,8 +14,8 @@ extern "C" {
 #include "Config.h"
 
 /* Tiempos en us: Timer0 con prescaler 1:4 a 16 MHz -> 1 tick = 1 us */
-#define T_ON_SEG 10000   // 10 ms encendido por digito
-#define T_OFF_SEG 1000   // 1 ms apagado entre digitos   
+#define T_ON_SEG 2000   // 10 ms encendido por digito
+#define T_OFF_SEG 50   // 1 ms apagado entre digitos   
 
 #define D_A LATDbits.LATD0
 #define D_B LATDbits.LATD1
