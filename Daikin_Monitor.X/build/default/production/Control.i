@@ -4640,7 +4640,22 @@ unsigned char __t3rd16on(void);
     void Clock_System(void);
 
     void LED_Init(void);
-# 51 "./Control.h"
+# 53 "./Control.h"
+    void Config_Tick100ms(void);
+    void Config_Tecla_Set(void);
+    void Config_Tecla_Up(void);
+    void Config_Tecla_Down(void);
+    void Config_Cambiar(signed char Paso);
+    void Config_Enter_Corto(void);
+    void Config_Enter_Largo(void);
+    void Config_Tecla_Power(void);
+    void Config_Tecla_Vista(void);
+    void Config_Tecla_Defrost(void);
+
+
+    void Control_Task(void);
+    void Control_Apagar_Todo(void);
+
     char Old_State = 100;
     char State_Proceso = 0;
     void Print_State(void);
@@ -4652,7 +4667,7 @@ unsigned char __t3rd16on(void);
 
     char V_Run = 0;
     char T_Run = 0;
-# 73 "./Control.h"
+# 110 "./Control.h"
     void Relay_Init(void);
     void Set_Port_Rele(unsigned char Valor);
 
@@ -4660,7 +4675,7 @@ unsigned char __t3rd16on(void);
     unsigned char Rele_paso = 0;
 # 2 "Control.c" 2
 # 1 "./Display.h" 1
-# 35 "./Display.h"
+# 42 "./Display.h"
     unsigned char D_Numero[10] = {
         0b00111111,
         0b00000110,
@@ -4700,44 +4715,124 @@ unsigned char __t3rd16on(void);
     };
 
     unsigned char D_DEFROST[4] = {
-        0b00111101,
-        0b01001111,
-        0b01000111,
-        0b00000111
+        0b01011110,
+        0b01111001,
+        0b01110001,
+        0b00110001
     };
+
+    unsigned char D_RUN[4] = {
+        0b00000000,
+        0b00110001,
+        0b00111110,
+        0b00110111
+    };
+
+    unsigned char D_SP[4] = {
+        0b00000000,
+        0b00000000,
+        0b01101101,
+        0b01110011
+    };
+
+    unsigned char D_POWER_OFF[4] = {
+        0b00000000,
+        0b00111111,
+        0b01110001,
+        0b01110001
+    };
+
 
     unsigned char D_Negativo = 0b01000000;
     unsigned char D_Clear = 0b00000000;
 
-    unsigned char Show_Display[4];
 
-    unsigned char Display_Vector = 0;
-    unsigned char Flag_Display = 0;
+    volatile unsigned char Show_Display[4];
 
-
-    void Display_Print(void);
-    void Display_Upload(float Valor);
     void Display_Init(void);
-    void Display_Write(char Indicador);
-    void Display_Duration(unsigned int Ton);
+    void Display_ISR(void);
+    void Display_Upload(float Valor);
 # 3 "Control.c" 2
 # 1 "./Reefer.h" 1
-# 16 "./Reefer.h"
+# 23 "./Reefer.h"
+    unsigned char IMEI[20];
+
+    unsigned char Reefer_Power = 1;
+    unsigned char Reefer_Celcius = 1;
     float Reefer_Setpoint = 0;
-    float Reefer_Suministro = -3.5;
-    float Reefer_Retorno = -0.8;
-    float Reefer_Evaporador = -11.5;
+    float Reefer_Suministro = 0;
+    float Reefer_Retorno = 0;
+    float Reefer_Evaporador = 0;
+    float Reefer_Aux_Setpoint = 0;
+
+    unsigned char Config_T_Init = 0;
+    unsigned char Config_F_Init = 0;
+
+    void Config_Init(void);
+    void Set_SP(float Valor);
+    float Get_SP(void);
+    void Set_Power_On(void);
+    void Set_Power_Off(void);
+    unsigned char Get_Power(void);
+    void Set_Tipo(unsigned char Tipo);
+    unsigned char Get_Tipo(void);
+    void Set_IMEI(unsigned char *Data);
+    void Get_IMEI(void);
+
+    unsigned char EEPROM_Read(unsigned char Dir);
+    void EEPROM_Write(unsigned char Dir, unsigned char Dato);
 # 4 "Control.c" 2
 # 1 "./hc595.h" 1
-# 28 "./hc595.h"
-    unsigned int Buffer_595 = 0x0000;
+# 30 "./hc595.h"
+    extern volatile unsigned char Leds_595;
 
     void HC595_Init(void);
-    void HC595_Display(unsigned char Valve);
-    void HC595_Ubicacion(unsigned char Valve);
-    void HC595_Leds(unsigned char Valve);
-    void HC595_Refresh(void);
+    void HC595_Leds(unsigned char Valor);
+    void HC595_Send(unsigned char Segmentos,
+                    unsigned char Digito);
 # 5 "Control.c" 2
+# 1 "./Adc.h" 1
+# 48 "./Adc.h"
+extern volatile uint8_t Flag_ADC;
+
+
+extern uint16_t ADC_Buffer[4][10];
+
+
+extern uint16_t ADC_Valor[4];
+
+
+extern uint8_t ADC_Nuevo;
+
+void ADC_Init(void);
+void ADC_Start(void);
+uint8_t ADC_Task(void);
+uint16_t ADC_GetValor(uint8_t Canal);
+float ADC_GetVoltaje(uint8_t Canal);
+# 6 "Control.c" 2
+# 1 "./Keypad.h" 1
+# 43 "./Keypad.h"
+    char Menu_Estado = 0;
+# 61 "./Keypad.h"
+    void Config_Tecla_Set(void);
+    void Config_Tecla_Up(void);
+    void Config_Tecla_Down(void);
+    void Config_Enter_Corto(void);
+    void Config_Enter_Largo(void);
+    void Config_Tecla_Power(void);
+    void Config_Tecla_Vista(void);
+
+
+    void Keypad_Init(void);
+    void Keypad_Tick10ms(void);
+    void Keypad_Get(void);
+    void Keypad_Push(void);
+    unsigned char Keypad_Activa(void);
+# 7 "Control.c" 2
+# 1 "./NTC.h" 1
+# 44 "./NTC.h"
+float NTC_Temperatura(uint16_t Adc);
+# 8 "Control.c" 2
 
 void Clock_Init(void) {
 
@@ -4751,9 +4846,17 @@ void Clock_Init(void) {
     T2CONbits.TMR2ON = 1;
 }
 
+static unsigned char cnt_adc = 0;
+
 void Clock_Interruptor(void) {
     Flag_10ms = 1;
 
+
+    cnt_adc++;
+    if (cnt_adc >= (50 / 10)) {
+        Flag_ADC = 1;
+        cnt_adc = 0;
+    }
     cnt_100ms++;
     if (cnt_100ms >= 10) {
         Flag_100ms = 1;
@@ -4776,21 +4879,23 @@ void Clock_Interruptor(void) {
 void Clock_System(void) {
     if (Flag_10ms) {
 
-
+        Keypad_Tick10ms();
         Flag_10ms = 0;
     }
     if (Flag_100ms) {
         if (State_Proceso == 1) T_Inicio++;
         if (State_Proceso == 2) T_Run++;
+        if (State_Proceso == 3) Config_Tick100ms();
+        Control_Task();
         Flag_100ms = 0;
     }
     if (Flag_500ms) {
-
 
         Flag_500ms = 0;
     }
     if (Flag_1000ms) {
 
+        if(Config_F_Init == 0) Config_T_Init++;
         Rele_Test_Tiempo++;
         Flag_1000ms = 0;
     }
@@ -4801,21 +4906,502 @@ void LED_Init(void) {
     TRISEbits.TRISE0 = 0;
     TRISEbits.TRISE1 = 0;
     TRISEbits.TRISE2 = 0;
-    TRISBbits.TRISB4 = 0;
-    TRISBbits.TRISB5 = 0;
+
     TRISBbits.TRISB6 = 0;
     TRISBbits.TRISB7 = 0;
     LATCbits.LATC4 = 0;
     LATEbits.LATE0 = 0;
     LATEbits.LATE1 = 0;
     LATEbits.LATE2 = 0;
-    LATBbits.LATB4 = 0;
-    LATBbits.LATB5 = 0;
     LATBbits.LATB6 = 0;
     LATBbits.LATB7 = 0;
 }
+# 119 "Control.c"
+static const unsigned char D_SETPOINT[12] = {
+    0b00000000,
+    0b00000000,
+    0b00000000,
+    0b01101101,
+    0b01111001,
+    0b01111000,
+    0b01110011,
+    0b00111111,
+    0b00000110,
+    0b00110111,
+    0b01111000,
+    0b00000000
+};
+
+
+static const unsigned char D_GUARDADO[12] = {
+    0b00000000,
+    0b00000000,
+    0b00000000,
+    0b00111101,
+    0b00111110,
+    0b01110111,
+    0b01010000,
+    0b01011110,
+    0b01110111,
+    0b01011110,
+    0b00111111,
+    0b00000000
+};
+
+static unsigned char Cfg_Fase = 0;
+static unsigned char Cfg_Inactivo = 0;
+static unsigned char Cfg_Paso = 0;
+static unsigned char Cfg_T = 0;
+static unsigned char Cfg_Quieto = 0;
+static unsigned char Cfg_Visible = 1;
+static unsigned char Cfg_Redibujar = 0;
+static int Cfg_Dec = 0;
+
+
+
+static int A_Decimas(float v) {
+    return (int)(v * 10.0f + (v >= 0 ? 0.5f : -0.5f));
+}
+
+
+static float Dec_A_Celsius(int d) {
+    if (Reefer_Celcius) return (float)d / 10.0f;
+    return ((float)d / 10.0f - 32.0f) * 5.0f / 9.0f;
+}
+
+
+static void Cfg_Sincronizar(void) {
+    if (Reefer_Celcius) Cfg_Dec = A_Decimas(Reefer_Aux_Setpoint);
+    else Cfg_Dec = A_Decimas(Reefer_Aux_Setpoint * 9.0f / 5.0f + 32.0f);
+}
+
+void Config_Tick100ms(void) {
+    Cfg_T++;
+    if (Cfg_Quieto < 255) Cfg_Quieto++;
+    if (Keypad_Activa()) Cfg_Inactivo = 0;
+    else if (Cfg_Inactivo < 255) Cfg_Inactivo++;
+}
+
+
+static void Config_Salir(void) {
+    State_Proceso = 2;
+    T_Run = 0;
+    Old_State = 100;
+}
+
+
+void Config_Tecla_Set(void) {
+    if (State_Proceso == 2) {
+        State_Proceso = 3;
+        Cfg_Fase = 0;
+        Cfg_Paso = 0;
+        Cfg_T = 0;
+        Cfg_Inactivo = 0;
+        Old_State = 100;
+        HC595_Leds(0b0001 | 0b0010);
+    }
+}
+
+
+void Config_Enter_Corto(void) {
+    if (State_Proceso == 3 && Cfg_Fase != 2) {
+        Config_Salir();
+    }
+}
+
+
+void Config_Enter_Largo(void) {
+    if (State_Proceso == 3 && Cfg_Fase == 1) {
+        Reefer_Setpoint = Reefer_Aux_Setpoint;
+        Set_SP(Reefer_Setpoint);
+        Cfg_Fase = 2;
+        Cfg_Paso = 0;
+        Cfg_T = 0;
+        Old_State = 100;
+    }
+}
+
+
+
+void Config_Cambiar(signed char Paso) {
+    int d, Min, Max;
+    if (State_Proceso != 3 || Cfg_Fase != 1) return;
+
+    if (Reefer_Celcius) { Min = (-300); Max = (300); }
+    else { Min = ((-300) * 9 / 5 + 320); Max = ((300) * 9 / 5 + 320); }
+
+    d = Cfg_Dec + Paso;
+    if (d < Min) d = Min;
+    if (d > Max) d = Max;
+    Cfg_Dec = d;
+    Reefer_Aux_Setpoint = Dec_A_Celsius(d);
+
+    Cfg_Quieto = 0;
+    Cfg_Visible = 1;
+    Cfg_T = 0;
+    Cfg_Redibujar = 1;
+}
+
+void Config_Tecla_Up(void) { Config_Cambiar(+1); }
+void Config_Tecla_Down(void) { Config_Cambiar(-1); }
+# 263 "Control.c"
+static void Mostrar_Texto(const unsigned char *Texto, unsigned char Paso);
+
+
+
+
+
+static unsigned char Ctrl_Estado = 0;
+static unsigned char Ctrl_Paso = 0;
+static unsigned char Ctrl_T = 0;
+static unsigned char Ctrl_Sensores = 0;
+static unsigned int Comp_Off_T = 1200u;
+
+
+
+void Control_Apagar_Todo(void) {
+    LATDbits.LATD5 = 1;
+    LATDbits.LATD6 = 1;
+    LATBbits.LATB0 = 1;
+    LATBbits.LATB1 = 1;
+    LATBbits.LATB2 = 1;
+    LATBbits.LATB3 = 1;
+    LATBbits.LATB4 = 1;
+}
+
+static void Control_Apagar_Frio(void) {
+    LATDbits.LATD5 = 1;
+    LATDbits.LATD6 = 1;
+    LATBbits.LATB4 = 1;
+}
+
+
+static void Control_Iniciar_Secuencia(void) {
+    Ctrl_Estado = 0;
+    Ctrl_Paso = 0;
+    Ctrl_T = 0;
+}
+
+static void Control_Refrigeracion(void) {
+    float Sp = Reefer_Setpoint;
+    unsigned char Fresco = (Sp >= 0.0f);
+    unsigned char Falla_Sum = ((Reefer_Suministro) > 500.0f || (Reefer_Suministro) < -500.0f);
+    unsigned char Falla_Ret = ((Reefer_Retorno) > 500.0f || (Reefer_Retorno) < -500.0f);
+    float Sensor, Dif_Off, Dif_On;
+
+    LATBbits.LATB0 = 1;
+
+
+    if (Falla_Sum && Falla_Ret) {
+        Control_Apagar_Frio();
+        Ctrl_Estado = 2;
+        return;
+    }
+
+
+    if (Fresco) {
+        Sensor = Falla_Sum ? Reefer_Retorno : Reefer_Suministro;
+        Dif_Off = 2.0f;
+        Dif_On = 1.0f;
+    } else {
+        Sensor = Falla_Ret ? Reefer_Suministro : Reefer_Retorno;
+        Dif_Off = 1.0f;
+        Dif_On = 0.5f;
+    }
+
+    switch (Ctrl_Estado) {
+        case 0:
+            Ctrl_T++;
+            if (Ctrl_Paso == 0) {
+                LATBbits.LATB4 = 0;
+                Ctrl_Paso = 1;
+                Ctrl_T = 0;
+            } else if (Ctrl_Paso == 1 && Ctrl_T >= 20) {
+                LATDbits.LATD6 = 0;
+                Ctrl_Paso = 2;
+                Ctrl_T = 0;
+            } else if (Ctrl_Paso == 2 && Ctrl_T >= 20 &&
+                       Comp_Off_T >= 1200u) {
+
+                LATDbits.LATD5 = 0;
+                Ctrl_Estado = 1;
+            }
+            break;
+
+        case 1:
+            if (Sensor <= Sp - Dif_Off) {
+                Control_Apagar_Frio();
+                Ctrl_Estado = 2;
+            }
+            break;
+
+        case 2:
+        default:
+            if (Sensor >= Sp + Dif_On) Control_Iniciar_Secuencia();
+            break;
+    }
+}
+
+
+
+
+
+
+
+static const unsigned char D_DESHIELO[12] = {
+    0b00000000,
+    0b00000000,
+    0b00000000,
+    0b01011110,
+    0b01111001,
+    0b01110001,
+    0b01010000,
+    0b00111111,
+    0b01101101,
+    0b01111000,
+    0b00000000,
+    0b00000000
+};
+
+static unsigned char Def_Fase = 0;
+static unsigned char Def_Paso = 0;
+static unsigned char Def_T = 0;
+static unsigned int Def_Tiempo = 0;
+
+
+void Config_Tecla_Defrost(void) {
+    if (State_Proceso != 2) return;
+    Control_Apagar_Todo();
+    LATBbits.LATB0 = 0;
+    State_Proceso = 4;
+    Def_Fase = 0;
+    Def_Paso = 0;
+    Def_T = 0;
+    Def_Tiempo = 0;
+    Old_State = 100;
+}
+
+
+void Control_Task(void) {
+    if (ADC_Nuevo) Ctrl_Sensores = 1;
+
+
+    if (LATDbits.LATD5 == 1) {
+        if (Comp_Off_T < 65535u) Comp_Off_T++;
+    } else {
+        Comp_Off_T = 0;
+    }
+
+
+    if (Config_F_Init == 0 || Ctrl_Sensores == 0) {
+        Control_Apagar_Todo();
+        Control_Iniciar_Secuencia();
+        return;
+    }
+
+    switch (State_Proceso) {
+        case 2:
+        case 3:
+            Control_Refrigeracion();
+            break;
+
+        case 4:
+            Def_T++;
+            if (Def_Tiempo < 65535u) Def_Tiempo++;
+            LATDbits.LATD5 = 1;
+            LATDbits.LATD6 = 1;
+            LATBbits.LATB4 = 1;
+            LATBbits.LATB0 = 0;
+
+            if ((!((Reefer_Evaporador) > 500.0f || (Reefer_Evaporador) < -500.0f) && Reefer_Evaporador >= 16.0f) ||
+                Def_Tiempo >= 18000u) {
+
+                LATBbits.LATB0 = 1;
+                State_Proceso = 2;
+                V_Run = 0;
+                T_Run = 0;
+                Old_State = 100;
+                Control_Iniciar_Secuencia();
+            }
+            break;
+
+        default:
+            Control_Apagar_Todo();
+            Control_Iniciar_Secuencia();
+            break;
+    }
+}
+
+static void Print_Deshielo(void) {
+    if (Def_Fase == 0) {
+        if (Old_State != State_Proceso) {
+            Mostrar_Texto(D_DESHIELO, Def_Paso);
+            HC595_Leds(0b0100);
+            Old_State = State_Proceso;
+        }
+        if (Def_T >= 2) {
+            Def_T = 0;
+            Def_Paso++;
+            Old_State = 100;
+            if (Def_Paso >= 10) {
+                Def_Fase = 1;
+            }
+        }
+    } else {
+        if (Old_State != State_Proceso) {
+            Display_Upload(Reefer_Evaporador);
+            HC595_Leds(0b0100);
+            Old_State = State_Proceso;
+        }
+        if (Def_T >= 20) {
+            Def_T = 0;
+            Def_Paso = 0;
+            Def_Fase = 0;
+            Old_State = 100;
+        }
+    }
+}
+
+
+static const unsigned char D_APAGADO[4] = {
+    0b00000000,
+    0b00111111,
+    0b01110001,
+    0b01110001
+};
+
+
+
+void Config_Tecla_Power(void) {
+    if (Reefer_Power == 1) {
+        Set_Power_Off();
+        Control_Apagar_Todo();
+        State_Proceso = 6;
+    } else {
+        Set_Power_On();
+        State_Proceso = 2;
+        V_Run = 0;
+        T_Run = 0;
+    }
+    Old_State = 100;
+}
+
+
+void Config_Tecla_Vista(void) {
+    if (Reefer_Celcius == 0) Reefer_Celcius = 1;
+    else Reefer_Celcius = 0;
+    Set_Tipo(Reefer_Celcius);
+    if (State_Proceso == 3 && Cfg_Fase == 1) {
+        Cfg_Sincronizar();
+    }
+    Old_State = 100;
+    Cfg_Redibujar = 1;
+}
+
+
+static void Mostrar_Texto(const unsigned char *Texto, unsigned char Paso) {
+    for (unsigned char k = 0; k < 4; k++) {
+        unsigned char p = Paso + k;
+        if (p >= 12) p -= 12;
+        Show_Display[k] = Texto[p];
+    }
+}
+
+static void Print_Config(void) {
+
+    if (Cfg_Fase != 2 && Cfg_Inactivo >= 150) {
+        Config_Salir();
+        return;
+    }
+
+    if (Cfg_Fase == 2) {
+
+        if (Old_State != State_Proceso) {
+            Mostrar_Texto(D_GUARDADO, Cfg_Paso);
+            HC595_Leds(0b0001 | 0b0010);
+            Old_State = State_Proceso;
+        }
+        if (Cfg_T >= 2) {
+            Cfg_T = 0;
+            Cfg_Paso++;
+            Old_State = 100;
+            if (Cfg_Paso >= 10) {
+                Config_Salir();
+                V_Run = 4;
+            }
+        }
+    } else if (Cfg_Fase == 0) {
+
+        if (Old_State != State_Proceso) {
+            Mostrar_Texto(D_SETPOINT, Cfg_Paso);
+            Old_State = State_Proceso;
+        }
+        if (Cfg_T >= 2) {
+            Cfg_T = 0;
+            Cfg_Paso++;
+            Old_State = 100;
+            if (Cfg_Paso >= 10) {
+
+                Cfg_Fase = 1;
+                Reefer_Aux_Setpoint = Reefer_Setpoint;
+                Cfg_Sincronizar();
+                Cfg_Quieto = 0;
+                Cfg_Visible = 1;
+                Cfg_Redibujar = 1;
+            }
+        }
+    } else {
+
+        if (Cfg_Quieto >= 30) {
+
+            if (Cfg_T >= 5) {
+                Cfg_T = 0;
+                Cfg_Visible = !Cfg_Visible;
+                Cfg_Redibujar = 1;
+            }
+        }
+        if (Cfg_Redibujar || Old_State != State_Proceso) {
+            if (Cfg_Visible) {
+                Display_Upload(Reefer_Aux_Setpoint);
+            } else {
+                Show_Display[0] = D_Clear;
+                Show_Display[1] = D_Clear;
+                Show_Display[2] = D_Clear;
+                Show_Display[3] = D_Clear;
+            }
+            HC595_Leds(0b0001 | 0b0010);
+            Cfg_Redibujar = 0;
+            Old_State = State_Proceso;
+        }
+    }
+}
 
 void Print_State(void) {
+
+
+    if (State_Proceso == 2 && Reefer_Power == 0) {
+        State_Proceso = 6;
+        Old_State = 100;
+    }
+    if (State_Proceso == 6) {
+        if (Old_State != State_Proceso) {
+            Show_Display[0] = D_APAGADO[0];
+            Show_Display[1] = D_APAGADO[1];
+            Show_Display[2] = D_APAGADO[2];
+            Show_Display[3] = D_APAGADO[3];
+            HC595_Leds(0b0000);
+            Old_State = State_Proceso;
+        }
+        return;
+    }
+    if (State_Proceso == 4) {
+        Print_Deshielo();
+        return;
+    }
+    if (State_Proceso == 3) {
+        Print_Config();
+        return;
+    }
     if (State_Proceso == 1) {
         if (Old_State != State_Proceso) {
             char pos1 = V_Inicio;
@@ -4855,11 +5441,38 @@ void Print_State(void) {
                 Display_Upload(Reefer_Evaporador);
                 HC595_Leds(0b0100);
             }
+
+            if (V_Run == 3) {
+                if(Reefer_Celcius == 0){
+                    Show_Display[0] = 0b01110001;
+                }else{
+                    Show_Display[0] = 0b00111001;
+                }
+                Show_Display[1] = 0b01000000;;
+                Show_Display[2] = D_SP[2];
+                Show_Display[3] = D_SP[3];
+                HC595_Leds(0b0000);
+                T_Run = 10;
+            }
+
+            if (V_Run == 4) {
+                Display_Upload(Reefer_Setpoint);
+                HC595_Leds(0b0000);
+            }
+
+            if (V_Run == 5) {
+                Show_Display[0] = D_RUN[0];
+                Show_Display[1] = D_RUN[1];
+                Show_Display[2] = D_RUN[2];
+                Show_Display[3] = D_RUN[3];
+                HC595_Leds(0b0000);
+                T_Run = 10;
+            }
             Old_State = State_Proceso;
         }
-        if (T_Run >= 10) {
+        if (T_Run >= 30) {
             V_Run++;
-            if (V_Run > 2) V_Run = 0;
+            if (V_Run > 5) V_Run = 0;
             Old_State = 100;
             T_Run = 0;
         }
@@ -4867,6 +5480,7 @@ void Print_State(void) {
 }
 
 void Relay_Init(void) {
+    Set_Port_Rele(0);
     TRISBbits.TRISB5 = 0;
     TRISBbits.TRISB4 = 0;
     TRISBbits.TRISB3 = 0;

@@ -8,8 +8,8 @@
 
 // CONFIG1H
 #pragma config OSC = HS         // Cristal externo HS (4-25 MHz) -> 16 MHz
-#pragma config FCMEN = ON       // Si el cristal falla, pasa al oscilador interno
-#pragma config IESO = ON        // Arranca con INTOSC mientras el cristal estabiliza
+#pragma config FCMEN = OFF       // Si el cristal falla, pasa al oscilador interno
+#pragma config IESO = OFF        // Arranca con INTOSC mientras el cristal estabiliza
 
 // CONFIG2L
 #pragma config PWRT = ON        // Power-up Timer: 65 ms para que se estabilice VDD
@@ -49,6 +49,10 @@
 #include "Control.h"
 #include "hc595.h"
 #include "Uart.h"
+#include "Adc.h"
+#include "NTC.h"
+#include "Reefer.h"
+#include "Keypad.h"
 
 #define UART_BAUD 9600
 
@@ -61,8 +65,8 @@ void __interrupt(high_priority) isr_alta(void){
 
 void __interrupt(low_priority) isr_baja(void){
     if(INTCONbits.TMR0IF){
-        Flag_Display = 1;
-        INTCONbits.TMR0IF = 0;
+        INTCONbits.TMR0IF = 0;  //PRIMERO limpiar, luego atender (no perder el siguiente)
+        Display_ISR();          //multiplexado del display
     }
     if(PIR1bits.TMR2IF){
         Clock_Interruptor();    //cada 10 ms (PR2 recarga solo, no hace falta TMR2 = x)
@@ -72,9 +76,11 @@ void __interrupt(low_priority) isr_baja(void){
 
 void main(void) {
     CMCON = 0x07;
-    ADCON1bits.PCFG = 0x0F;
+    ADC_Init();            //RA0..RA3 analogicos, resto digital (configura ADCON1)
+    ADC_Start();
     Display_Init();
     HC595_Init();
+    Keypad_Init();
     //Display_Upload(3.5);
     LED_Init();
     Clock_Init();
@@ -85,19 +91,24 @@ void main(void) {
     Uart_Init(UART_BAUD);  //Configura EUSART + RCIP/TXIP en alta prioridad
     INTCONbits.GIE = 1;    //GIEH: habilita alta prioridad
     INTCONbits.PEIE = 1;   //GIEL: habilita baja prioridad
-    State_Proceso = 1;
+    State_Proceso = 2;
 
-    Uart_WriteLine("Daikin Monitor listo");
-    Uart_WriteString("Baud real: ");
-    Uart_WriteULong(Uart_GetBaudReal());
-    Uart_WriteString("  error: ");
-    Uart_WriteInt(Uart_GetBaudError());
-    Uart_WriteLine(" /1000");
+    
     Relay_Init();
+    
     while (1) {
-        Display_Print();
         Clock_System();
         Print_State();
+        Config_Init();
+        Keypad_Get();
+        Keypad_Push();
+        if(ADC_Task()){         //se lleno la secuencia: filtrar los 4 canales
+            //ADC filtrado -> temperatura (NTC con pull-up de 2k a +5V)
+            Reefer_Suministro = NTC_Temperatura(ADC_Valor[0]);   //RA0
+            Reefer_Retorno    = NTC_Temperatura(ADC_Valor[1]);   //RA1
+            Reefer_Evaporador = NTC_Temperatura(ADC_Valor[2]);   //RA2
+            //Sensor abierto/en corto -> 999 / -999 -> el display muestra "OPEN"
+        }
         //Comando completo: pasaron 50 ms sin recibir datos
         if(Flag_Uart){
             Rx_Largo = Uart_GetCommand(Rx_Comando, sizeof(Rx_Comando)); //limpia Flag_Uart
@@ -107,13 +118,6 @@ void main(void) {
             Uart_WriteString("): ");
             Uart_WriteBuffer(Rx_Comando, Rx_Largo);
             Uart_WriteLine("");
-        }
-        
-        if(Rele_Test_Tiempo >= 2){
-            if(Rele_paso == 0b11111111) Rele_paso = 0;
-            Rele_paso = (Rele_paso << 1) | 1;
-            Set_Port_Rele(Rele_paso);
-            Rele_Test_Tiempo = 0;
         }
         CLRWDT();
     }

@@ -25,17 +25,17 @@ extern "C" {
 #define LED595_DEFR 0b0100
 #define LED595_RANG 0b1001
 
-    unsigned int Buffer_595 = 0x0000;
+    /* LEDs del 595 (nibble alto). Lo escribe el programa principal con
+     * HC595_Leds(); la interrupcion del display lo envia en cada refresco. */
+    extern volatile unsigned char Leds_595;
 
     void HC595_Init(void);
-    void HC595_Display(unsigned char Valve);
-    void HC595_Ubicacion(unsigned char Valve);
-    void HC595_Leds(unsigned char Valve);
-    void HC595_Refresh(void);
+    void HC595_Leds(unsigned char Valor);           /* desde el main */
+    void HC595_Send(unsigned char Segmentos,        /* SOLO desde la ISR */
+                    unsigned char Digito);
 
 #ifdef	__cplusplus
 }
 #endif
 
 #endif	/* HC595_H */
-

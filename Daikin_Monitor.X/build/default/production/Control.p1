@@ -54,7 +54,19 @@ Version 4.0 HI-TECH Software Intermediate Code
 "2616
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 2616: extern volatile PIE1bits_t PIE1bits __attribute__((address(0xF9D)));
 [v _PIE1bits `VS92 ~T0 @X0 0 e@3997 ]
-"1932
+"48 ./Adc.h
+[; ;./Adc.h: 48: extern volatile uint8_t Flag_ADC;
+[v _Flag_ADC `Vuc ~T0 @X0 0 e ]
+"71 ./Keypad.h
+[; ;./Keypad.h: 71:     void Keypad_Tick10ms(void);
+[v _Keypad_Tick10ms `(v ~T0 @X0 0 ef ]
+"53 ./Control.h
+[; ;./Control.h: 53:     void Config_Tick100ms(void);
+[v _Config_Tick100ms `(v ~T0 @X0 0 ef ]
+"65
+[; ;./Control.h: 65:     void Control_Task(void);
+[v _Control_Task `(v ~T0 @X0 0 ef ]
+"1932 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 1932:     struct {
 [s S72 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
 [n S72 . TRISC0 TRISC1 TRISC2 TRISC3 TRISC4 TRISC5 TRISC6 TRISC7 ]
@@ -144,30 +156,15 @@ Version 4.0 HI-TECH Software Intermediate Code
 "1116
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 1116: extern volatile LATBbits_t LATBbits __attribute__((address(0xF8A)));
 [v _LATBbits `VS47 ~T0 @X0 0 e@3978 ]
-"90 ./Display.h
-[; ;./Display.h: 90:     void Display_Upload(float Valor);
-[v _Display_Upload `(v ~T0 @X0 0 ef1`f ]
+"74 ./Keypad.h
+[; ;./Keypad.h: 74:     unsigned char Keypad_Activa(void);
+[v _Keypad_Activa `(uc ~T0 @X0 0 ef ]
 "33 ./hc595.h
-[; ;./hc595.h: 33:     void HC595_Leds(unsigned char Valve);
+[; ;./hc595.h: 33:     void HC595_Leds(unsigned char Valor);
 [v _HC595_Leds `(v ~T0 @X0 0 ef1`uc ]
-"2154 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 2154:     struct {
-[s S78 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S78 . TRISD0 TRISD1 TRISD2 TRISD3 TRISD4 TRISD5 TRISD6 TRISD7 ]
-"2164
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 2164:     struct {
-[s S79 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S79 . RD0 RD1 RD2 RD3 RD4 RD5 RD6 RD7 ]
-"2153
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 2153: typedef union {
-[u S77 `S78 1 `S79 1 ]
-[n S77 . . . ]
-"2175
-[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 2175: extern volatile TRISDbits_t TRISDbits __attribute__((address(0xF95)));
-[v _TRISDbits `VS77 ~T0 @X0 0 e@3989 ]
-"74 ./Control.h
-[; ;./Control.h: 74:     void Set_Port_Rele(unsigned char Valor);
-[v _Set_Port_Rele `(v ~T0 @X0 0 ef1`uc ]
+"37 ./Reefer.h
+[; ;./Reefer.h: 37:     void Set_SP(float Valor);
+[v _Set_SP `(v ~T0 @X0 0 ef1`f ]
 "1319 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 1319:     struct {
 [s S54 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
@@ -183,6 +180,42 @@ Version 4.0 HI-TECH Software Intermediate Code
 "1340
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 1340: extern volatile LATDbits_t LATDbits __attribute__((address(0xF8C)));
 [v _LATDbits `VS53 ~T0 @X0 0 e@3980 ]
+"57 ./Adc.h
+[; ;./Adc.h: 57: extern uint8_t ADC_Nuevo;
+[v _ADC_Nuevo `uc ~T0 @X0 0 e ]
+"263 Control.c
+[; ;Control.c: 263: static void Mostrar_Texto(const unsigned char *Texto, unsigned char Paso);
+[v _Mostrar_Texto `(v ~T0 @X0 0 sf2`*Cuc`uc ]
+"117 ./Display.h
+[; ;./Display.h: 117:     void Display_Upload(float Valor);
+[v _Display_Upload `(v ~T0 @X0 0 ef1`f ]
+"40 ./Reefer.h
+[; ;./Reefer.h: 40:     void Set_Power_Off(void);
+[v _Set_Power_Off `(v ~T0 @X0 0 ef ]
+"39
+[; ;./Reefer.h: 39:     void Set_Power_On(void);
+[v _Set_Power_On `(v ~T0 @X0 0 ef ]
+"42
+[; ;./Reefer.h: 42:     void Set_Tipo(unsigned char Tipo);
+[v _Set_Tipo `(v ~T0 @X0 0 ef1`uc ]
+"111 ./Control.h
+[; ;./Control.h: 111:     void Set_Port_Rele(unsigned char Valor);
+[v _Set_Port_Rele `(v ~T0 @X0 0 ef1`uc ]
+"2154 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 2154:     struct {
+[s S78 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S78 . TRISD0 TRISD1 TRISD2 TRISD3 TRISD4 TRISD5 TRISD6 TRISD7 ]
+"2164
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 2164:     struct {
+[s S79 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S79 . RD0 RD1 RD2 RD3 RD4 RD5 RD6 RD7 ]
+"2153
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 2153: typedef union {
+[u S77 `S78 1 `S79 1 ]
+[n S77 . . . ]
+"2175
+[; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 2175: extern volatile TRISDbits_t TRISDbits __attribute__((address(0xF95)));
+[v _TRISDbits `VS77 ~T0 @X0 0 e@3989 ]
 "54 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 54: __asm("PORTA equ 0F80h");
 [; <" PORTA equ 0F80h ;# ">
@@ -639,56 +672,56 @@ Version 4.0 HI-TECH Software Intermediate Code
 [i _Flag_1000ms
 -> -> 0 `i `uc
 ]
-"51
-[; ;./Control.h: 51:     char Old_State = 100;
+"68
+[; ;./Control.h: 68:     char Old_State = 100;
 [v _Old_State `uc ~T0 @X0 1 e ]
 [i _Old_State
 -> -> 100 `i `uc
 ]
-"52
-[; ;./Control.h: 52:     char State_Proceso = 0;
+"69
+[; ;./Control.h: 69:     char State_Proceso = 0;
 [v _State_Proceso `uc ~T0 @X0 1 e ]
 [i _State_Proceso
 -> -> 0 `i `uc
 ]
-"56
-[; ;./Control.h: 56:     char V_Inicio = 0;
+"73
+[; ;./Control.h: 73:     char V_Inicio = 0;
 [v _V_Inicio `uc ~T0 @X0 1 e ]
 [i _V_Inicio
 -> -> 0 `i `uc
 ]
-"57
-[; ;./Control.h: 57:     char T_Inicio = 0;
+"74
+[; ;./Control.h: 74:     char T_Inicio = 0;
 [v _T_Inicio `uc ~T0 @X0 1 e ]
 [i _T_Inicio
 -> -> 0 `i `uc
 ]
-"60
-[; ;./Control.h: 60:     char V_Run = 0;
+"77
+[; ;./Control.h: 77:     char V_Run = 0;
 [v _V_Run `uc ~T0 @X0 1 e ]
 [i _V_Run
 -> -> 0 `i `uc
 ]
-"61
-[; ;./Control.h: 61:     char T_Run = 0;
+"78
+[; ;./Control.h: 78:     char T_Run = 0;
 [v _T_Run `uc ~T0 @X0 1 e ]
 [i _T_Run
 -> -> 0 `i `uc
 ]
-"76
-[; ;./Control.h: 76:     unsigned char Rele_Test_Tiempo = 0;
+"113
+[; ;./Control.h: 113:     unsigned char Rele_Test_Tiempo = 0;
 [v _Rele_Test_Tiempo `uc ~T0 @X0 1 e ]
 [i _Rele_Test_Tiempo
 -> -> 0 `i `uc
 ]
-"77
-[; ;./Control.h: 77:     unsigned char Rele_paso = 0;
+"114
+[; ;./Control.h: 114:     unsigned char Rele_paso = 0;
 [v _Rele_paso `uc ~T0 @X0 1 e ]
 [i _Rele_paso
 -> -> 0 `i `uc
 ]
-"35 ./Display.h
-[; ;./Display.h: 35:     unsigned char D_Numero[10] = {
+"42 ./Display.h
+[; ;./Display.h: 42:     unsigned char D_Numero[10] = {
 [v _D_Numero `uc ~T0 @X0 -> 10 `i e ]
 [i _D_Numero
 :U ..
@@ -704,8 +737,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 -> -> 111 `i `uc
 ..
 ]
-"48
-[; ;./Display.h: 48:     unsigned char D_OPEN[4] = {
+"55
+[; ;./Display.h: 55:     unsigned char D_OPEN[4] = {
 [v _D_OPEN `uc ~T0 @X0 -> 4 `i e ]
 [i _D_OPEN
 :U ..
@@ -715,8 +748,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 -> -> 55 `i `uc
 ..
 ]
-"55
-[; ;./Display.h: 55:     unsigned char D_INIT[8] = {
+"62
+[; ;./Display.h: 62:     unsigned char D_INIT[8] = {
 [v _D_INIT `uc ~T0 @X0 -> 8 `i e ]
 [i _D_INIT
 :U ..
@@ -730,8 +763,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 -> -> 0 `i `uc
 ..
 ]
-"66
-[; ;./Display.h: 66:     unsigned char D_CONFIG[4] = {
+"73
+[; ;./Display.h: 73:     unsigned char D_CONFIG[4] = {
 [v _D_CONFIG `uc ~T0 @X0 -> 4 `i e ]
 [i _D_CONFIG
 :U ..
@@ -741,543 +774,2146 @@ Version 4.0 HI-TECH Software Intermediate Code
 -> -> 128 `i `uc
 ..
 ]
-"73
-[; ;./Display.h: 73:     unsigned char D_DEFROST[4] = {
+"80
+[; ;./Display.h: 80:     unsigned char D_DEFROST[4] = {
 [v _D_DEFROST `uc ~T0 @X0 -> 4 `i e ]
 [i _D_DEFROST
 :U ..
--> -> 61 `i `uc
--> -> 79 `i `uc
--> -> 71 `i `uc
--> -> 7 `i `uc
+-> -> 94 `i `uc
+-> -> 121 `i `uc
+-> -> 113 `i `uc
+-> -> 49 `i `uc
 ..
 ]
-"80
-[; ;./Display.h: 80:     unsigned char D_Negativo = 0b01000000;
+"87
+[; ;./Display.h: 87:     unsigned char D_RUN[4] = {
+[v _D_RUN `uc ~T0 @X0 -> 4 `i e ]
+[i _D_RUN
+:U ..
+-> -> 0 `i `uc
+-> -> 49 `i `uc
+-> -> 62 `i `uc
+-> -> 55 `i `uc
+..
+]
+"94
+[; ;./Display.h: 94:     unsigned char D_SP[4] = {
+[v _D_SP `uc ~T0 @X0 -> 4 `i e ]
+[i _D_SP
+:U ..
+-> -> 0 `i `uc
+-> -> 0 `i `uc
+-> -> 109 `i `uc
+-> -> 115 `i `uc
+..
+]
+"101
+[; ;./Display.h: 101:     unsigned char D_POWER_OFF[4] = {
+[v _D_POWER_OFF `uc ~T0 @X0 -> 4 `i e ]
+[i _D_POWER_OFF
+:U ..
+-> -> 0 `i `uc
+-> -> 63 `i `uc
+-> -> 113 `i `uc
+-> -> 113 `i `uc
+..
+]
+"109
+[; ;./Display.h: 109:     unsigned char D_Negativo = 0b01000000;
 [v _D_Negativo `uc ~T0 @X0 1 e ]
 [i _D_Negativo
 -> -> 64 `i `uc
 ]
-"81
-[; ;./Display.h: 81:     unsigned char D_Clear = 0b00000000;
+"110
+[; ;./Display.h: 110:     unsigned char D_Clear = 0b00000000;
 [v _D_Clear `uc ~T0 @X0 1 e ]
 [i _D_Clear
 -> -> 0 `i `uc
 ]
-"83
-[; ;./Display.h: 83:     unsigned char Show_Display[4];
-[v _Show_Display `uc ~T0 @X0 -> 4 `i e ]
-"85
-[; ;./Display.h: 85:     unsigned char Display_Vector = 0;
-[v _Display_Vector `uc ~T0 @X0 1 e ]
-[i _Display_Vector
--> -> 0 `i `uc
+"113
+[; ;./Display.h: 113:     volatile unsigned char Show_Display[4];
+[v _Show_Display `Vuc ~T0 @X0 -> 4 `i e ]
+"23 ./Reefer.h
+[; ;./Reefer.h: 23:     unsigned char IMEI[20];
+[v _IMEI `uc ~T0 @X0 -> 20 `i e ]
+"25
+[; ;./Reefer.h: 25:     unsigned char Reefer_Power = 1;
+[v _Reefer_Power `uc ~T0 @X0 1 e ]
+[i _Reefer_Power
+-> -> 1 `i `uc
 ]
-"86
-[; ;./Display.h: 86:     unsigned char Flag_Display = 0;
-[v _Flag_Display `uc ~T0 @X0 1 e ]
-[i _Flag_Display
--> -> 0 `i `uc
+"26
+[; ;./Reefer.h: 26:     unsigned char Reefer_Celcius = 1;
+[v _Reefer_Celcius `uc ~T0 @X0 1 e ]
+[i _Reefer_Celcius
+-> -> 1 `i `uc
 ]
-"16 ./Reefer.h
-[; ;./Reefer.h: 16:     float Reefer_Setpoint = 0;
+"27
+[; ;./Reefer.h: 27:     float Reefer_Setpoint = 0;
 [v _Reefer_Setpoint `f ~T0 @X0 1 e ]
 [i _Reefer_Setpoint
 -> -> 0 `i `f
 ]
-"17
-[; ;./Reefer.h: 17:     float Reefer_Suministro = -3.5;
+"28
+[; ;./Reefer.h: 28:     float Reefer_Suministro = 0;
 [v _Reefer_Suministro `f ~T0 @X0 1 e ]
 [i _Reefer_Suministro
--> -U .3.5 `f
+-> -> 0 `i `f
 ]
-"18
-[; ;./Reefer.h: 18:     float Reefer_Retorno = -0.8;
+"29
+[; ;./Reefer.h: 29:     float Reefer_Retorno = 0;
 [v _Reefer_Retorno `f ~T0 @X0 1 e ]
 [i _Reefer_Retorno
--> -U .0.8 `f
+-> -> 0 `i `f
 ]
-"19
-[; ;./Reefer.h: 19:     float Reefer_Evaporador = -11.5;
+"30
+[; ;./Reefer.h: 30:     float Reefer_Evaporador = 0;
 [v _Reefer_Evaporador `f ~T0 @X0 1 e ]
 [i _Reefer_Evaporador
--> -U .11.5 `f
+-> -> 0 `i `f
 ]
-"28 ./hc595.h
-[; ;./hc595.h: 28:     unsigned int Buffer_595 = 0x0000;
-[v _Buffer_595 `ui ~T0 @X0 1 e ]
-[i _Buffer_595
--> -> 0 `i `ui
+"31
+[; ;./Reefer.h: 31:     float Reefer_Aux_Setpoint = 0;
+[v _Reefer_Aux_Setpoint `f ~T0 @X0 1 e ]
+[i _Reefer_Aux_Setpoint
+-> -> 0 `i `f
 ]
-"6 Control.c
-[; ;Control.c: 6: void Clock_Init(void) {
+"33
+[; ;./Reefer.h: 33:     unsigned char Config_T_Init = 0;
+[v _Config_T_Init `uc ~T0 @X0 1 e ]
+[i _Config_T_Init
+-> -> 0 `i `uc
+]
+"34
+[; ;./Reefer.h: 34:     unsigned char Config_F_Init = 0;
+[v _Config_F_Init `uc ~T0 @X0 1 e ]
+[i _Config_F_Init
+-> -> 0 `i `uc
+]
+"43 ./Keypad.h
+[; ;./Keypad.h: 43:     char Menu_Estado = 0;
+[v _Menu_Estado `uc ~T0 @X0 1 e ]
+[i _Menu_Estado
+-> -> 0 `i `uc
+]
+"9 Control.c
+[; ;Control.c: 9: void Clock_Init(void) {
 [v _Clock_Init `(v ~T0 @X0 1 ef ]
 {
 [e :U _Clock_Init ]
 [f ]
-"9
-[; ;Control.c: 9:     T2CONbits.T2CKPS = 0b10;
-[e = . . _T2CONbits 0 0 -> -> 2 `i `uc ]
-"10
-[; ;Control.c: 10:     T2CONbits.T2OUTPS = 9;
-[e = . . _T2CONbits 0 2 -> -> 9 `i `uc ]
-"11
-[; ;Control.c: 11:     PR2 = 249;
-[e = _PR2 -> -> 249 `i `uc ]
 "12
-[; ;Control.c: 12:     TMR2 = 0;
-[e = _TMR2 -> -> 0 `i `uc ]
+[; ;Control.c: 12:     T2CONbits.T2CKPS = 0b10;
+[e = . . _T2CONbits 0 0 -> -> 2 `i `uc ]
 "13
-[; ;Control.c: 13:     PIR1bits.TMR2IF = 0;
-[e = . . _PIR1bits 0 1 -> -> 0 `i `uc ]
+[; ;Control.c: 13:     T2CONbits.T2OUTPS = 9;
+[e = . . _T2CONbits 0 2 -> -> 9 `i `uc ]
 "14
-[; ;Control.c: 14:     PIE1bits.TMR2IE = 1;
-[e = . . _PIE1bits 0 1 -> -> 1 `i `uc ]
+[; ;Control.c: 14:     PR2 = 249;
+[e = _PR2 -> -> 249 `i `uc ]
 "15
-[; ;Control.c: 15:     T2CONbits.TMR2ON = 1;
-[e = . . _T2CONbits 0 1 -> -> 1 `i `uc ]
+[; ;Control.c: 15:     TMR2 = 0;
+[e = _TMR2 -> -> 0 `i `uc ]
 "16
-[; ;Control.c: 16: }
+[; ;Control.c: 16:     PIR1bits.TMR2IF = 0;
+[e = . . _PIR1bits 0 1 -> -> 0 `i `uc ]
+"17
+[; ;Control.c: 17:     PIE1bits.TMR2IE = 1;
+[e = . . _PIE1bits 0 1 -> -> 1 `i `uc ]
+"18
+[; ;Control.c: 18:     T2CONbits.TMR2ON = 1;
+[e = . . _T2CONbits 0 1 -> -> 1 `i `uc ]
+"19
+[; ;Control.c: 19: }
 [e :UE 281 ]
 }
-"18
-[; ;Control.c: 18: void Clock_Interruptor(void) {
+"21
+[; ;Control.c: 21: static unsigned char cnt_adc = 0;
+[v _cnt_adc `uc ~T0 @X0 1 s ]
+[i _cnt_adc
+-> -> 0 `i `uc
+]
+"23
+[; ;Control.c: 23: void Clock_Interruptor(void) {
 [v _Clock_Interruptor `(v ~T0 @X0 1 ef ]
 {
 [e :U _Clock_Interruptor ]
 [f ]
-"19
-[; ;Control.c: 19:     Flag_10ms = 1;
-[e = _Flag_10ms -> -> 1 `i `uc ]
-"21
-[; ;Control.c: 21:     cnt_100ms++;
-[e ++ _cnt_100ms -> -> 1 `i `uc ]
-"22
-[; ;Control.c: 22:     if (cnt_100ms >= 10) {
-[e $ ! >= -> _cnt_100ms `i -> 10 `i 283  ]
-{
-"23
-[; ;Control.c: 23:         Flag_100ms = 1;
-[e = _Flag_100ms -> -> 1 `i `uc ]
 "24
-[; ;Control.c: 24:         cnt_100ms = 0;
-[e = _cnt_100ms -> -> 0 `i `uc ]
-"25
-[; ;Control.c: 25:     }
-}
-[e :U 283 ]
+[; ;Control.c: 24:     Flag_10ms = 1;
+[e = _Flag_10ms -> -> 1 `i `uc ]
 "27
-[; ;Control.c: 27:     cnt_500ms++;
-[e ++ _cnt_500ms -> -> 1 `i `uc ]
+[; ;Control.c: 27:     cnt_adc++;
+[e ++ _cnt_adc -> -> 1 `i `uc ]
 "28
-[; ;Control.c: 28:     if (cnt_500ms >= 50) {
-[e $ ! >= -> _cnt_500ms `i -> 50 `i 284  ]
+[; ;Control.c: 28:     if (cnt_adc >= (50 / 10)) {
+[e $ ! >= -> _cnt_adc `i / -> 50 `i -> 10 `i 283  ]
 {
 "29
-[; ;Control.c: 29:         Flag_500ms = 1;
-[e = _Flag_500ms -> -> 1 `i `uc ]
+[; ;Control.c: 29:         Flag_ADC = 1;
+[e = _Flag_ADC -> -> 1 `i `uc ]
 "30
-[; ;Control.c: 30:         cnt_500ms = 0;
-[e = _cnt_500ms -> -> 0 `i `uc ]
+[; ;Control.c: 30:         cnt_adc = 0;
+[e = _cnt_adc -> -> 0 `i `uc ]
 "31
 [; ;Control.c: 31:     }
 }
-[e :U 284 ]
+[e :U 283 ]
+"32
+[; ;Control.c: 32:     cnt_100ms++;
+[e ++ _cnt_100ms -> -> 1 `i `uc ]
 "33
-[; ;Control.c: 33:     cnt_1000ms++;
-[e ++ _cnt_1000ms -> -> 1 `i `uc ]
-"34
-[; ;Control.c: 34:     if (cnt_1000ms >= 100) {
-[e $ ! >= -> _cnt_1000ms `i -> 100 `i 285  ]
+[; ;Control.c: 33:     if (cnt_100ms >= 10) {
+[e $ ! >= -> _cnt_100ms `i -> 10 `i 284  ]
 {
+"34
+[; ;Control.c: 34:         Flag_100ms = 1;
+[e = _Flag_100ms -> -> 1 `i `uc ]
 "35
-[; ;Control.c: 35:         Flag_1000ms = 1;
-[e = _Flag_1000ms -> -> 1 `i `uc ]
+[; ;Control.c: 35:         cnt_100ms = 0;
+[e = _cnt_100ms -> -> 0 `i `uc ]
 "36
-[; ;Control.c: 36:         cnt_1000ms = 0;
-[e = _cnt_1000ms -> -> 0 `i `uc ]
-"37
-[; ;Control.c: 37:     }
+[; ;Control.c: 36:     }
+}
+[e :U 284 ]
+"38
+[; ;Control.c: 38:     cnt_500ms++;
+[e ++ _cnt_500ms -> -> 1 `i `uc ]
+"39
+[; ;Control.c: 39:     if (cnt_500ms >= 50) {
+[e $ ! >= -> _cnt_500ms `i -> 50 `i 285  ]
+{
+"40
+[; ;Control.c: 40:         Flag_500ms = 1;
+[e = _Flag_500ms -> -> 1 `i `uc ]
+"41
+[; ;Control.c: 41:         cnt_500ms = 0;
+[e = _cnt_500ms -> -> 0 `i `uc ]
+"42
+[; ;Control.c: 42:     }
 }
 [e :U 285 ]
-"38
-[; ;Control.c: 38: }
+"44
+[; ;Control.c: 44:     cnt_1000ms++;
+[e ++ _cnt_1000ms -> -> 1 `i `uc ]
+"45
+[; ;Control.c: 45:     if (cnt_1000ms >= 100) {
+[e $ ! >= -> _cnt_1000ms `i -> 100 `i 286  ]
+{
+"46
+[; ;Control.c: 46:         Flag_1000ms = 1;
+[e = _Flag_1000ms -> -> 1 `i `uc ]
+"47
+[; ;Control.c: 47:         cnt_1000ms = 0;
+[e = _cnt_1000ms -> -> 0 `i `uc ]
+"48
+[; ;Control.c: 48:     }
+}
+[e :U 286 ]
+"49
+[; ;Control.c: 49: }
 [e :UE 282 ]
 }
-"40
-[; ;Control.c: 40: void Clock_System(void) {
+"51
+[; ;Control.c: 51: void Clock_System(void) {
 [v _Clock_System `(v ~T0 @X0 1 ef ]
 {
 [e :U _Clock_System ]
 [f ]
-"41
-[; ;Control.c: 41:     if (Flag_10ms) {
-[e $ ! != -> _Flag_10ms `i -> 0 `i 287  ]
-{
-"44
-[; ;Control.c: 44:         Flag_10ms = 0;
-[e = _Flag_10ms -> -> 0 `i `uc ]
-"45
-[; ;Control.c: 45:     }
-}
-[e :U 287 ]
-"46
-[; ;Control.c: 46:     if (Flag_100ms) {
-[e $ ! != -> _Flag_100ms `i -> 0 `i 288  ]
-{
-"47
-[; ;Control.c: 47:         if (State_Proceso == 1) T_Inicio++;
-[e $ ! == -> _State_Proceso `i -> 1 `i 289  ]
-[e ++ _T_Inicio -> -> 1 `i `uc ]
-[e :U 289 ]
-"48
-[; ;Control.c: 48:         if (State_Proceso == 2) T_Run++;
-[e $ ! == -> _State_Proceso `i -> 2 `i 290  ]
-[e ++ _T_Run -> -> 1 `i `uc ]
-[e :U 290 ]
-"49
-[; ;Control.c: 49:         Flag_100ms = 0;
-[e = _Flag_100ms -> -> 0 `i `uc ]
-"50
-[; ;Control.c: 50:     }
-}
-[e :U 288 ]
-"51
-[; ;Control.c: 51:     if (Flag_500ms) {
-[e $ ! != -> _Flag_500ms `i -> 0 `i 291  ]
+"52
+[; ;Control.c: 52:     if (Flag_10ms) {
+[e $ ! != -> _Flag_10ms `i -> 0 `i 288  ]
 {
 "54
-[; ;Control.c: 54:         Flag_500ms = 0;
-[e = _Flag_500ms -> -> 0 `i `uc ]
+[; ;Control.c: 54:         Keypad_Tick10ms();
+[e ( _Keypad_Tick10ms ..  ]
 "55
-[; ;Control.c: 55:     }
-}
-[e :U 291 ]
+[; ;Control.c: 55:         Flag_10ms = 0;
+[e = _Flag_10ms -> -> 0 `i `uc ]
 "56
-[; ;Control.c: 56:     if (Flag_1000ms) {
-[e $ ! != -> _Flag_1000ms `i -> 0 `i 292  ]
+[; ;Control.c: 56:     }
+}
+[e :U 288 ]
+"57
+[; ;Control.c: 57:     if (Flag_100ms) {
+[e $ ! != -> _Flag_100ms `i -> 0 `i 289  ]
 {
 "58
-[; ;Control.c: 58:         Rele_Test_Tiempo++;
-[e ++ _Rele_Test_Tiempo -> -> 1 `i `uc ]
+[; ;Control.c: 58:         if (State_Proceso == 1) T_Inicio++;
+[e $ ! == -> _State_Proceso `i -> 1 `i 290  ]
+[e ++ _T_Inicio -> -> 1 `i `uc ]
+[e :U 290 ]
 "59
-[; ;Control.c: 59:         Flag_1000ms = 0;
-[e = _Flag_1000ms -> -> 0 `i `uc ]
+[; ;Control.c: 59:         if (State_Proceso == 2) T_Run++;
+[e $ ! == -> _State_Proceso `i -> 2 `i 291  ]
+[e ++ _T_Run -> -> 1 `i `uc ]
+[e :U 291 ]
 "60
-[; ;Control.c: 60:     }
-}
+[; ;Control.c: 60:         if (State_Proceso == 3) Config_Tick100ms();
+[e $ ! == -> _State_Proceso `i -> 3 `i 292  ]
+[e ( _Config_Tick100ms ..  ]
 [e :U 292 ]
 "61
-[; ;Control.c: 61: }
-[e :UE 286 ]
-}
+[; ;Control.c: 61:         Control_Task();
+[e ( _Control_Task ..  ]
+"62
+[; ;Control.c: 62:         Flag_100ms = 0;
+[e = _Flag_100ms -> -> 0 `i `uc ]
 "63
-[; ;Control.c: 63: void LED_Init(void) {
+[; ;Control.c: 63:     }
+}
+[e :U 289 ]
+"64
+[; ;Control.c: 64:     if (Flag_500ms) {
+[e $ ! != -> _Flag_500ms `i -> 0 `i 293  ]
+{
+"66
+[; ;Control.c: 66:         Flag_500ms = 0;
+[e = _Flag_500ms -> -> 0 `i `uc ]
+"67
+[; ;Control.c: 67:     }
+}
+[e :U 293 ]
+"68
+[; ;Control.c: 68:     if (Flag_1000ms) {
+[e $ ! != -> _Flag_1000ms `i -> 0 `i 294  ]
+{
+"70
+[; ;Control.c: 70:         if(Config_F_Init == 0) Config_T_Init++;
+[e $ ! == -> _Config_F_Init `i -> 0 `i 295  ]
+[e ++ _Config_T_Init -> -> 1 `i `uc ]
+[e :U 295 ]
+"71
+[; ;Control.c: 71:         Rele_Test_Tiempo++;
+[e ++ _Rele_Test_Tiempo -> -> 1 `i `uc ]
+"72
+[; ;Control.c: 72:         Flag_1000ms = 0;
+[e = _Flag_1000ms -> -> 0 `i `uc ]
+"73
+[; ;Control.c: 73:     }
+}
+[e :U 294 ]
+"74
+[; ;Control.c: 74: }
+[e :UE 287 ]
+}
+"76
+[; ;Control.c: 76: void LED_Init(void) {
 [v _LED_Init `(v ~T0 @X0 1 ef ]
 {
 [e :U _LED_Init ]
 [f ]
-"64
-[; ;Control.c: 64:     TRISCbits.RC4 = 0;
-[e = . . _TRISCbits 1 4 -> -> 0 `i `uc ]
-"65
-[; ;Control.c: 65:     TRISEbits.TRISE0 = 0;
-[e = . . _TRISEbits 0 0 -> -> 0 `i `uc ]
-"66
-[; ;Control.c: 66:     TRISEbits.TRISE1 = 0;
-[e = . . _TRISEbits 0 1 -> -> 0 `i `uc ]
-"67
-[; ;Control.c: 67:     TRISEbits.TRISE2 = 0;
-[e = . . _TRISEbits 0 2 -> -> 0 `i `uc ]
-"68
-[; ;Control.c: 68:     TRISBbits.TRISB4 = 0;
-[e = . . _TRISBbits 0 4 -> -> 0 `i `uc ]
-"69
-[; ;Control.c: 69:     TRISBbits.TRISB5 = 0;
-[e = . . _TRISBbits 0 5 -> -> 0 `i `uc ]
-"70
-[; ;Control.c: 70:     TRISBbits.TRISB6 = 0;
-[e = . . _TRISBbits 0 6 -> -> 0 `i `uc ]
-"71
-[; ;Control.c: 71:     TRISBbits.TRISB7 = 0;
-[e = . . _TRISBbits 0 7 -> -> 0 `i `uc ]
-"72
-[; ;Control.c: 72:     LATCbits.LATC4 = 0;
-[e = . . _LATCbits 0 4 -> -> 0 `i `uc ]
-"73
-[; ;Control.c: 73:     LATEbits.LATE0 = 0;
-[e = . . _LATEbits 0 0 -> -> 0 `i `uc ]
-"74
-[; ;Control.c: 74:     LATEbits.LATE1 = 0;
-[e = . . _LATEbits 0 1 -> -> 0 `i `uc ]
-"75
-[; ;Control.c: 75:     LATEbits.LATE2 = 0;
-[e = . . _LATEbits 0 2 -> -> 0 `i `uc ]
-"76
-[; ;Control.c: 76:     LATBbits.LATB4 = 0;
-[e = . . _LATBbits 0 4 -> -> 0 `i `uc ]
 "77
-[; ;Control.c: 77:     LATBbits.LATB5 = 0;
-[e = . . _LATBbits 0 5 -> -> 0 `i `uc ]
+[; ;Control.c: 77:     TRISCbits.RC4 = 0;
+[e = . . _TRISCbits 1 4 -> -> 0 `i `uc ]
 "78
-[; ;Control.c: 78:     LATBbits.LATB6 = 0;
-[e = . . _LATBbits 0 6 -> -> 0 `i `uc ]
+[; ;Control.c: 78:     TRISEbits.TRISE0 = 0;
+[e = . . _TRISEbits 0 0 -> -> 0 `i `uc ]
 "79
-[; ;Control.c: 79:     LATBbits.LATB7 = 0;
-[e = . . _LATBbits 0 7 -> -> 0 `i `uc ]
+[; ;Control.c: 79:     TRISEbits.TRISE1 = 0;
+[e = . . _TRISEbits 0 1 -> -> 0 `i `uc ]
 "80
-[; ;Control.c: 80: }
-[e :UE 293 ]
-}
+[; ;Control.c: 80:     TRISEbits.TRISE2 = 0;
+[e = . . _TRISEbits 0 2 -> -> 0 `i `uc ]
 "82
-[; ;Control.c: 82: void Print_State(void) {
+[; ;Control.c: 82:     TRISBbits.TRISB6 = 0;
+[e = . . _TRISBbits 0 6 -> -> 0 `i `uc ]
+"83
+[; ;Control.c: 83:     TRISBbits.TRISB7 = 0;
+[e = . . _TRISBbits 0 7 -> -> 0 `i `uc ]
+"84
+[; ;Control.c: 84:     LATCbits.LATC4 = 0;
+[e = . . _LATCbits 0 4 -> -> 0 `i `uc ]
+"85
+[; ;Control.c: 85:     LATEbits.LATE0 = 0;
+[e = . . _LATEbits 0 0 -> -> 0 `i `uc ]
+"86
+[; ;Control.c: 86:     LATEbits.LATE1 = 0;
+[e = . . _LATEbits 0 1 -> -> 0 `i `uc ]
+"87
+[; ;Control.c: 87:     LATEbits.LATE2 = 0;
+[e = . . _LATEbits 0 2 -> -> 0 `i `uc ]
+"88
+[; ;Control.c: 88:     LATBbits.LATB6 = 0;
+[e = . . _LATBbits 0 6 -> -> 0 `i `uc ]
+"89
+[; ;Control.c: 89:     LATBbits.LATB7 = 0;
+[e = . . _LATBbits 0 7 -> -> 0 `i `uc ]
+"90
+[; ;Control.c: 90: }
+[e :UE 296 ]
+}
+"119
+[; ;Control.c: 119: static const unsigned char D_SETPOINT[12] = {
+[v _D_SETPOINT `Cuc ~T0 @X0 -> 12 `i s ]
+[i _D_SETPOINT
+:U ..
+-> -> 0 `i `uc
+-> -> 0 `i `uc
+-> -> 0 `i `uc
+-> -> 109 `i `uc
+-> -> 121 `i `uc
+-> -> 120 `i `uc
+-> -> 115 `i `uc
+-> -> 63 `i `uc
+-> -> 6 `i `uc
+-> -> 55 `i `uc
+-> -> 120 `i `uc
+-> -> 0 `i `uc
+..
+]
+"135
+[; ;Control.c: 135: static const unsigned char D_GUARDADO[12] = {
+[v _D_GUARDADO `Cuc ~T0 @X0 -> 12 `i s ]
+[i _D_GUARDADO
+:U ..
+-> -> 0 `i `uc
+-> -> 0 `i `uc
+-> -> 0 `i `uc
+-> -> 61 `i `uc
+-> -> 62 `i `uc
+-> -> 119 `i `uc
+-> -> 80 `i `uc
+-> -> 94 `i `uc
+-> -> 119 `i `uc
+-> -> 94 `i `uc
+-> -> 63 `i `uc
+-> -> 0 `i `uc
+..
+]
+"150
+[; ;Control.c: 150: static unsigned char Cfg_Fase = 0;
+[v _Cfg_Fase `uc ~T0 @X0 1 s ]
+[i _Cfg_Fase
+-> -> 0 `i `uc
+]
+"151
+[; ;Control.c: 151: static unsigned char Cfg_Inactivo = 0;
+[v _Cfg_Inactivo `uc ~T0 @X0 1 s ]
+[i _Cfg_Inactivo
+-> -> 0 `i `uc
+]
+"152
+[; ;Control.c: 152: static unsigned char Cfg_Paso = 0;
+[v _Cfg_Paso `uc ~T0 @X0 1 s ]
+[i _Cfg_Paso
+-> -> 0 `i `uc
+]
+"153
+[; ;Control.c: 153: static unsigned char Cfg_T = 0;
+[v _Cfg_T `uc ~T0 @X0 1 s ]
+[i _Cfg_T
+-> -> 0 `i `uc
+]
+"154
+[; ;Control.c: 154: static unsigned char Cfg_Quieto = 0;
+[v _Cfg_Quieto `uc ~T0 @X0 1 s ]
+[i _Cfg_Quieto
+-> -> 0 `i `uc
+]
+"155
+[; ;Control.c: 155: static unsigned char Cfg_Visible = 1;
+[v _Cfg_Visible `uc ~T0 @X0 1 s ]
+[i _Cfg_Visible
+-> -> 1 `i `uc
+]
+"156
+[; ;Control.c: 156: static unsigned char Cfg_Redibujar = 0;
+[v _Cfg_Redibujar `uc ~T0 @X0 1 s ]
+[i _Cfg_Redibujar
+-> -> 0 `i `uc
+]
+"157
+[; ;Control.c: 157: static int Cfg_Dec = 0;
+[v _Cfg_Dec `i ~T0 @X0 1 s ]
+[i _Cfg_Dec
+-> 0 `i
+]
+"161
+[; ;Control.c: 161: static int A_Decimas(float v) {
+[v _A_Decimas `(i ~T0 @X0 1 sf1`f ]
+{
+[e :U _A_Decimas ]
+[v _v `f ~T0 @X0 1 r1 ]
+[f ]
+"162
+[; ;Control.c: 162:     return (int)(v * 10.0f + (v >= 0 ? 0.5f : -0.5f));
+[e ) -> + * _v -> .10.0 `f ? >= _v -> -> 0 `i `f : -> .0.5 `f -U -> .0.5 `f `i ]
+[e $UE 297  ]
+"163
+[; ;Control.c: 163: }
+[e :UE 297 ]
+}
+"166
+[; ;Control.c: 166: static float Dec_A_Celsius(int d) {
+[v _Dec_A_Celsius `(f ~T0 @X0 1 sf1`i ]
+{
+[e :U _Dec_A_Celsius ]
+[v _d `i ~T0 @X0 1 r1 ]
+[f ]
+"167
+[; ;Control.c: 167:     if (Reefer_Celcius) return (float)d / 10.0f;
+[e $ ! != -> _Reefer_Celcius `i -> 0 `i 299  ]
+[e ) / -> _d `f -> .10.0 `f ]
+[e $UE 298  ]
+[e :U 299 ]
+"168
+[; ;Control.c: 168:     return ((float)d / 10.0f - 32.0f) * 5.0f / 9.0f;
+[e ) / * - / -> _d `f -> .10.0 `f -> .32.0 `f -> .5.0 `f -> .9.0 `f ]
+[e $UE 298  ]
+"169
+[; ;Control.c: 169: }
+[e :UE 298 ]
+}
+"172
+[; ;Control.c: 172: static void Cfg_Sincronizar(void) {
+[v _Cfg_Sincronizar `(v ~T0 @X0 1 sf ]
+{
+[e :U _Cfg_Sincronizar ]
+[f ]
+"173
+[; ;Control.c: 173:     if (Reefer_Celcius) Cfg_Dec = A_Decimas(Reefer_Aux_Setpoint);
+[e $ ! != -> _Reefer_Celcius `i -> 0 `i 301  ]
+[e = _Cfg_Dec ( _A_Decimas (1 _Reefer_Aux_Setpoint ]
+[e $U 302  ]
+"174
+[; ;Control.c: 174:     else Cfg_Dec = A_Decimas(Reefer_Aux_Setpoint * 9.0f / 5.0f + 32.0f);
+[e :U 301 ]
+[e = _Cfg_Dec ( _A_Decimas (1 + / * _Reefer_Aux_Setpoint -> .9.0 `f -> .5.0 `f -> .32.0 `f ]
+[e :U 302 ]
+"175
+[; ;Control.c: 175: }
+[e :UE 300 ]
+}
+"177
+[; ;Control.c: 177: void Config_Tick100ms(void) {
+[v _Config_Tick100ms `(v ~T0 @X0 1 ef ]
+{
+[e :U _Config_Tick100ms ]
+[f ]
+"178
+[; ;Control.c: 178:     Cfg_T++;
+[e ++ _Cfg_T -> -> 1 `i `uc ]
+"179
+[; ;Control.c: 179:     if (Cfg_Quieto < 255) Cfg_Quieto++;
+[e $ ! < -> _Cfg_Quieto `i -> 255 `i 304  ]
+[e ++ _Cfg_Quieto -> -> 1 `i `uc ]
+[e :U 304 ]
+"180
+[; ;Control.c: 180:     if (Keypad_Activa()) Cfg_Inactivo = 0;
+[e $ ! != -> ( _Keypad_Activa ..  `i -> 0 `i 305  ]
+[e = _Cfg_Inactivo -> -> 0 `i `uc ]
+[e $U 306  ]
+"181
+[; ;Control.c: 181:     else if (Cfg_Inactivo < 255) Cfg_Inactivo++;
+[e :U 305 ]
+[e $ ! < -> _Cfg_Inactivo `i -> 255 `i 307  ]
+[e ++ _Cfg_Inactivo -> -> 1 `i `uc ]
+[e :U 307 ]
+[e :U 306 ]
+"182
+[; ;Control.c: 182: }
+[e :UE 303 ]
+}
+"185
+[; ;Control.c: 185: static void Config_Salir(void) {
+[v _Config_Salir `(v ~T0 @X0 1 sf ]
+{
+[e :U _Config_Salir ]
+[f ]
+"186
+[; ;Control.c: 186:     State_Proceso = 2;
+[e = _State_Proceso -> -> 2 `i `uc ]
+"187
+[; ;Control.c: 187:     T_Run = 0;
+[e = _T_Run -> -> 0 `i `uc ]
+"188
+[; ;Control.c: 188:     Old_State = 100;
+[e = _Old_State -> -> 100 `i `uc ]
+"189
+[; ;Control.c: 189: }
+[e :UE 308 ]
+}
+"192
+[; ;Control.c: 192: void Config_Tecla_Set(void) {
+[v _Config_Tecla_Set `(v ~T0 @X0 1 ef ]
+{
+[e :U _Config_Tecla_Set ]
+[f ]
+"193
+[; ;Control.c: 193:     if (State_Proceso == 2) {
+[e $ ! == -> _State_Proceso `i -> 2 `i 310  ]
+{
+"194
+[; ;Control.c: 194:         State_Proceso = 3;
+[e = _State_Proceso -> -> 3 `i `uc ]
+"195
+[; ;Control.c: 195:         Cfg_Fase = 0;
+[e = _Cfg_Fase -> -> 0 `i `uc ]
+"196
+[; ;Control.c: 196:         Cfg_Paso = 0;
+[e = _Cfg_Paso -> -> 0 `i `uc ]
+"197
+[; ;Control.c: 197:         Cfg_T = 0;
+[e = _Cfg_T -> -> 0 `i `uc ]
+"198
+[; ;Control.c: 198:         Cfg_Inactivo = 0;
+[e = _Cfg_Inactivo -> -> 0 `i `uc ]
+"199
+[; ;Control.c: 199:         Old_State = 100;
+[e = _Old_State -> -> 100 `i `uc ]
+"200
+[; ;Control.c: 200:         HC595_Leds(0b0001 | 0b0010);
+[e ( _HC595_Leds (1 -> | -> 1 `i -> 2 `i `uc ]
+"201
+[; ;Control.c: 201:     }
+}
+[e :U 310 ]
+"202
+[; ;Control.c: 202: }
+[e :UE 309 ]
+}
+"205
+[; ;Control.c: 205: void Config_Enter_Corto(void) {
+[v _Config_Enter_Corto `(v ~T0 @X0 1 ef ]
+{
+[e :U _Config_Enter_Corto ]
+[f ]
+"206
+[; ;Control.c: 206:     if (State_Proceso == 3 && Cfg_Fase != 2) {
+[e $ ! && == -> _State_Proceso `i -> 3 `i != -> _Cfg_Fase `i -> 2 `i 312  ]
+{
+"207
+[; ;Control.c: 207:         Config_Salir();
+[e ( _Config_Salir ..  ]
+"208
+[; ;Control.c: 208:     }
+}
+[e :U 312 ]
+"209
+[; ;Control.c: 209: }
+[e :UE 311 ]
+}
+"212
+[; ;Control.c: 212: void Config_Enter_Largo(void) {
+[v _Config_Enter_Largo `(v ~T0 @X0 1 ef ]
+{
+[e :U _Config_Enter_Largo ]
+[f ]
+"213
+[; ;Control.c: 213:     if (State_Proceso == 3 && Cfg_Fase == 1) {
+[e $ ! && == -> _State_Proceso `i -> 3 `i == -> _Cfg_Fase `i -> 1 `i 314  ]
+{
+"214
+[; ;Control.c: 214:         Reefer_Setpoint = Reefer_Aux_Setpoint;
+[e = _Reefer_Setpoint _Reefer_Aux_Setpoint ]
+"215
+[; ;Control.c: 215:         Set_SP(Reefer_Setpoint);
+[e ( _Set_SP (1 _Reefer_Setpoint ]
+"216
+[; ;Control.c: 216:         Cfg_Fase = 2;
+[e = _Cfg_Fase -> -> 2 `i `uc ]
+"217
+[; ;Control.c: 217:         Cfg_Paso = 0;
+[e = _Cfg_Paso -> -> 0 `i `uc ]
+"218
+[; ;Control.c: 218:         Cfg_T = 0;
+[e = _Cfg_T -> -> 0 `i `uc ]
+"219
+[; ;Control.c: 219:         Old_State = 100;
+[e = _Old_State -> -> 100 `i `uc ]
+"220
+[; ;Control.c: 220:     }
+}
+[e :U 314 ]
+"221
+[; ;Control.c: 221: }
+[e :UE 313 ]
+}
+"225
+[; ;Control.c: 225: void Config_Cambiar(signed char Paso) {
+[v _Config_Cambiar `(v ~T0 @X0 1 ef1`c ]
+{
+[e :U _Config_Cambiar ]
+[v _Paso `c ~T0 @X0 1 r1 ]
+[f ]
+"226
+[; ;Control.c: 226:     int d, Min, Max;
+[v _d `i ~T0 @X0 1 a ]
+[v _Min `i ~T0 @X0 1 a ]
+[v _Max `i ~T0 @X0 1 a ]
+"227
+[; ;Control.c: 227:     if (State_Proceso != 3 || Cfg_Fase != 1) return;
+[e $ ! || != -> _State_Proceso `i -> 3 `i != -> _Cfg_Fase `i -> 1 `i 316  ]
+[e $UE 315  ]
+[e :U 316 ]
+"229
+[; ;Control.c: 229:     if (Reefer_Celcius) { Min = (-300); Max = (300); }
+[e $ ! != -> _Reefer_Celcius `i -> 0 `i 317  ]
+{
+[e = _Min -U -> 300 `i ]
+[e = _Max -> 300 `i ]
+}
+[e $U 318  ]
+"230
+[; ;Control.c: 230:     else { Min = ((-300) * 9 / 5 + 320); Max = ((300) * 9 / 5 + 320); }
+[e :U 317 ]
+{
+[e = _Min + / * -U -> 300 `i -> 9 `i -> 5 `i -> 320 `i ]
+[e = _Max + / * -> 300 `i -> 9 `i -> 5 `i -> 320 `i ]
+}
+[e :U 318 ]
+"232
+[; ;Control.c: 232:     d = Cfg_Dec + Paso;
+[e = _d + _Cfg_Dec -> _Paso `i ]
+"233
+[; ;Control.c: 233:     if (d < Min) d = Min;
+[e $ ! < _d _Min 319  ]
+[e = _d _Min ]
+[e :U 319 ]
+"234
+[; ;Control.c: 234:     if (d > Max) d = Max;
+[e $ ! > _d _Max 320  ]
+[e = _d _Max ]
+[e :U 320 ]
+"235
+[; ;Control.c: 235:     Cfg_Dec = d;
+[e = _Cfg_Dec _d ]
+"236
+[; ;Control.c: 236:     Reefer_Aux_Setpoint = Dec_A_Celsius(d);
+[e = _Reefer_Aux_Setpoint ( _Dec_A_Celsius (1 _d ]
+"238
+[; ;Control.c: 238:     Cfg_Quieto = 0;
+[e = _Cfg_Quieto -> -> 0 `i `uc ]
+"239
+[; ;Control.c: 239:     Cfg_Visible = 1;
+[e = _Cfg_Visible -> -> 1 `i `uc ]
+"240
+[; ;Control.c: 240:     Cfg_T = 0;
+[e = _Cfg_T -> -> 0 `i `uc ]
+"241
+[; ;Control.c: 241:     Cfg_Redibujar = 1;
+[e = _Cfg_Redibujar -> -> 1 `i `uc ]
+"242
+[; ;Control.c: 242: }
+[e :UE 315 ]
+}
+"244
+[; ;Control.c: 244: void Config_Tecla_Up(void) { Config_Cambiar(+1); }
+[v _Config_Tecla_Up `(v ~T0 @X0 1 ef ]
+{
+[e :U _Config_Tecla_Up ]
+[f ]
+[e ( _Config_Cambiar (1 -> -> 1 `i `c ]
+[e :UE 321 ]
+}
+"245
+[; ;Control.c: 245: void Config_Tecla_Down(void) { Config_Cambiar(-1); }
+[v _Config_Tecla_Down `(v ~T0 @X0 1 ef ]
+{
+[e :U _Config_Tecla_Down ]
+[f ]
+[e ( _Config_Cambiar (1 -> -U -> 1 `i `c ]
+[e :UE 322 ]
+}
+"269
+[; ;Control.c: 269: static unsigned char Ctrl_Estado = 0;
+[v _Ctrl_Estado `uc ~T0 @X0 1 s ]
+[i _Ctrl_Estado
+-> -> 0 `i `uc
+]
+"270
+[; ;Control.c: 270: static unsigned char Ctrl_Paso = 0;
+[v _Ctrl_Paso `uc ~T0 @X0 1 s ]
+[i _Ctrl_Paso
+-> -> 0 `i `uc
+]
+"271
+[; ;Control.c: 271: static unsigned char Ctrl_T = 0;
+[v _Ctrl_T `uc ~T0 @X0 1 s ]
+[i _Ctrl_T
+-> -> 0 `i `uc
+]
+"272
+[; ;Control.c: 272: static unsigned char Ctrl_Sensores = 0;
+[v _Ctrl_Sensores `uc ~T0 @X0 1 s ]
+[i _Ctrl_Sensores
+-> -> 0 `i `uc
+]
+"273
+[; ;Control.c: 273: static unsigned int Comp_Off_T = 1200u;
+[v _Comp_Off_T `ui ~T0 @X0 1 s ]
+[i _Comp_Off_T
+-> 1200 `ui
+]
+"277
+[; ;Control.c: 277: void Control_Apagar_Todo(void) {
+[v _Control_Apagar_Todo `(v ~T0 @X0 1 ef ]
+{
+[e :U _Control_Apagar_Todo ]
+[f ]
+"278
+[; ;Control.c: 278:     LATDbits.LATD5 = 1;
+[e = . . _LATDbits 0 5 -> -> 1 `i `uc ]
+"279
+[; ;Control.c: 279:     LATDbits.LATD6 = 1;
+[e = . . _LATDbits 0 6 -> -> 1 `i `uc ]
+"280
+[; ;Control.c: 280:     LATBbits.LATB0 = 1;
+[e = . . _LATBbits 0 0 -> -> 1 `i `uc ]
+"281
+[; ;Control.c: 281:     LATBbits.LATB1 = 1;
+[e = . . _LATBbits 0 1 -> -> 1 `i `uc ]
+"282
+[; ;Control.c: 282:     LATBbits.LATB2 = 1;
+[e = . . _LATBbits 0 2 -> -> 1 `i `uc ]
+"283
+[; ;Control.c: 283:     LATBbits.LATB3 = 1;
+[e = . . _LATBbits 0 3 -> -> 1 `i `uc ]
+"284
+[; ;Control.c: 284:     LATBbits.LATB4 = 1;
+[e = . . _LATBbits 0 4 -> -> 1 `i `uc ]
+"285
+[; ;Control.c: 285: }
+[e :UE 323 ]
+}
+"287
+[; ;Control.c: 287: static void Control_Apagar_Frio(void) {
+[v _Control_Apagar_Frio `(v ~T0 @X0 1 sf ]
+{
+[e :U _Control_Apagar_Frio ]
+[f ]
+"288
+[; ;Control.c: 288:     LATDbits.LATD5 = 1;
+[e = . . _LATDbits 0 5 -> -> 1 `i `uc ]
+"289
+[; ;Control.c: 289:     LATDbits.LATD6 = 1;
+[e = . . _LATDbits 0 6 -> -> 1 `i `uc ]
+"290
+[; ;Control.c: 290:     LATBbits.LATB4 = 1;
+[e = . . _LATBbits 0 4 -> -> 1 `i `uc ]
+"291
+[; ;Control.c: 291: }
+[e :UE 324 ]
+}
+"294
+[; ;Control.c: 294: static void Control_Iniciar_Secuencia(void) {
+[v _Control_Iniciar_Secuencia `(v ~T0 @X0 1 sf ]
+{
+[e :U _Control_Iniciar_Secuencia ]
+[f ]
+"295
+[; ;Control.c: 295:     Ctrl_Estado = 0;
+[e = _Ctrl_Estado -> -> 0 `i `uc ]
+"296
+[; ;Control.c: 296:     Ctrl_Paso = 0;
+[e = _Ctrl_Paso -> -> 0 `i `uc ]
+"297
+[; ;Control.c: 297:     Ctrl_T = 0;
+[e = _Ctrl_T -> -> 0 `i `uc ]
+"298
+[; ;Control.c: 298: }
+[e :UE 325 ]
+}
+"300
+[; ;Control.c: 300: static void Control_Refrigeracion(void) {
+[v _Control_Refrigeracion `(v ~T0 @X0 1 sf ]
+{
+[e :U _Control_Refrigeracion ]
+[f ]
+"301
+[; ;Control.c: 301:     float Sp = Reefer_Setpoint;
+[v _Sp `f ~T0 @X0 1 a ]
+[e = _Sp _Reefer_Setpoint ]
+"302
+[; ;Control.c: 302:     unsigned char Fresco = (Sp >= 0.0f);
+[v _Fresco `uc ~T0 @X0 1 a ]
+[e = _Fresco -> -> >= _Sp -> .0.0 `f `i `uc ]
+"303
+[; ;Control.c: 303:     unsigned char Falla_Sum = ((Reefer_Suministro) > 500.0f || (Reefer_Suministro) < -500.0f);
+[v _Falla_Sum `uc ~T0 @X0 1 a ]
+[e = _Falla_Sum -> -> || > _Reefer_Suministro -> .500.0 `f < _Reefer_Suministro -U -> .500.0 `f `i `uc ]
+"304
+[; ;Control.c: 304:     unsigned char Falla_Ret = ((Reefer_Retorno) > 500.0f || (Reefer_Retorno) < -500.0f);
+[v _Falla_Ret `uc ~T0 @X0 1 a ]
+[e = _Falla_Ret -> -> || > _Reefer_Retorno -> .500.0 `f < _Reefer_Retorno -U -> .500.0 `f `i `uc ]
+"305
+[; ;Control.c: 305:     float Sensor, Dif_Off, Dif_On;
+[v _Sensor `f ~T0 @X0 1 a ]
+[v _Dif_Off `f ~T0 @X0 1 a ]
+[v _Dif_On `f ~T0 @X0 1 a ]
+"307
+[; ;Control.c: 307:     LATBbits.LATB0 = 1;
+[e = . . _LATBbits 0 0 -> -> 1 `i `uc ]
+"310
+[; ;Control.c: 310:     if (Falla_Sum && Falla_Ret) {
+[e $ ! && != -> _Falla_Sum `i -> 0 `i != -> _Falla_Ret `i -> 0 `i 327  ]
+{
+"311
+[; ;Control.c: 311:         Control_Apagar_Frio();
+[e ( _Control_Apagar_Frio ..  ]
+"312
+[; ;Control.c: 312:         Ctrl_Estado = 2;
+[e = _Ctrl_Estado -> -> 2 `i `uc ]
+"313
+[; ;Control.c: 313:         return;
+[e $UE 326  ]
+"314
+[; ;Control.c: 314:     }
+}
+[e :U 327 ]
+"317
+[; ;Control.c: 317:     if (Fresco) {
+[e $ ! != -> _Fresco `i -> 0 `i 328  ]
+{
+"318
+[; ;Control.c: 318:         Sensor = Falla_Sum ? Reefer_Retorno : Reefer_Suministro;
+[e = _Sensor ? != -> _Falla_Sum `i -> 0 `i : _Reefer_Retorno _Reefer_Suministro ]
+"319
+[; ;Control.c: 319:         Dif_Off = 2.0f;
+[e = _Dif_Off -> .2.0 `f ]
+"320
+[; ;Control.c: 320:         Dif_On = 1.0f;
+[e = _Dif_On -> .1.0 `f ]
+"321
+[; ;Control.c: 321:     } else {
+}
+[e $U 329  ]
+[e :U 328 ]
+{
+"322
+[; ;Control.c: 322:         Sensor = Falla_Ret ? Reefer_Suministro : Reefer_Retorno;
+[e = _Sensor ? != -> _Falla_Ret `i -> 0 `i : _Reefer_Suministro _Reefer_Retorno ]
+"323
+[; ;Control.c: 323:         Dif_Off = 1.0f;
+[e = _Dif_Off -> .1.0 `f ]
+"324
+[; ;Control.c: 324:         Dif_On = 0.5f;
+[e = _Dif_On -> .0.5 `f ]
+"325
+[; ;Control.c: 325:     }
+}
+[e :U 329 ]
+"327
+[; ;Control.c: 327:     switch (Ctrl_Estado) {
+[e $U 331  ]
+{
+"328
+[; ;Control.c: 328:         case 0:
+[e :U 332 ]
+"329
+[; ;Control.c: 329:             Ctrl_T++;
+[e ++ _Ctrl_T -> -> 1 `i `uc ]
+"330
+[; ;Control.c: 330:             if (Ctrl_Paso == 0) {
+[e $ ! == -> _Ctrl_Paso `i -> 0 `i 333  ]
+{
+"331
+[; ;Control.c: 331:                 LATBbits.LATB4 = 0;
+[e = . . _LATBbits 0 4 -> -> 0 `i `uc ]
+"332
+[; ;Control.c: 332:                 Ctrl_Paso = 1;
+[e = _Ctrl_Paso -> -> 1 `i `uc ]
+"333
+[; ;Control.c: 333:                 Ctrl_T = 0;
+[e = _Ctrl_T -> -> 0 `i `uc ]
+"334
+[; ;Control.c: 334:             } else if (Ctrl_Paso == 1 && Ctrl_T >= 20) {
+}
+[e $U 334  ]
+[e :U 333 ]
+[e $ ! && == -> _Ctrl_Paso `i -> 1 `i >= -> _Ctrl_T `i -> 20 `i 335  ]
+{
+"335
+[; ;Control.c: 335:                 LATDbits.LATD6 = 0;
+[e = . . _LATDbits 0 6 -> -> 0 `i `uc ]
+"336
+[; ;Control.c: 336:                 Ctrl_Paso = 2;
+[e = _Ctrl_Paso -> -> 2 `i `uc ]
+"337
+[; ;Control.c: 337:                 Ctrl_T = 0;
+[e = _Ctrl_T -> -> 0 `i `uc ]
+"338
+[; ;Control.c: 338:             } else if (Ctrl_Paso == 2 && Ctrl_T >= 20 &&
+}
+[e $U 336  ]
+[e :U 335 ]
+[e $ ! && && == -> _Ctrl_Paso `i -> 2 `i >= -> _Ctrl_T `i -> 20 `i >= _Comp_Off_T -> 1200 `ui 337  ]
+"339
+[; ;Control.c: 339:                        Comp_Off_T >= 1200u) {
+{
+"341
+[; ;Control.c: 341:                 LATDbits.LATD5 = 0;
+[e = . . _LATDbits 0 5 -> -> 0 `i `uc ]
+"342
+[; ;Control.c: 342:                 Ctrl_Estado = 1;
+[e = _Ctrl_Estado -> -> 1 `i `uc ]
+"343
+[; ;Control.c: 343:             }
+}
+[e :U 337 ]
+[e :U 336 ]
+[e :U 334 ]
+"344
+[; ;Control.c: 344:             break;
+[e $U 330  ]
+"346
+[; ;Control.c: 346:         case 1:
+[e :U 338 ]
+"347
+[; ;Control.c: 347:             if (Sensor <= Sp - Dif_Off) {
+[e $ ! <= _Sensor - _Sp _Dif_Off 339  ]
+{
+"348
+[; ;Control.c: 348:                 Control_Apagar_Frio();
+[e ( _Control_Apagar_Frio ..  ]
+"349
+[; ;Control.c: 349:                 Ctrl_Estado = 2;
+[e = _Ctrl_Estado -> -> 2 `i `uc ]
+"350
+[; ;Control.c: 350:             }
+}
+[e :U 339 ]
+"351
+[; ;Control.c: 351:             break;
+[e $U 330  ]
+"353
+[; ;Control.c: 353:         case 2:
+[e :U 340 ]
+"354
+[; ;Control.c: 354:         default:
+[e :U 341 ]
+"355
+[; ;Control.c: 355:             if (Sensor >= Sp + Dif_On) Control_Iniciar_Secuencia();
+[e $ ! >= _Sensor + _Sp _Dif_On 342  ]
+[e ( _Control_Iniciar_Secuencia ..  ]
+[e :U 342 ]
+"356
+[; ;Control.c: 356:             break;
+[e $U 330  ]
+"357
+[; ;Control.c: 357:     }
+}
+[e $U 330  ]
+[e :U 331 ]
+[e [\ _Ctrl_Estado , $ -> 0 `i 332
+ , $ -> 1 `i 338
+ , $ -> 2 `i 340
+ 341 ]
+[e :U 330 ]
+"358
+[; ;Control.c: 358: }
+[e :UE 326 ]
+}
+"366
+[; ;Control.c: 366: static const unsigned char D_DESHIELO[12] = {
+[v _D_DESHIELO `Cuc ~T0 @X0 -> 12 `i s ]
+[i _D_DESHIELO
+:U ..
+-> -> 0 `i `uc
+-> -> 0 `i `uc
+-> -> 0 `i `uc
+-> -> 94 `i `uc
+-> -> 121 `i `uc
+-> -> 113 `i `uc
+-> -> 80 `i `uc
+-> -> 63 `i `uc
+-> -> 109 `i `uc
+-> -> 120 `i `uc
+-> -> 0 `i `uc
+-> -> 0 `i `uc
+..
+]
+"381
+[; ;Control.c: 381: static unsigned char Def_Fase = 0;
+[v _Def_Fase `uc ~T0 @X0 1 s ]
+[i _Def_Fase
+-> -> 0 `i `uc
+]
+"382
+[; ;Control.c: 382: static unsigned char Def_Paso = 0;
+[v _Def_Paso `uc ~T0 @X0 1 s ]
+[i _Def_Paso
+-> -> 0 `i `uc
+]
+"383
+[; ;Control.c: 383: static unsigned char Def_T = 0;
+[v _Def_T `uc ~T0 @X0 1 s ]
+[i _Def_T
+-> -> 0 `i `uc
+]
+"384
+[; ;Control.c: 384: static unsigned int Def_Tiempo = 0;
+[v _Def_Tiempo `ui ~T0 @X0 1 s ]
+[i _Def_Tiempo
+-> -> 0 `i `ui
+]
+"387
+[; ;Control.c: 387: void Config_Tecla_Defrost(void) {
+[v _Config_Tecla_Defrost `(v ~T0 @X0 1 ef ]
+{
+[e :U _Config_Tecla_Defrost ]
+[f ]
+"388
+[; ;Control.c: 388:     if (State_Proceso != 2) return;
+[e $ ! != -> _State_Proceso `i -> 2 `i 344  ]
+[e $UE 343  ]
+[e :U 344 ]
+"389
+[; ;Control.c: 389:     Control_Apagar_Todo();
+[e ( _Control_Apagar_Todo ..  ]
+"390
+[; ;Control.c: 390:     LATBbits.LATB0 = 0;
+[e = . . _LATBbits 0 0 -> -> 0 `i `uc ]
+"391
+[; ;Control.c: 391:     State_Proceso = 4;
+[e = _State_Proceso -> -> 4 `i `uc ]
+"392
+[; ;Control.c: 392:     Def_Fase = 0;
+[e = _Def_Fase -> -> 0 `i `uc ]
+"393
+[; ;Control.c: 393:     Def_Paso = 0;
+[e = _Def_Paso -> -> 0 `i `uc ]
+"394
+[; ;Control.c: 394:     Def_T = 0;
+[e = _Def_T -> -> 0 `i `uc ]
+"395
+[; ;Control.c: 395:     Def_Tiempo = 0;
+[e = _Def_Tiempo -> -> 0 `i `ui ]
+"396
+[; ;Control.c: 396:     Old_State = 100;
+[e = _Old_State -> -> 100 `i `uc ]
+"397
+[; ;Control.c: 397: }
+[e :UE 343 ]
+}
+"400
+[; ;Control.c: 400: void Control_Task(void) {
+[v _Control_Task `(v ~T0 @X0 1 ef ]
+{
+[e :U _Control_Task ]
+[f ]
+"401
+[; ;Control.c: 401:     if (ADC_Nuevo) Ctrl_Sensores = 1;
+[e $ ! != -> _ADC_Nuevo `i -> 0 `i 346  ]
+[e = _Ctrl_Sensores -> -> 1 `i `uc ]
+[e :U 346 ]
+"404
+[; ;Control.c: 404:     if (LATDbits.LATD5 == 1) {
+[e $ ! == -> . . _LATDbits 0 5 `i -> 1 `i 347  ]
+{
+"405
+[; ;Control.c: 405:         if (Comp_Off_T < 65535u) Comp_Off_T++;
+[e $ ! < _Comp_Off_T -> 65535 `ui 348  ]
+[e ++ _Comp_Off_T -> -> 1 `i `ui ]
+[e :U 348 ]
+"406
+[; ;Control.c: 406:     } else {
+}
+[e $U 349  ]
+[e :U 347 ]
+{
+"407
+[; ;Control.c: 407:         Comp_Off_T = 0;
+[e = _Comp_Off_T -> -> 0 `i `ui ]
+"408
+[; ;Control.c: 408:     }
+}
+[e :U 349 ]
+"411
+[; ;Control.c: 411:     if (Config_F_Init == 0 || Ctrl_Sensores == 0) {
+[e $ ! || == -> _Config_F_Init `i -> 0 `i == -> _Ctrl_Sensores `i -> 0 `i 350  ]
+{
+"412
+[; ;Control.c: 412:         Control_Apagar_Todo();
+[e ( _Control_Apagar_Todo ..  ]
+"413
+[; ;Control.c: 413:         Control_Iniciar_Secuencia();
+[e ( _Control_Iniciar_Secuencia ..  ]
+"414
+[; ;Control.c: 414:         return;
+[e $UE 345  ]
+"415
+[; ;Control.c: 415:     }
+}
+[e :U 350 ]
+"417
+[; ;Control.c: 417:     switch (State_Proceso) {
+[e $U 352  ]
+{
+"418
+[; ;Control.c: 418:         case 2:
+[e :U 353 ]
+"419
+[; ;Control.c: 419:         case 3:
+[e :U 354 ]
+"420
+[; ;Control.c: 420:             Control_Refrigeracion();
+[e ( _Control_Refrigeracion ..  ]
+"421
+[; ;Control.c: 421:             break;
+[e $U 351  ]
+"423
+[; ;Control.c: 423:         case 4:
+[e :U 355 ]
+"424
+[; ;Control.c: 424:             Def_T++;
+[e ++ _Def_T -> -> 1 `i `uc ]
+"425
+[; ;Control.c: 425:             if (Def_Tiempo < 65535u) Def_Tiempo++;
+[e $ ! < _Def_Tiempo -> 65535 `ui 356  ]
+[e ++ _Def_Tiempo -> -> 1 `i `ui ]
+[e :U 356 ]
+"426
+[; ;Control.c: 426:             LATDbits.LATD5 = 1;
+[e = . . _LATDbits 0 5 -> -> 1 `i `uc ]
+"427
+[; ;Control.c: 427:             LATDbits.LATD6 = 1;
+[e = . . _LATDbits 0 6 -> -> 1 `i `uc ]
+"428
+[; ;Control.c: 428:             LATBbits.LATB4 = 1;
+[e = . . _LATBbits 0 4 -> -> 1 `i `uc ]
+"429
+[; ;Control.c: 429:             LATBbits.LATB0 = 0;
+[e = . . _LATBbits 0 0 -> -> 0 `i `uc ]
+"431
+[; ;Control.c: 431:             if ((!((Reefer_Evaporador) > 500.0f || (Reefer_Evaporador) < -500.0f) && Reefer_Evaporador >= 16.0f) ||
+[e $ ! || && ! || > _Reefer_Evaporador -> .500.0 `f < _Reefer_Evaporador -U -> .500.0 `f >= _Reefer_Evaporador -> .16.0 `f >= _Def_Tiempo -> 18000 `ui 357  ]
+"432
+[; ;Control.c: 432:                 Def_Tiempo >= 18000u) {
+{
+"434
+[; ;Control.c: 434:                 LATBbits.LATB0 = 1;
+[e = . . _LATBbits 0 0 -> -> 1 `i `uc ]
+"435
+[; ;Control.c: 435:                 State_Proceso = 2;
+[e = _State_Proceso -> -> 2 `i `uc ]
+"436
+[; ;Control.c: 436:                 V_Run = 0;
+[e = _V_Run -> -> 0 `i `uc ]
+"437
+[; ;Control.c: 437:                 T_Run = 0;
+[e = _T_Run -> -> 0 `i `uc ]
+"438
+[; ;Control.c: 438:                 Old_State = 100;
+[e = _Old_State -> -> 100 `i `uc ]
+"439
+[; ;Control.c: 439:                 Control_Iniciar_Secuencia();
+[e ( _Control_Iniciar_Secuencia ..  ]
+"440
+[; ;Control.c: 440:             }
+}
+[e :U 357 ]
+"441
+[; ;Control.c: 441:             break;
+[e $U 351  ]
+"443
+[; ;Control.c: 443:         default:
+[e :U 358 ]
+"444
+[; ;Control.c: 444:             Control_Apagar_Todo();
+[e ( _Control_Apagar_Todo ..  ]
+"445
+[; ;Control.c: 445:             Control_Iniciar_Secuencia();
+[e ( _Control_Iniciar_Secuencia ..  ]
+"446
+[; ;Control.c: 446:             break;
+[e $U 351  ]
+"447
+[; ;Control.c: 447:     }
+}
+[e $U 351  ]
+[e :U 352 ]
+[e [\ _State_Proceso , $ -> 2 `i 353
+ , $ -> 3 `i 354
+ , $ -> 4 `i 355
+ 358 ]
+[e :U 351 ]
+"448
+[; ;Control.c: 448: }
+[e :UE 345 ]
+}
+"450
+[; ;Control.c: 450: static void Print_Deshielo(void) {
+[v _Print_Deshielo `(v ~T0 @X0 1 sf ]
+{
+[e :U _Print_Deshielo ]
+[f ]
+"451
+[; ;Control.c: 451:     if (Def_Fase == 0) {
+[e $ ! == -> _Def_Fase `i -> 0 `i 360  ]
+{
+"452
+[; ;Control.c: 452:         if (Old_State != State_Proceso) {
+[e $ ! != -> _Old_State `i -> _State_Proceso `i 361  ]
+{
+"453
+[; ;Control.c: 453:             Mostrar_Texto(D_DESHIELO, Def_Paso);
+[e ( _Mostrar_Texto (2 , &U _D_DESHIELO _Def_Paso ]
+"454
+[; ;Control.c: 454:             HC595_Leds(0b0100);
+[e ( _HC595_Leds (1 -> -> 4 `i `uc ]
+"455
+[; ;Control.c: 455:             Old_State = State_Proceso;
+[e = _Old_State _State_Proceso ]
+"456
+[; ;Control.c: 456:         }
+}
+[e :U 361 ]
+"457
+[; ;Control.c: 457:         if (Def_T >= 2) {
+[e $ ! >= -> _Def_T `i -> 2 `i 362  ]
+{
+"458
+[; ;Control.c: 458:             Def_T = 0;
+[e = _Def_T -> -> 0 `i `uc ]
+"459
+[; ;Control.c: 459:             Def_Paso++;
+[e ++ _Def_Paso -> -> 1 `i `uc ]
+"460
+[; ;Control.c: 460:             Old_State = 100;
+[e = _Old_State -> -> 100 `i `uc ]
+"461
+[; ;Control.c: 461:             if (Def_Paso >= 10) {
+[e $ ! >= -> _Def_Paso `i -> 10 `i 363  ]
+{
+"462
+[; ;Control.c: 462:                 Def_Fase = 1;
+[e = _Def_Fase -> -> 1 `i `uc ]
+"463
+[; ;Control.c: 463:             }
+}
+[e :U 363 ]
+"464
+[; ;Control.c: 464:         }
+}
+[e :U 362 ]
+"465
+[; ;Control.c: 465:     } else {
+}
+[e $U 364  ]
+[e :U 360 ]
+{
+"466
+[; ;Control.c: 466:         if (Old_State != State_Proceso) {
+[e $ ! != -> _Old_State `i -> _State_Proceso `i 365  ]
+{
+"467
+[; ;Control.c: 467:             Display_Upload(Reefer_Evaporador);
+[e ( _Display_Upload (1 _Reefer_Evaporador ]
+"468
+[; ;Control.c: 468:             HC595_Leds(0b0100);
+[e ( _HC595_Leds (1 -> -> 4 `i `uc ]
+"469
+[; ;Control.c: 469:             Old_State = State_Proceso;
+[e = _Old_State _State_Proceso ]
+"470
+[; ;Control.c: 470:         }
+}
+[e :U 365 ]
+"471
+[; ;Control.c: 471:         if (Def_T >= 20) {
+[e $ ! >= -> _Def_T `i -> 20 `i 366  ]
+{
+"472
+[; ;Control.c: 472:             Def_T = 0;
+[e = _Def_T -> -> 0 `i `uc ]
+"473
+[; ;Control.c: 473:             Def_Paso = 0;
+[e = _Def_Paso -> -> 0 `i `uc ]
+"474
+[; ;Control.c: 474:             Def_Fase = 0;
+[e = _Def_Fase -> -> 0 `i `uc ]
+"475
+[; ;Control.c: 475:             Old_State = 100;
+[e = _Old_State -> -> 100 `i `uc ]
+"476
+[; ;Control.c: 476:         }
+}
+[e :U 366 ]
+"477
+[; ;Control.c: 477:     }
+}
+[e :U 364 ]
+"478
+[; ;Control.c: 478: }
+[e :UE 359 ]
+}
+"481
+[; ;Control.c: 481: static const unsigned char D_APAGADO[4] = {
+[v _D_APAGADO `Cuc ~T0 @X0 -> 4 `i s ]
+[i _D_APAGADO
+:U ..
+-> -> 0 `i `uc
+-> -> 63 `i `uc
+-> -> 113 `i `uc
+-> -> 113 `i `uc
+..
+]
+"490
+[; ;Control.c: 490: void Config_Tecla_Power(void) {
+[v _Config_Tecla_Power `(v ~T0 @X0 1 ef ]
+{
+[e :U _Config_Tecla_Power ]
+[f ]
+"491
+[; ;Control.c: 491:     if (Reefer_Power == 1) {
+[e $ ! == -> _Reefer_Power `i -> 1 `i 368  ]
+{
+"492
+[; ;Control.c: 492:         Set_Power_Off();
+[e ( _Set_Power_Off ..  ]
+"493
+[; ;Control.c: 493:         Control_Apagar_Todo();
+[e ( _Control_Apagar_Todo ..  ]
+"494
+[; ;Control.c: 494:         State_Proceso = 6;
+[e = _State_Proceso -> -> 6 `i `uc ]
+"495
+[; ;Control.c: 495:     } else {
+}
+[e $U 369  ]
+[e :U 368 ]
+{
+"496
+[; ;Control.c: 496:         Set_Power_On();
+[e ( _Set_Power_On ..  ]
+"497
+[; ;Control.c: 497:         State_Proceso = 2;
+[e = _State_Proceso -> -> 2 `i `uc ]
+"498
+[; ;Control.c: 498:         V_Run = 0;
+[e = _V_Run -> -> 0 `i `uc ]
+"499
+[; ;Control.c: 499:         T_Run = 0;
+[e = _T_Run -> -> 0 `i `uc ]
+"500
+[; ;Control.c: 500:     }
+}
+[e :U 369 ]
+"501
+[; ;Control.c: 501:     Old_State = 100;
+[e = _Old_State -> -> 100 `i `uc ]
+"502
+[; ;Control.c: 502: }
+[e :UE 367 ]
+}
+"505
+[; ;Control.c: 505: void Config_Tecla_Vista(void) {
+[v _Config_Tecla_Vista `(v ~T0 @X0 1 ef ]
+{
+[e :U _Config_Tecla_Vista ]
+[f ]
+"506
+[; ;Control.c: 506:     if (Reefer_Celcius == 0) Reefer_Celcius = 1;
+[e $ ! == -> _Reefer_Celcius `i -> 0 `i 371  ]
+[e = _Reefer_Celcius -> -> 1 `i `uc ]
+[e $U 372  ]
+"507
+[; ;Control.c: 507:     else Reefer_Celcius = 0;
+[e :U 371 ]
+[e = _Reefer_Celcius -> -> 0 `i `uc ]
+[e :U 372 ]
+"508
+[; ;Control.c: 508:     Set_Tipo(Reefer_Celcius);
+[e ( _Set_Tipo (1 _Reefer_Celcius ]
+"509
+[; ;Control.c: 509:     if (State_Proceso == 3 && Cfg_Fase == 1) {
+[e $ ! && == -> _State_Proceso `i -> 3 `i == -> _Cfg_Fase `i -> 1 `i 373  ]
+{
+"510
+[; ;Control.c: 510:         Cfg_Sincronizar();
+[e ( _Cfg_Sincronizar ..  ]
+"511
+[; ;Control.c: 511:     }
+}
+[e :U 373 ]
+"512
+[; ;Control.c: 512:     Old_State = 100;
+[e = _Old_State -> -> 100 `i `uc ]
+"513
+[; ;Control.c: 513:     Cfg_Redibujar = 1;
+[e = _Cfg_Redibujar -> -> 1 `i `uc ]
+"514
+[; ;Control.c: 514: }
+[e :UE 370 ]
+}
+"517
+[; ;Control.c: 517: static void Mostrar_Texto(const unsigned char *Texto, unsigned char Paso) {
+[v _Mostrar_Texto `(v ~T0 @X0 1 sf2`*Cuc`uc ]
+{
+[e :U _Mostrar_Texto ]
+[v _Texto `*Cuc ~T0 @X0 1 r1 ]
+[v _Paso `uc ~T0 @X0 1 r2 ]
+[f ]
+"518
+[; ;Control.c: 518:     for (unsigned char k = 0; k < 4; k++) {
+{
+[v _k `uc ~T0 @X0 1 a ]
+[e = _k -> -> 0 `i `uc ]
+[e $ < -> _k `i -> 4 `i 375  ]
+[e $U 376  ]
+[e :U 375 ]
+{
+"519
+[; ;Control.c: 519:         unsigned char p = Paso + k;
+[v _p `uc ~T0 @X0 1 a ]
+[e = _p -> + -> _Paso `i -> _k `i `uc ]
+"520
+[; ;Control.c: 520:         if (p >= 12) p -= 12;
+[e $ ! >= -> _p `i -> 12 `i 378  ]
+[e =- _p -> -> 12 `i `uc ]
+[e :U 378 ]
+"521
+[; ;Control.c: 521:         Show_Display[k] = Texto[p];
+[e = *U + &U _Show_Display * -> _k `ux -> -> # *U &U _Show_Display `ui `ux *U + _Texto * -> _p `ux -> -> # *U _Texto `ui `ux ]
+"522
+[; ;Control.c: 522:     }
+}
+[e ++ _k -> -> 1 `i `uc ]
+[e $ < -> _k `i -> 4 `i 375  ]
+[e :U 376 ]
+}
+"523
+[; ;Control.c: 523: }
+[e :UE 374 ]
+}
+"525
+[; ;Control.c: 525: static void Print_Config(void) {
+[v _Print_Config `(v ~T0 @X0 1 sf ]
+{
+[e :U _Print_Config ]
+[f ]
+"527
+[; ;Control.c: 527:     if (Cfg_Fase != 2 && Cfg_Inactivo >= 150) {
+[e $ ! && != -> _Cfg_Fase `i -> 2 `i >= -> _Cfg_Inactivo `i -> 150 `i 380  ]
+{
+"528
+[; ;Control.c: 528:         Config_Salir();
+[e ( _Config_Salir ..  ]
+"529
+[; ;Control.c: 529:         return;
+[e $UE 379  ]
+"530
+[; ;Control.c: 530:     }
+}
+[e :U 380 ]
+"532
+[; ;Control.c: 532:     if (Cfg_Fase == 2) {
+[e $ ! == -> _Cfg_Fase `i -> 2 `i 381  ]
+{
+"534
+[; ;Control.c: 534:         if (Old_State != State_Proceso) {
+[e $ ! != -> _Old_State `i -> _State_Proceso `i 382  ]
+{
+"535
+[; ;Control.c: 535:             Mostrar_Texto(D_GUARDADO, Cfg_Paso);
+[e ( _Mostrar_Texto (2 , &U _D_GUARDADO _Cfg_Paso ]
+"536
+[; ;Control.c: 536:             HC595_Leds(0b0001 | 0b0010);
+[e ( _HC595_Leds (1 -> | -> 1 `i -> 2 `i `uc ]
+"537
+[; ;Control.c: 537:             Old_State = State_Proceso;
+[e = _Old_State _State_Proceso ]
+"538
+[; ;Control.c: 538:         }
+}
+[e :U 382 ]
+"539
+[; ;Control.c: 539:         if (Cfg_T >= 2) {
+[e $ ! >= -> _Cfg_T `i -> 2 `i 383  ]
+{
+"540
+[; ;Control.c: 540:             Cfg_T = 0;
+[e = _Cfg_T -> -> 0 `i `uc ]
+"541
+[; ;Control.c: 541:             Cfg_Paso++;
+[e ++ _Cfg_Paso -> -> 1 `i `uc ]
+"542
+[; ;Control.c: 542:             Old_State = 100;
+[e = _Old_State -> -> 100 `i `uc ]
+"543
+[; ;Control.c: 543:             if (Cfg_Paso >= 10) {
+[e $ ! >= -> _Cfg_Paso `i -> 10 `i 384  ]
+{
+"544
+[; ;Control.c: 544:                 Config_Salir();
+[e ( _Config_Salir ..  ]
+"545
+[; ;Control.c: 545:                 V_Run = 4;
+[e = _V_Run -> -> 4 `i `uc ]
+"546
+[; ;Control.c: 546:             }
+}
+[e :U 384 ]
+"547
+[; ;Control.c: 547:         }
+}
+[e :U 383 ]
+"548
+[; ;Control.c: 548:     } else if (Cfg_Fase == 0) {
+}
+[e $U 385  ]
+[e :U 381 ]
+[e $ ! == -> _Cfg_Fase `i -> 0 `i 386  ]
+{
+"550
+[; ;Control.c: 550:         if (Old_State != State_Proceso) {
+[e $ ! != -> _Old_State `i -> _State_Proceso `i 387  ]
+{
+"551
+[; ;Control.c: 551:             Mostrar_Texto(D_SETPOINT, Cfg_Paso);
+[e ( _Mostrar_Texto (2 , &U _D_SETPOINT _Cfg_Paso ]
+"552
+[; ;Control.c: 552:             Old_State = State_Proceso;
+[e = _Old_State _State_Proceso ]
+"553
+[; ;Control.c: 553:         }
+}
+[e :U 387 ]
+"554
+[; ;Control.c: 554:         if (Cfg_T >= 2) {
+[e $ ! >= -> _Cfg_T `i -> 2 `i 388  ]
+{
+"555
+[; ;Control.c: 555:             Cfg_T = 0;
+[e = _Cfg_T -> -> 0 `i `uc ]
+"556
+[; ;Control.c: 556:             Cfg_Paso++;
+[e ++ _Cfg_Paso -> -> 1 `i `uc ]
+"557
+[; ;Control.c: 557:             Old_State = 100;
+[e = _Old_State -> -> 100 `i `uc ]
+"558
+[; ;Control.c: 558:             if (Cfg_Paso >= 10) {
+[e $ ! >= -> _Cfg_Paso `i -> 10 `i 389  ]
+{
+"560
+[; ;Control.c: 560:                 Cfg_Fase = 1;
+[e = _Cfg_Fase -> -> 1 `i `uc ]
+"561
+[; ;Control.c: 561:                 Reefer_Aux_Setpoint = Reefer_Setpoint;
+[e = _Reefer_Aux_Setpoint _Reefer_Setpoint ]
+"562
+[; ;Control.c: 562:                 Cfg_Sincronizar();
+[e ( _Cfg_Sincronizar ..  ]
+"563
+[; ;Control.c: 563:                 Cfg_Quieto = 0;
+[e = _Cfg_Quieto -> -> 0 `i `uc ]
+"564
+[; ;Control.c: 564:                 Cfg_Visible = 1;
+[e = _Cfg_Visible -> -> 1 `i `uc ]
+"565
+[; ;Control.c: 565:                 Cfg_Redibujar = 1;
+[e = _Cfg_Redibujar -> -> 1 `i `uc ]
+"566
+[; ;Control.c: 566:             }
+}
+[e :U 389 ]
+"567
+[; ;Control.c: 567:         }
+}
+[e :U 388 ]
+"568
+[; ;Control.c: 568:     } else {
+}
+[e $U 390  ]
+[e :U 386 ]
+{
+"570
+[; ;Control.c: 570:         if (Cfg_Quieto >= 30) {
+[e $ ! >= -> _Cfg_Quieto `i -> 30 `i 391  ]
+{
+"572
+[; ;Control.c: 572:             if (Cfg_T >= 5) {
+[e $ ! >= -> _Cfg_T `i -> 5 `i 392  ]
+{
+"573
+[; ;Control.c: 573:                 Cfg_T = 0;
+[e = _Cfg_T -> -> 0 `i `uc ]
+"574
+[; ;Control.c: 574:                 Cfg_Visible = !Cfg_Visible;
+[e = _Cfg_Visible -> -> ! != -> _Cfg_Visible `i -> 0 `i `i `uc ]
+"575
+[; ;Control.c: 575:                 Cfg_Redibujar = 1;
+[e = _Cfg_Redibujar -> -> 1 `i `uc ]
+"576
+[; ;Control.c: 576:             }
+}
+[e :U 392 ]
+"577
+[; ;Control.c: 577:         }
+}
+[e :U 391 ]
+"578
+[; ;Control.c: 578:         if (Cfg_Redibujar || Old_State != State_Proceso) {
+[e $ ! || != -> _Cfg_Redibujar `i -> 0 `i != -> _Old_State `i -> _State_Proceso `i 393  ]
+{
+"579
+[; ;Control.c: 579:             if (Cfg_Visible) {
+[e $ ! != -> _Cfg_Visible `i -> 0 `i 394  ]
+{
+"580
+[; ;Control.c: 580:                 Display_Upload(Reefer_Aux_Setpoint);
+[e ( _Display_Upload (1 _Reefer_Aux_Setpoint ]
+"581
+[; ;Control.c: 581:             } else {
+}
+[e $U 395  ]
+[e :U 394 ]
+{
+"582
+[; ;Control.c: 582:                 Show_Display[0] = D_Clear;
+[e = *U + &U _Show_Display * -> -> -> 0 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux _D_Clear ]
+"583
+[; ;Control.c: 583:                 Show_Display[1] = D_Clear;
+[e = *U + &U _Show_Display * -> -> -> 1 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux _D_Clear ]
+"584
+[; ;Control.c: 584:                 Show_Display[2] = D_Clear;
+[e = *U + &U _Show_Display * -> -> -> 2 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux _D_Clear ]
+"585
+[; ;Control.c: 585:                 Show_Display[3] = D_Clear;
+[e = *U + &U _Show_Display * -> -> -> 3 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux _D_Clear ]
+"586
+[; ;Control.c: 586:             }
+}
+[e :U 395 ]
+"587
+[; ;Control.c: 587:             HC595_Leds(0b0001 | 0b0010);
+[e ( _HC595_Leds (1 -> | -> 1 `i -> 2 `i `uc ]
+"588
+[; ;Control.c: 588:             Cfg_Redibujar = 0;
+[e = _Cfg_Redibujar -> -> 0 `i `uc ]
+"589
+[; ;Control.c: 589:             Old_State = State_Proceso;
+[e = _Old_State _State_Proceso ]
+"590
+[; ;Control.c: 590:         }
+}
+[e :U 393 ]
+"591
+[; ;Control.c: 591:     }
+}
+[e :U 390 ]
+[e :U 385 ]
+"592
+[; ;Control.c: 592: }
+[e :UE 379 ]
+}
+"594
+[; ;Control.c: 594: void Print_State(void) {
 [v _Print_State `(v ~T0 @X0 1 ef ]
 {
 [e :U _Print_State ]
 [f ]
-"83
-[; ;Control.c: 83:     if (State_Proceso == 1) {
-[e $ ! == -> _State_Proceso `i -> 1 `i 295  ]
+"597
+[; ;Control.c: 597:     if (State_Proceso == 2 && Reefer_Power == 0) {
+[e $ ! && == -> _State_Proceso `i -> 2 `i == -> _Reefer_Power `i -> 0 `i 397  ]
 {
-"84
-[; ;Control.c: 84:         if (Old_State != State_Proceso) {
-[e $ ! != -> _Old_State `i -> _State_Proceso `i 296  ]
+"598
+[; ;Control.c: 598:         State_Proceso = 6;
+[e = _State_Proceso -> -> 6 `i `uc ]
+"599
+[; ;Control.c: 599:         Old_State = 100;
+[e = _Old_State -> -> 100 `i `uc ]
+"600
+[; ;Control.c: 600:     }
+}
+[e :U 397 ]
+"601
+[; ;Control.c: 601:     if (State_Proceso == 6) {
+[e $ ! == -> _State_Proceso `i -> 6 `i 398  ]
 {
-"85
-[; ;Control.c: 85:             char pos1 = V_Inicio;
+"602
+[; ;Control.c: 602:         if (Old_State != State_Proceso) {
+[e $ ! != -> _Old_State `i -> _State_Proceso `i 399  ]
+{
+"603
+[; ;Control.c: 603:             Show_Display[0] = D_APAGADO[0];
+[e = *U + &U _Show_Display * -> -> -> 0 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_APAGADO * -> -> -> 0 `i `ui `ux -> -> # *U &U _D_APAGADO `ui `ux ]
+"604
+[; ;Control.c: 604:             Show_Display[1] = D_APAGADO[1];
+[e = *U + &U _Show_Display * -> -> -> 1 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_APAGADO * -> -> -> 1 `i `ui `ux -> -> # *U &U _D_APAGADO `ui `ux ]
+"605
+[; ;Control.c: 605:             Show_Display[2] = D_APAGADO[2];
+[e = *U + &U _Show_Display * -> -> -> 2 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_APAGADO * -> -> -> 2 `i `ui `ux -> -> # *U &U _D_APAGADO `ui `ux ]
+"606
+[; ;Control.c: 606:             Show_Display[3] = D_APAGADO[3];
+[e = *U + &U _Show_Display * -> -> -> 3 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_APAGADO * -> -> -> 3 `i `ui `ux -> -> # *U &U _D_APAGADO `ui `ux ]
+"607
+[; ;Control.c: 607:             HC595_Leds(0b0000);
+[e ( _HC595_Leds (1 -> -> 0 `i `uc ]
+"608
+[; ;Control.c: 608:             Old_State = State_Proceso;
+[e = _Old_State _State_Proceso ]
+"609
+[; ;Control.c: 609:         }
+}
+[e :U 399 ]
+"610
+[; ;Control.c: 610:         return;
+[e $UE 396  ]
+"611
+[; ;Control.c: 611:     }
+}
+[e :U 398 ]
+"612
+[; ;Control.c: 612:     if (State_Proceso == 4) {
+[e $ ! == -> _State_Proceso `i -> 4 `i 400  ]
+{
+"613
+[; ;Control.c: 613:         Print_Deshielo();
+[e ( _Print_Deshielo ..  ]
+"614
+[; ;Control.c: 614:         return;
+[e $UE 396  ]
+"615
+[; ;Control.c: 615:     }
+}
+[e :U 400 ]
+"616
+[; ;Control.c: 616:     if (State_Proceso == 3) {
+[e $ ! == -> _State_Proceso `i -> 3 `i 401  ]
+{
+"617
+[; ;Control.c: 617:         Print_Config();
+[e ( _Print_Config ..  ]
+"618
+[; ;Control.c: 618:         return;
+[e $UE 396  ]
+"619
+[; ;Control.c: 619:     }
+}
+[e :U 401 ]
+"620
+[; ;Control.c: 620:     if (State_Proceso == 1) {
+[e $ ! == -> _State_Proceso `i -> 1 `i 402  ]
+{
+"621
+[; ;Control.c: 621:         if (Old_State != State_Proceso) {
+[e $ ! != -> _Old_State `i -> _State_Proceso `i 403  ]
+{
+"622
+[; ;Control.c: 622:             char pos1 = V_Inicio;
 [v _pos1 `uc ~T0 @X0 1 a ]
 [e = _pos1 _V_Inicio ]
-"86
-[; ;Control.c: 86:             char pos2 = V_Inicio + 1;
+"623
+[; ;Control.c: 623:             char pos2 = V_Inicio + 1;
 [v _pos2 `uc ~T0 @X0 1 a ]
 [e = _pos2 -> + -> _V_Inicio `i -> 1 `i `uc ]
-"87
-[; ;Control.c: 87:             char pos3 = V_Inicio + 2;
+"624
+[; ;Control.c: 624:             char pos3 = V_Inicio + 2;
 [v _pos3 `uc ~T0 @X0 1 a ]
 [e = _pos3 -> + -> _V_Inicio `i -> 2 `i `uc ]
-"88
-[; ;Control.c: 88:             char pos4 = V_Inicio + 3;
+"625
+[; ;Control.c: 625:             char pos4 = V_Inicio + 3;
 [v _pos4 `uc ~T0 @X0 1 a ]
 [e = _pos4 -> + -> _V_Inicio `i -> 3 `i `uc ]
-"89
-[; ;Control.c: 89:             if (pos2 > 7) pos2 -= 8;
-[e $ ! > -> _pos2 `i -> 7 `i 297  ]
+"626
+[; ;Control.c: 626:             if (pos2 > 7) pos2 -= 8;
+[e $ ! > -> _pos2 `i -> 7 `i 404  ]
 [e =- _pos2 -> -> 8 `i `uc ]
-[e :U 297 ]
-"90
-[; ;Control.c: 90:             if (pos3 > 7) pos3 -= 8;
-[e $ ! > -> _pos3 `i -> 7 `i 298  ]
+[e :U 404 ]
+"627
+[; ;Control.c: 627:             if (pos3 > 7) pos3 -= 8;
+[e $ ! > -> _pos3 `i -> 7 `i 405  ]
 [e =- _pos3 -> -> 8 `i `uc ]
-[e :U 298 ]
-"91
-[; ;Control.c: 91:             if (pos4 > 7) pos4 -= 8;
-[e $ ! > -> _pos4 `i -> 7 `i 299  ]
+[e :U 405 ]
+"628
+[; ;Control.c: 628:             if (pos4 > 7) pos4 -= 8;
+[e $ ! > -> _pos4 `i -> 7 `i 406  ]
 [e =- _pos4 -> -> 8 `i `uc ]
-[e :U 299 ]
-"92
-[; ;Control.c: 92:             Show_Display[0] = D_INIT[pos1];
+[e :U 406 ]
+"629
+[; ;Control.c: 629:             Show_Display[0] = D_INIT[pos1];
 [e = *U + &U _Show_Display * -> -> -> 0 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_INIT * -> _pos1 `ux -> -> # *U &U _D_INIT `ui `ux ]
-"93
-[; ;Control.c: 93:             Show_Display[1] = D_INIT[pos2];
+"630
+[; ;Control.c: 630:             Show_Display[1] = D_INIT[pos2];
 [e = *U + &U _Show_Display * -> -> -> 1 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_INIT * -> _pos2 `ux -> -> # *U &U _D_INIT `ui `ux ]
-"94
-[; ;Control.c: 94:             Show_Display[2] = D_INIT[pos3];
+"631
+[; ;Control.c: 631:             Show_Display[2] = D_INIT[pos3];
 [e = *U + &U _Show_Display * -> -> -> 2 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_INIT * -> _pos3 `ux -> -> # *U &U _D_INIT `ui `ux ]
-"95
-[; ;Control.c: 95:             Show_Display[3] = D_INIT[pos4];
+"632
+[; ;Control.c: 632:             Show_Display[3] = D_INIT[pos4];
 [e = *U + &U _Show_Display * -> -> -> 3 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_INIT * -> _pos4 `ux -> -> # *U &U _D_INIT `ui `ux ]
-"96
-[; ;Control.c: 96:             Old_State = State_Proceso;
+"633
+[; ;Control.c: 633:             Old_State = State_Proceso;
 [e = _Old_State _State_Proceso ]
-"97
-[; ;Control.c: 97:         }
+"634
+[; ;Control.c: 634:         }
 }
-[e :U 296 ]
-"98
-[; ;Control.c: 98:         if (T_Inicio > 2) {
-[e $ ! > -> _T_Inicio `i -> 2 `i 300  ]
+[e :U 403 ]
+"635
+[; ;Control.c: 635:         if (T_Inicio > 2) {
+[e $ ! > -> _T_Inicio `i -> 2 `i 407  ]
 {
-"99
-[; ;Control.c: 99:             V_Inicio++;
+"636
+[; ;Control.c: 636:             V_Inicio++;
 [e ++ _V_Inicio -> -> 1 `i `uc ]
-"100
-[; ;Control.c: 100:             Old_State = 100;
+"637
+[; ;Control.c: 637:             Old_State = 100;
 [e = _Old_State -> -> 100 `i `uc ]
-"101
-[; ;Control.c: 101:             if (V_Inicio > 7) V_Inicio = 0;
-[e $ ! > -> _V_Inicio `i -> 7 `i 301  ]
+"638
+[; ;Control.c: 638:             if (V_Inicio > 7) V_Inicio = 0;
+[e $ ! > -> _V_Inicio `i -> 7 `i 408  ]
 [e = _V_Inicio -> -> 0 `i `uc ]
-[e :U 301 ]
-"102
-[; ;Control.c: 102:             T_Inicio = 0;
+[e :U 408 ]
+"639
+[; ;Control.c: 639:             T_Inicio = 0;
 [e = _T_Inicio -> -> 0 `i `uc ]
-"103
-[; ;Control.c: 103:         }
+"640
+[; ;Control.c: 640:         }
 }
-[e :U 300 ]
-"104
-[; ;Control.c: 104:     }
+[e :U 407 ]
+"641
+[; ;Control.c: 641:     }
 }
-[e :U 295 ]
-"105
-[; ;Control.c: 105:     if (State_Proceso == 2) {
-[e $ ! == -> _State_Proceso `i -> 2 `i 302  ]
+[e :U 402 ]
+"642
+[; ;Control.c: 642:     if (State_Proceso == 2) {
+[e $ ! == -> _State_Proceso `i -> 2 `i 409  ]
 {
-"106
-[; ;Control.c: 106:         if (Old_State != State_Proceso) {
-[e $ ! != -> _Old_State `i -> _State_Proceso `i 303  ]
+"643
+[; ;Control.c: 643:         if (Old_State != State_Proceso) {
+[e $ ! != -> _Old_State `i -> _State_Proceso `i 410  ]
 {
-"108
-[; ;Control.c: 108:             if (V_Run == 0) {
-[e $ ! == -> _V_Run `i -> 0 `i 304  ]
+"645
+[; ;Control.c: 645:             if (V_Run == 0) {
+[e $ ! == -> _V_Run `i -> 0 `i 411  ]
 {
-"109
-[; ;Control.c: 109:                 Display_Upload(Reefer_Suministro);
+"646
+[; ;Control.c: 646:                 Display_Upload(Reefer_Suministro);
 [e ( _Display_Upload (1 _Reefer_Suministro ]
-"110
-[; ;Control.c: 110:                 HC595_Leds(0b0001);
+"647
+[; ;Control.c: 647:                 HC595_Leds(0b0001);
 [e ( _HC595_Leds (1 -> -> 1 `i `uc ]
-"111
-[; ;Control.c: 111:             }
+"648
+[; ;Control.c: 648:             }
 }
-[e :U 304 ]
-"113
-[; ;Control.c: 113:             if (V_Run == 1) {
-[e $ ! == -> _V_Run `i -> 1 `i 305  ]
+[e :U 411 ]
+"650
+[; ;Control.c: 650:             if (V_Run == 1) {
+[e $ ! == -> _V_Run `i -> 1 `i 412  ]
 {
-"114
-[; ;Control.c: 114:                 Display_Upload(Reefer_Retorno);
+"651
+[; ;Control.c: 651:                 Display_Upload(Reefer_Retorno);
 [e ( _Display_Upload (1 _Reefer_Retorno ]
-"115
-[; ;Control.c: 115:                 HC595_Leds(0b0010);
+"652
+[; ;Control.c: 652:                 HC595_Leds(0b0010);
 [e ( _HC595_Leds (1 -> -> 2 `i `uc ]
-"116
-[; ;Control.c: 116:             }
+"653
+[; ;Control.c: 653:             }
 }
-[e :U 305 ]
-"118
-[; ;Control.c: 118:             if (V_Run == 2) {
-[e $ ! == -> _V_Run `i -> 2 `i 306  ]
+[e :U 412 ]
+"655
+[; ;Control.c: 655:             if (V_Run == 2) {
+[e $ ! == -> _V_Run `i -> 2 `i 413  ]
 {
-"119
-[; ;Control.c: 119:                 Display_Upload(Reefer_Evaporador);
+"656
+[; ;Control.c: 656:                 Display_Upload(Reefer_Evaporador);
 [e ( _Display_Upload (1 _Reefer_Evaporador ]
-"120
-[; ;Control.c: 120:                 HC595_Leds(0b0100);
+"657
+[; ;Control.c: 657:                 HC595_Leds(0b0100);
 [e ( _HC595_Leds (1 -> -> 4 `i `uc ]
-"121
-[; ;Control.c: 121:             }
+"658
+[; ;Control.c: 658:             }
 }
-[e :U 306 ]
-"122
-[; ;Control.c: 122:             Old_State = State_Proceso;
-[e = _Old_State _State_Proceso ]
-"123
-[; ;Control.c: 123:         }
-}
-[e :U 303 ]
-"124
-[; ;Control.c: 124:         if (T_Run >= 10) {
-[e $ ! >= -> _T_Run `i -> 10 `i 307  ]
+[e :U 413 ]
+"660
+[; ;Control.c: 660:             if (V_Run == 3) {
+[e $ ! == -> _V_Run `i -> 3 `i 414  ]
 {
-"125
-[; ;Control.c: 125:             V_Run++;
+"661
+[; ;Control.c: 661:                 if(Reefer_Celcius == 0){
+[e $ ! == -> _Reefer_Celcius `i -> 0 `i 415  ]
+{
+"662
+[; ;Control.c: 662:                     Show_Display[0] = 0b01110001;
+[e = *U + &U _Show_Display * -> -> -> 0 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux -> -> 113 `i `uc ]
+"663
+[; ;Control.c: 663:                 }else{
+}
+[e $U 416  ]
+[e :U 415 ]
+{
+"664
+[; ;Control.c: 664:                     Show_Display[0] = 0b00111001;
+[e = *U + &U _Show_Display * -> -> -> 0 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux -> -> 57 `i `uc ]
+"665
+[; ;Control.c: 665:                 }
+}
+[e :U 416 ]
+"666
+[; ;Control.c: 666:                 Show_Display[1] = 0b01000000;;
+[e = *U + &U _Show_Display * -> -> -> 1 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux -> -> 64 `i `uc ]
+"667
+[; ;Control.c: 667:                 Show_Display[2] = D_SP[2];
+[e = *U + &U _Show_Display * -> -> -> 2 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_SP * -> -> -> 2 `i `ui `ux -> -> # *U &U _D_SP `ui `ux ]
+"668
+[; ;Control.c: 668:                 Show_Display[3] = D_SP[3];
+[e = *U + &U _Show_Display * -> -> -> 3 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_SP * -> -> -> 3 `i `ui `ux -> -> # *U &U _D_SP `ui `ux ]
+"669
+[; ;Control.c: 669:                 HC595_Leds(0b0000);
+[e ( _HC595_Leds (1 -> -> 0 `i `uc ]
+"670
+[; ;Control.c: 670:                 T_Run = 10;
+[e = _T_Run -> -> 10 `i `uc ]
+"671
+[; ;Control.c: 671:             }
+}
+[e :U 414 ]
+"673
+[; ;Control.c: 673:             if (V_Run == 4) {
+[e $ ! == -> _V_Run `i -> 4 `i 417  ]
+{
+"674
+[; ;Control.c: 674:                 Display_Upload(Reefer_Setpoint);
+[e ( _Display_Upload (1 _Reefer_Setpoint ]
+"675
+[; ;Control.c: 675:                 HC595_Leds(0b0000);
+[e ( _HC595_Leds (1 -> -> 0 `i `uc ]
+"676
+[; ;Control.c: 676:             }
+}
+[e :U 417 ]
+"678
+[; ;Control.c: 678:             if (V_Run == 5) {
+[e $ ! == -> _V_Run `i -> 5 `i 418  ]
+{
+"679
+[; ;Control.c: 679:                 Show_Display[0] = D_RUN[0];
+[e = *U + &U _Show_Display * -> -> -> 0 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_RUN * -> -> -> 0 `i `ui `ux -> -> # *U &U _D_RUN `ui `ux ]
+"680
+[; ;Control.c: 680:                 Show_Display[1] = D_RUN[1];
+[e = *U + &U _Show_Display * -> -> -> 1 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_RUN * -> -> -> 1 `i `ui `ux -> -> # *U &U _D_RUN `ui `ux ]
+"681
+[; ;Control.c: 681:                 Show_Display[2] = D_RUN[2];
+[e = *U + &U _Show_Display * -> -> -> 2 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_RUN * -> -> -> 2 `i `ui `ux -> -> # *U &U _D_RUN `ui `ux ]
+"682
+[; ;Control.c: 682:                 Show_Display[3] = D_RUN[3];
+[e = *U + &U _Show_Display * -> -> -> 3 `i `ui `ux -> -> # *U &U _Show_Display `ui `ux *U + &U _D_RUN * -> -> -> 3 `i `ui `ux -> -> # *U &U _D_RUN `ui `ux ]
+"683
+[; ;Control.c: 683:                 HC595_Leds(0b0000);
+[e ( _HC595_Leds (1 -> -> 0 `i `uc ]
+"684
+[; ;Control.c: 684:                 T_Run = 10;
+[e = _T_Run -> -> 10 `i `uc ]
+"685
+[; ;Control.c: 685:             }
+}
+[e :U 418 ]
+"686
+[; ;Control.c: 686:             Old_State = State_Proceso;
+[e = _Old_State _State_Proceso ]
+"687
+[; ;Control.c: 687:         }
+}
+[e :U 410 ]
+"688
+[; ;Control.c: 688:         if (T_Run >= 30) {
+[e $ ! >= -> _T_Run `i -> 30 `i 419  ]
+{
+"689
+[; ;Control.c: 689:             V_Run++;
 [e ++ _V_Run -> -> 1 `i `uc ]
-"126
-[; ;Control.c: 126:             if (V_Run > 2) V_Run = 0;
-[e $ ! > -> _V_Run `i -> 2 `i 308  ]
+"690
+[; ;Control.c: 690:             if (V_Run > 5) V_Run = 0;
+[e $ ! > -> _V_Run `i -> 5 `i 420  ]
 [e = _V_Run -> -> 0 `i `uc ]
-[e :U 308 ]
-"127
-[; ;Control.c: 127:             Old_State = 100;
+[e :U 420 ]
+"691
+[; ;Control.c: 691:             Old_State = 100;
 [e = _Old_State -> -> 100 `i `uc ]
-"128
-[; ;Control.c: 128:             T_Run = 0;
+"692
+[; ;Control.c: 692:             T_Run = 0;
 [e = _T_Run -> -> 0 `i `uc ]
-"129
-[; ;Control.c: 129:         }
+"693
+[; ;Control.c: 693:         }
 }
-[e :U 307 ]
-"130
-[; ;Control.c: 130:     }
+[e :U 419 ]
+"694
+[; ;Control.c: 694:     }
 }
-[e :U 302 ]
-"131
-[; ;Control.c: 131: }
-[e :UE 294 ]
+[e :U 409 ]
+"695
+[; ;Control.c: 695: }
+[e :UE 396 ]
 }
-"133
-[; ;Control.c: 133: void Relay_Init(void) {
+"697
+[; ;Control.c: 697: void Relay_Init(void) {
 [v _Relay_Init `(v ~T0 @X0 1 ef ]
 {
 [e :U _Relay_Init ]
 [f ]
-"134
-[; ;Control.c: 134:     TRISBbits.TRISB5 = 0;
-[e = . . _TRISBbits 0 5 -> -> 0 `i `uc ]
-"135
-[; ;Control.c: 135:     TRISBbits.TRISB4 = 0;
-[e = . . _TRISBbits 0 4 -> -> 0 `i `uc ]
-"136
-[; ;Control.c: 136:     TRISBbits.TRISB3 = 0;
-[e = . . _TRISBbits 0 3 -> -> 0 `i `uc ]
-"137
-[; ;Control.c: 137:     TRISBbits.TRISB2 = 0;
-[e = . . _TRISBbits 0 2 -> -> 0 `i `uc ]
-"138
-[; ;Control.c: 138:     TRISBbits.TRISB1 = 0;
-[e = . . _TRISBbits 0 1 -> -> 0 `i `uc ]
-"139
-[; ;Control.c: 139:     TRISBbits.TRISB0 = 0;
-[e = . . _TRISBbits 0 0 -> -> 0 `i `uc ]
-"140
-[; ;Control.c: 140:     TRISDbits.TRISD6 = 0;
-[e = . . _TRISDbits 0 6 -> -> 0 `i `uc ]
-"141
-[; ;Control.c: 141:     TRISDbits.TRISD5 = 0;
-[e = . . _TRISDbits 0 5 -> -> 0 `i `uc ]
-"142
-[; ;Control.c: 142:     Set_Port_Rele(0);
+"698
+[; ;Control.c: 698:     Set_Port_Rele(0);
 [e ( _Set_Port_Rele (1 -> -> 0 `i `uc ]
-"143
-[; ;Control.c: 143: }
-[e :UE 309 ]
+"699
+[; ;Control.c: 699:     TRISBbits.TRISB5 = 0;
+[e = . . _TRISBbits 0 5 -> -> 0 `i `uc ]
+"700
+[; ;Control.c: 700:     TRISBbits.TRISB4 = 0;
+[e = . . _TRISBbits 0 4 -> -> 0 `i `uc ]
+"701
+[; ;Control.c: 701:     TRISBbits.TRISB3 = 0;
+[e = . . _TRISBbits 0 3 -> -> 0 `i `uc ]
+"702
+[; ;Control.c: 702:     TRISBbits.TRISB2 = 0;
+[e = . . _TRISBbits 0 2 -> -> 0 `i `uc ]
+"703
+[; ;Control.c: 703:     TRISBbits.TRISB1 = 0;
+[e = . . _TRISBbits 0 1 -> -> 0 `i `uc ]
+"704
+[; ;Control.c: 704:     TRISBbits.TRISB0 = 0;
+[e = . . _TRISBbits 0 0 -> -> 0 `i `uc ]
+"705
+[; ;Control.c: 705:     TRISDbits.TRISD6 = 0;
+[e = . . _TRISDbits 0 6 -> -> 0 `i `uc ]
+"706
+[; ;Control.c: 706:     TRISDbits.TRISD5 = 0;
+[e = . . _TRISDbits 0 5 -> -> 0 `i `uc ]
+"707
+[; ;Control.c: 707:     Set_Port_Rele(0);
+[e ( _Set_Port_Rele (1 -> -> 0 `i `uc ]
+"708
+[; ;Control.c: 708: }
+[e :UE 421 ]
 }
-"145
-[; ;Control.c: 145: void Set_Port_Rele(unsigned char Valor) {
+"710
+[; ;Control.c: 710: void Set_Port_Rele(unsigned char Valor) {
 [v _Set_Port_Rele `(v ~T0 @X0 1 ef1`uc ]
 {
 [e :U _Set_Port_Rele ]
 [v _Valor `uc ~T0 @X0 1 r1 ]
 [f ]
-"146
-[; ;Control.c: 146:     Valor = ~Valor;
+"711
+[; ;Control.c: 711:     Valor = ~Valor;
 [e = _Valor -> ~ -> _Valor `i `uc ]
-"147
-[; ;Control.c: 147:     LATBbits.LATB5 = Valor & 0b1;
+"712
+[; ;Control.c: 712:     LATBbits.LATB5 = Valor & 0b1;
 [e = . . _LATBbits 0 5 -> & -> _Valor `i -> 1 `i `uc ]
-"148
-[; ;Control.c: 148:     LATBbits.LATB4 = (Valor >> 1) & 0b1;
+"713
+[; ;Control.c: 713:     LATBbits.LATB4 = (Valor >> 1) & 0b1;
 [e = . . _LATBbits 0 4 -> & >> -> _Valor `i -> 1 `i -> 1 `i `uc ]
-"149
-[; ;Control.c: 149:     LATBbits.LATB3 = (Valor >> 2) & 0b1;
+"714
+[; ;Control.c: 714:     LATBbits.LATB3 = (Valor >> 2) & 0b1;
 [e = . . _LATBbits 0 3 -> & >> -> _Valor `i -> 2 `i -> 1 `i `uc ]
-"150
-[; ;Control.c: 150:     LATBbits.LATB2 = (Valor >> 3) & 0b1;
+"715
+[; ;Control.c: 715:     LATBbits.LATB2 = (Valor >> 3) & 0b1;
 [e = . . _LATBbits 0 2 -> & >> -> _Valor `i -> 3 `i -> 1 `i `uc ]
-"151
-[; ;Control.c: 151:     LATBbits.LATB1 = (Valor >> 4) & 0b1;
+"716
+[; ;Control.c: 716:     LATBbits.LATB1 = (Valor >> 4) & 0b1;
 [e = . . _LATBbits 0 1 -> & >> -> _Valor `i -> 4 `i -> 1 `i `uc ]
-"152
-[; ;Control.c: 152:     LATBbits.LATB0 = (Valor >> 5) & 0b1;
+"717
+[; ;Control.c: 717:     LATBbits.LATB0 = (Valor >> 5) & 0b1;
 [e = . . _LATBbits 0 0 -> & >> -> _Valor `i -> 5 `i -> 1 `i `uc ]
-"153
-[; ;Control.c: 153:     LATDbits.LATD6 = (Valor >> 6) & 0b1;
+"718
+[; ;Control.c: 718:     LATDbits.LATD6 = (Valor >> 6) & 0b1;
 [e = . . _LATDbits 0 6 -> & >> -> _Valor `i -> 6 `i -> 1 `i `uc ]
-"154
-[; ;Control.c: 154:     LATDbits.LATD5 = (Valor >> 7) & 0b1;
+"719
+[; ;Control.c: 719:     LATDbits.LATD5 = (Valor >> 7) & 0b1;
 [e = . . _LATDbits 0 5 -> & >> -> _Valor `i -> 7 `i -> 1 `i `uc ]
-"155
-[; ;Control.c: 155: }
-[e :UE 310 ]
+"720
+[; ;Control.c: 720: }
+[e :UE 422 ]
 }

@@ -1,5 +1,6 @@
 #include "Display.h"
 #include "hc595.h"
+#include "Reefer.h"
 
 void Display_Init(void) {
     //CONFIGURA SALIDAS
@@ -21,83 +22,39 @@ void Display_Init(void) {
     T0CONbits.TMR0ON = 1;
 }
 
-void Display_Duration(unsigned int Ton){
+static void Display_Duration(unsigned int Ton){
     Ton = 65535 - Ton;
-    TMR0H = (Ton >> 8) & 0xFF;
+    TMR0H = (Ton >> 8) & 0xFF;      //primero H (se carga al escribir L)
     TMR0L = (Ton & 0xFF);
 }
 
-void Display_Print(void) {
-    if(Flag_Display == 1){
-        //DIGITO 1
-        if(Display_Vector == 0){
-            Display_Write(1);
-            Display_Duration(T_ON_SEG);
-            HC595_Ubicacion(0b0001);
-            HC595_Refresh();
-        }
-        //REPOSO
-        if(Display_Vector == 1){
-            HC595_Display(D_Clear);
-            HC595_Ubicacion(0b0000);
-            HC595_Refresh();
-            Display_Duration(T_OFF_SEG);
-        }
-        //DIGITO 2
-        if(Display_Vector == 2){
-            Display_Write(2);
-            HC595_Ubicacion(0b0010);
-            HC595_Refresh();
-            Display_Duration(T_ON_SEG);
-        }
-        //REPOSO
-        if(Display_Vector == 3){
-            HC595_Ubicacion(0b0000);
-            HC595_Display(D_Clear);
-            HC595_Refresh();
-            Display_Duration(T_OFF_SEG);
-        }
-        //DIGITO 3
-        if(Display_Vector == 4){
-            Display_Write(3);
-            HC595_Ubicacion(0b0100);
-            HC595_Refresh();
-            Display_Duration(T_ON_SEG);
-        }
-        //REPOSO
-        if(Display_Vector == 5){
-            HC595_Display(D_Clear);
-            HC595_Ubicacion(0b0000);
-            HC595_Refresh();
-            Display_Duration(T_OFF_SEG);
-        }
-        //DIGITO 4
-        if(Display_Vector == 6){
-            Display_Write(4);
-            HC595_Ubicacion(0b1000);
-            HC595_Refresh();
-            Display_Duration(T_ON_SEG);
-        }
-        //REPOSO
-        if(Display_Vector == 7){
-            HC595_Display(D_Clear);
-            HC595_Ubicacion(0b0000);
-            HC595_Refresh();
-            Display_Duration(T_OFF_SEG);
-        }
-        Display_Vector++;
-        if(Display_Vector >= 8) Display_Vector = 0;
-        Flag_Display = 0;
-    }
-}
+/*
+ * Multiplexado completo dentro de la interrupcion del Timer0.
+ * 8 pasos: D1, reposo, D2, reposo, D3, reposo, D4, reposo.
+ * El timer se recarga al inicio para que el tiempo no dependa de lo
+ * que tarde el envio al 595 ni de lo que haga el while(1).
+ */
+void Display_ISR(void) {
+    static unsigned char Paso = 0;
 
-void Display_Write(char Indicador){
-    HC595_Display(Show_Display[Indicador - 1]);
-    HC595_Refresh();
+    if (Paso & 0x01) {
+        /* REPOSO: apaga digito y segmentos */
+        Display_Duration(T_OFF_SEG);
+        HC595_Send(D_Clear, 0b0000);
+    } else {
+        /* DIGITO (Paso/2): segmentos + habilitacion en un solo envio */
+        unsigned char d = Paso >> 1;
+        Display_Duration(T_ON_SEG);     //recargar PRIMERO: tiempo exacto
+        HC595_Send(Show_Display[d], (unsigned char)(1 << d));
+    }
+    Paso = (Paso + 1) & 0x07;
 }
 
 void Display_Upload(float Valor){
     if(Valor >= -99 && Valor <= 99){
+        if(Reefer_Celcius == 0){
+            Valor = Valor * 9 / 5 + 32;
+        } 
         float Aux = Valor * 10;
         if(Aux < 0) Aux = -Aux;
         unsigned int VAux = (unsigned int)Aux;

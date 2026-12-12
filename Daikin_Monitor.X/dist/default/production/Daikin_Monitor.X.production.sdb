@@ -3,12 +3,22 @@
 [d edition pro ]
 [d chip 18F4520 ]
 [d frameptr 4065 ]
+"20 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Adc.c
+[v _ADC_Init ADC_Init `(v  1 e 1 0 ]
+"51
+[v _ADC_Start ADC_Start `(v  1 e 1 0 ]
+"64
+[v _ADC_Filtrar ADC_Filtrar `(us  1 s 2 ADC_Filtrar ]
+"87
+[v _ADC_Task ADC_Task `(uc  1 e 1 0 ]
+"120
+[v _ADC_GetValor ADC_GetValor `(us  1 e 2 0 ]
 "7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\__lldiv.c
 [v ___lldiv __lldiv `(ul  1 e 4 0 ]
 "7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\aldiv.c
 [v ___aldiv __aldiv `(l  1 e 4 0 ]
-"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\awmod.c
-[v ___awmod __awmod `(i  1 e 2 0 ]
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\awdiv.c
+[v ___awdiv __awdiv `(i  1 e 2 0 ]
 "4 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\fleq.c
 [v ___fleq __fleq `(b  1 e 0 0 ]
 "4 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\flge.c
@@ -47,46 +57,128 @@
 [v ___omul __omul `(uo  1 e 8 0 ]
 "10 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\xxtofl.c
 [v ___xxtofl __xxtofl `(d  1 e 4 0 ]
-"6 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
+"9 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
 [v _Clock_Init Clock_Init `(v  1 e 1 0 ]
-"18
+"23
 [v _Clock_Interruptor Clock_Interruptor `(v  1 e 1 0 ]
-"40
+"51
 [v _Clock_System Clock_System `(v  1 e 1 0 ]
-"63
+"76
 [v _LED_Init LED_Init `(v  1 e 1 0 ]
-"82
+"161
+[v _A_Decimas A_Decimas `(i  1 s 2 A_Decimas ]
+"166
+[v _Dec_A_Celsius Dec_A_Celsius `(f  1 s 4 Dec_A_Celsius ]
+"172
+[v _Cfg_Sincronizar Cfg_Sincronizar `(v  1 s 1 Cfg_Sincronizar ]
+"177
+[v _Config_Tick100ms Config_Tick100ms `(v  1 e 1 0 ]
+"185
+[v _Config_Salir Config_Salir `(v  1 s 1 Config_Salir ]
+"192
+[v _Config_Tecla_Set Config_Tecla_Set `(v  1 e 1 0 ]
+"205
+[v _Config_Enter_Corto Config_Enter_Corto `(v  1 e 1 0 ]
+"212
+[v _Config_Enter_Largo Config_Enter_Largo `(v  1 e 1 0 ]
+"225
+[v _Config_Cambiar Config_Cambiar `(v  1 e 1 0 ]
+"244
+[v _Config_Tecla_Up Config_Tecla_Up `(v  1 e 1 0 ]
+"245
+[v _Config_Tecla_Down Config_Tecla_Down `(v  1 e 1 0 ]
+"277
+[v _Control_Apagar_Todo Control_Apagar_Todo `(v  1 e 1 0 ]
+"287
+[v _Control_Apagar_Frio Control_Apagar_Frio `(v  1 s 1 Control_Apagar_Frio ]
+"294
+[v _Control_Iniciar_Secuencia Control_Iniciar_Secuencia `(v  1 s 1 Control_Iniciar_Secuencia ]
+"300
+[v _Control_Refrigeracion Control_Refrigeracion `(v  1 s 1 Control_Refrigeracion ]
+"400
+[v _Control_Task Control_Task `(v  1 e 1 0 ]
+"450
+[v _Print_Deshielo Print_Deshielo `(v  1 s 1 Print_Deshielo ]
+"490
+[v _Config_Tecla_Power Config_Tecla_Power `(v  1 e 1 0 ]
+"505
+[v _Config_Tecla_Vista Config_Tecla_Vista `(v  1 e 1 0 ]
+"517
+[v _Mostrar_Texto Mostrar_Texto `(v  1 s 1 Mostrar_Texto ]
+"525
+[v _Print_Config Print_Config `(v  1 s 1 Print_Config ]
+"594
 [v _Print_State Print_State `(v  1 e 1 0 ]
-"133
+"697
 [v _Relay_Init Relay_Init `(v  1 e 1 0 ]
-"145
+"710
 [v _Set_Port_Rele Set_Port_Rele `(v  1 e 1 0 ]
-"4 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Display.c
+"5 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Display.c
 [v _Display_Init Display_Init `(v  1 e 1 0 ]
-"24
-[v _Display_Duration Display_Duration `(v  1 e 1 0 ]
-"30
-[v _Display_Print Display_Print `(v  1 e 1 0 ]
-"94
-[v _Display_Write Display_Write `(v  1 e 1 0 ]
-"99
+"25
+[v _Display_Duration Display_Duration `(v  1 s 1 Display_Duration ]
+"37
+[v _Display_ISR Display_ISR `(v  1 e 1 0 ]
+"53
 [v _Display_Upload Display_Upload `(v  1 e 1 0 ]
-"3 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\HC595.c
+"5 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\HC595.c
 [v _HC595_Init HC595_Init `(v  1 e 1 0 ]
-"17
-[v _HC595_Display HC595_Display `(v  1 e 1 0 ]
-"22
-[v _HC595_Ubicacion HC595_Ubicacion `(v  1 e 1 0 ]
-"28
+"20
 [v _HC595_Leds HC595_Leds `(v  1 e 1 0 ]
-"34
-[v _HC595_Refresh HC595_Refresh `(v  1 e 1 0 ]
-"58 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Main.c
+"25
+[v _HC595_Byte HC595_Byte `(v  1 s 1 HC595_Byte ]
+"39
+[v _HC595_Send HC595_Send `(v  1 e 1 0 ]
+"36 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Keypad.c
+[v _Keypad_Repite Keypad_Repite `(uc  1 s 1 Keypad_Repite ]
+"41
+[v _Keypad_TieneLargo Keypad_TieneLargo `(uc  1 s 1 Keypad_TieneLargo ]
+"46
+[v _Keypad_T_Largo Keypad_T_Largo `(ui  1 s 2 Keypad_T_Largo ]
+"51
+[v _Keypad_Init Keypad_Init `(v  1 e 1 0 ]
+"74
+[v _Keypad_Leer Keypad_Leer `(uc  1 s 1 Keypad_Leer ]
+"91
+[v _Keypad_Tick10ms Keypad_Tick10ms `(v  1 e 1 0 ]
+"98
+[v _Keypad_Get Keypad_Get `(v  1 e 1 0 ]
+"108
+[v _Keypad_Activa Keypad_Activa `(uc  1 e 1 0 ]
+"116
+[v _Keypad_Accion_Larga Keypad_Accion_Larga `(v  1 s 1 Keypad_Accion_Larga ]
+"130
+[v _Keypad_Accion Keypad_Accion `(v  1 s 1 Keypad_Accion ]
+"163
+[v _Keypad_Push Keypad_Push `(v  1 e 1 0 ]
+"62 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Main.c
 [v _isr_alta isr_alta `IIH(v  1 e 1 0 ]
-"62
+"66
 [v _isr_baja isr_baja `IIL(v  1 e 1 0 ]
-"73
+"77
 [v _main main `(v  1 e 1 0 ]
+"28 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\NTC.c
+[v _NTC_Temperatura NTC_Temperatura `(f  1 e 4 0 ]
+"4 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Reefer.c
+[v _EEPROM_Read EEPROM_Read `(uc  1 e 1 0 ]
+"13
+[v _EEPROM_Write EEPROM_Write `(v  1 e 1 0 ]
+"34
+[v _Config_Init Config_Init `(v  1 e 1 0 ]
+"60
+[v _Set_SP Set_SP `(v  1 e 1 0 ]
+"67
+[v _Get_SP Get_SP `(f  1 e 4 0 ]
+"77
+[v _Set_Power_On Set_Power_On `(v  1 e 1 0 ]
+"82
+[v _Set_Power_Off Set_Power_Off `(v  1 e 1 0 ]
+"87
+[v _Get_Power Get_Power `(uc  1 e 1 0 ]
+"94
+[v _Set_Tipo Set_Tipo `(v  1 e 1 0 ]
+"99
+[v _Get_Tipo Get_Tipo `(uc  1 e 1 0 ]
 "42 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Uart.c
 [v _Uart_TimerInit Uart_TimerInit `(v  1 s 1 Uart_TimerInit ]
 "63
@@ -137,37 +229,185 @@
 [v _Flag_500ms Flag_500ms `uc  1 e 1 0 ]
 "36
 [v _Flag_1000ms Flag_1000ms `uc  1 e 1 0 ]
-"51
+"68
 [v _Old_State Old_State `uc  1 e 1 0 ]
-"52
+"69
 [v _State_Proceso State_Proceso `uc  1 e 1 0 ]
-"56
+"73
 [v _V_Inicio V_Inicio `uc  1 e 1 0 ]
-"57
+"74
 [v _T_Inicio T_Inicio `uc  1 e 1 0 ]
-"60
-[v _V_Run V_Run `uc  1 e 1 0 ]
-"61
-[v _T_Run T_Run `uc  1 e 1 0 ]
-"76
-[v _Rele_Test_Tiempo Rele_Test_Tiempo `uc  1 e 1 0 ]
 "77
-[v _Rele_paso Rele_paso `uc  1 e 1 0 ]
-"35 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X/Display.h
+[v _V_Run V_Run `uc  1 e 1 0 ]
+"78
+[v _T_Run T_Run `uc  1 e 1 0 ]
+"113
+[v _Rele_Test_Tiempo Rele_Test_Tiempo `uc  1 e 1 0 ]
+"42 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X/Display.h
 [v _D_Numero D_Numero `[10]uc  1 e 10 0 ]
-"48
-[v _D_OPEN D_OPEN `[4]uc  1 e 4 0 ]
 "55
+[v _D_OPEN D_OPEN `[4]uc  1 e 4 0 ]
+"62
 [v _D_INIT D_INIT `[8]uc  1 e 8 0 ]
-"83
-[v _Show_Display Show_Display `[4]uc  1 e 4 0 ]
-"85
-[v _Display_Vector Display_Vector `uc  1 e 1 0 ]
-"86
-[v _Flag_Display Flag_Display `uc  1 e 1 0 ]
-"28 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X/hc595.h
-[v _Buffer_595 Buffer_595 `ui  1 e 2 0 ]
-[s S868 . 1 `uc 1 LATB0 1 0 :1:0 
+"87
+[v _D_RUN D_RUN `[4]uc  1 e 4 0 ]
+"94
+[v _D_SP D_SP `[4]uc  1 e 4 0 ]
+"110
+[v _D_Clear D_Clear `uc  1 e 1 0 ]
+"113
+[v _Show_Display Show_Display `VE[4]uc  1 e 4 0 ]
+"23 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X/Reefer.h
+[v _IMEI IMEI `[20]uc  1 e 20 0 ]
+"25
+[v _Reefer_Power Reefer_Power `uc  1 e 1 0 ]
+"26
+[v _Reefer_Celcius Reefer_Celcius `uc  1 e 1 0 ]
+"27
+[v _Reefer_Setpoint Reefer_Setpoint `f  1 e 4 0 ]
+"28
+[v _Reefer_Suministro Reefer_Suministro `f  1 e 4 0 ]
+"29
+[v _Reefer_Retorno Reefer_Retorno `f  1 e 4 0 ]
+"30
+[v _Reefer_Evaporador Reefer_Evaporador `f  1 e 4 0 ]
+"31
+[v _Reefer_Aux_Setpoint Reefer_Aux_Setpoint `f  1 e 4 0 ]
+"33
+[v _Config_T_Init Config_T_Init `uc  1 e 1 0 ]
+"34
+[v _Config_F_Init Config_F_Init `uc  1 e 1 0 ]
+"3 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Adc.c
+[v _Flag_ADC Flag_ADC `VEuc  1 e 1 0 ]
+"4
+[v _ADC_Buffer ADC_Buffer `[4][10]us  1 e 80 0 ]
+"5
+[v _ADC_Valor ADC_Valor `[4]us  1 e 8 0 ]
+"6
+[v _ADC_Nuevo ADC_Nuevo `uc  1 e 1 0 ]
+"8
+[v _Canal_Actual Canal_Actual `uc  1 s 1 Canal_Actual ]
+"9
+[v _Muestra_Actual Muestra_Actual `uc  1 s 1 Muestra_Actual ]
+[s S1718 . 1 `uc 1 RA0 1 0 :1:0 
+`uc 1 RA1 1 0 :1:1 
+`uc 1 RA2 1 0 :1:2 
+`uc 1 RA3 1 0 :1:3 
+`uc 1 RA4 1 0 :1:4 
+`uc 1 RA5 1 0 :1:5 
+`uc 1 RA6 1 0 :1:6 
+`uc 1 RA7 1 0 :1:7 
+]
+"116 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h
+[s S2189 . 1 `uc 1 AN0 1 0 :1:0 
+`uc 1 AN1 1 0 :1:1 
+`uc 1 AN2 1 0 :1:2 
+`uc 1 AN3 1 0 :1:3 
+`uc 1 T0CKI 1 0 :1:4 
+`uc 1 AN4 1 0 :1:5 
+`uc 1 OSC2 1 0 :1:6 
+`uc 1 OSC1 1 0 :1:7 
+]
+[s S2198 . 1 `uc 1 . 1 0 :2:0 
+`uc 1 VREFN 1 0 :1:2 
+`uc 1 VREFP 1 0 :1:3 
+`uc 1 . 1 0 :1:4 
+`uc 1 SS 1 0 :1:5 
+`uc 1 CLKO 1 0 :1:6 
+`uc 1 CLKI 1 0 :1:7 
+]
+[s S2206 . 1 `uc 1 . 1 0 :5:0 
+`uc 1 NOT_SS 1 0 :1:5 
+]
+[s S2209 . 1 `uc 1 . 1 0 :2:0 
+`uc 1 CVREF 1 0 :1:2 
+`uc 1 . 1 0 :2:3 
+`uc 1 nSS 1 0 :1:5 
+]
+[s S2214 . 1 `uc 1 . 1 0 :5:0 
+`uc 1 LVDIN 1 0 :1:5 
+]
+[s S2217 . 1 `uc 1 . 1 0 :5:0 
+`uc 1 HLVDIN 1 0 :1:5 
+]
+[s S2220 . 1 `uc 1 . 1 0 :4:0 
+`uc 1 C1OUT 1 0 :1:4 
+`uc 1 C2OUT 1 0 :1:5 
+]
+[s S2224 . 1 `uc 1 ULPWUIN 1 0 :1:0 
+`uc 1 . 1 0 :6:1 
+`uc 1 RJPU 1 0 :1:7 
+]
+[u S2228 . 1 `S1718 1 . 1 0 `S2189 1 . 1 0 `S2198 1 . 1 0 `S2206 1 . 1 0 `S2209 1 . 1 0 `S2214 1 . 1 0 `S2217 1 . 1 0 `S2220 1 . 1 0 `S2224 1 . 1 0 ]
+[v _PORTAbits PORTAbits `VES2228  1 e 1 @3968 ]
+[s S457 . 1 `uc 1 RC0 1 0 :1:0 
+`uc 1 RC1 1 0 :1:1 
+`uc 1 RC2 1 0 :1:2 
+`uc 1 RC3 1 0 :1:3 
+`uc 1 RC4 1 0 :1:4 
+`uc 1 RC5 1 0 :1:5 
+`uc 1 RC6 1 0 :1:6 
+`uc 1 RC7 1 0 :1:7 
+]
+"497
+[s S2054 . 1 `uc 1 T1OSO 1 0 :1:0 
+`uc 1 T1OSI 1 0 :1:1 
+`uc 1 CCP1 1 0 :1:2 
+`uc 1 SCK 1 0 :1:3 
+`uc 1 SDI 1 0 :1:4 
+`uc 1 SDO 1 0 :1:5 
+`uc 1 TX 1 0 :1:6 
+`uc 1 RX 1 0 :1:7 
+]
+[s S2063 . 1 `uc 1 T13CKI 1 0 :1:0 
+`uc 1 CCP2 1 0 :1:1 
+`uc 1 . 1 0 :1:2 
+`uc 1 SCL 1 0 :1:3 
+`uc 1 SDA 1 0 :1:4 
+`uc 1 . 1 0 :1:5 
+`uc 1 CK 1 0 :1:6 
+`uc 1 DT 1 0 :1:7 
+]
+[s S2072 . 1 `uc 1 T1CKI 1 0 :1:0 
+`uc 1 . 1 0 :1:1 
+`uc 1 P1A 1 0 :1:2 
+]
+[s S2076 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 PA2 1 0 :1:1 
+`uc 1 PA1 1 0 :1:2 
+]
+[u S2080 . 1 `S457 1 . 1 0 `S2054 1 . 1 0 `S2063 1 . 1 0 `S2072 1 . 1 0 `S2076 1 . 1 0 ]
+[v _PORTCbits PORTCbits `VES2080  1 e 1 @3970 ]
+[s S988 . 1 `uc 1 RD0 1 0 :1:0 
+`uc 1 RD1 1 0 :1:1 
+`uc 1 RD2 1 0 :1:2 
+`uc 1 RD3 1 0 :1:3 
+`uc 1 RD4 1 0 :1:4 
+`uc 1 RD5 1 0 :1:5 
+`uc 1 RD6 1 0 :1:6 
+`uc 1 RD7 1 0 :1:7 
+]
+"669
+[s S2131 . 1 `uc 1 PSP0 1 0 :1:0 
+`uc 1 PSP1 1 0 :1:1 
+`uc 1 PSP2 1 0 :1:2 
+`uc 1 PSP3 1 0 :1:3 
+`uc 1 PSP4 1 0 :1:4 
+`uc 1 PSP5 1 0 :1:5 
+`uc 1 PSP6 1 0 :1:6 
+`uc 1 PSP7 1 0 :1:7 
+]
+[s S2140 . 1 `uc 1 . 1 0 :5:0 
+`uc 1 P1B 1 0 :1:5 
+`uc 1 P1C 1 0 :1:6 
+`uc 1 P1D 1 0 :1:7 
+]
+[s S2145 . 1 `uc 1 . 1 0 :7:0 
+`uc 1 SS2 1 0 :1:7 
+]
+[u S2148 . 1 `S988 1 . 1 0 `S2131 1 . 1 0 `S2140 1 . 1 0 `S2145 1 . 1 0 ]
+[v _PORTDbits PORTDbits `VES2148  1 e 1 @3971 ]
+[s S859 . 1 `uc 1 LATB0 1 0 :1:0 
 `uc 1 LATB1 1 0 :1:1 
 `uc 1 LATB2 1 0 :1:2 
 `uc 1 LATB3 1 0 :1:3 
@@ -176,8 +416,8 @@
 `uc 1 LATB6 1 0 :1:6 
 `uc 1 LATB7 1 0 :1:7 
 ]
-"1116 C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h
-[s S877 . 1 `uc 1 LB0 1 0 :1:0 
+"1116
+[s S868 . 1 `uc 1 LB0 1 0 :1:0 
 `uc 1 LB1 1 0 :1:1 
 `uc 1 LB2 1 0 :1:2 
 `uc 1 LB3 1 0 :1:3 
@@ -186,9 +426,9 @@
 `uc 1 LB6 1 0 :1:6 
 `uc 1 LB7 1 0 :1:7 
 ]
-[u S886 . 1 `S868 1 . 1 0 `S877 1 . 1 0 ]
-[v _LATBbits LATBbits `VES886  1 e 1 @3978 ]
-[s S808 . 1 `uc 1 LATC0 1 0 :1:0 
+[u S877 . 1 `S859 1 . 1 0 `S868 1 . 1 0 ]
+[v _LATBbits LATBbits `VES877  1 e 1 @3978 ]
+[s S799 . 1 `uc 1 LATC0 1 0 :1:0 
 `uc 1 LATC1 1 0 :1:1 
 `uc 1 LATC2 1 0 :1:2 
 `uc 1 LATC3 1 0 :1:3 
@@ -198,7 +438,7 @@
 `uc 1 LATC7 1 0 :1:7 
 ]
 "1228
-[s S817 . 1 `uc 1 LC0 1 0 :1:0 
+[s S808 . 1 `uc 1 LC0 1 0 :1:0 
 `uc 1 LC1 1 0 :1:1 
 `uc 1 LC2 1 0 :1:2 
 `uc 1 LC3 1 0 :1:3 
@@ -207,9 +447,9 @@
 `uc 1 LC6 1 0 :1:6 
 `uc 1 LC7 1 0 :1:7 
 ]
-[u S826 . 1 `S808 1 . 1 0 `S817 1 . 1 0 ]
-[v _LATCbits LATCbits `VES826  1 e 1 @3979 ]
-[s S955 . 1 `uc 1 LATD0 1 0 :1:0 
+[u S817 . 1 `S799 1 . 1 0 `S808 1 . 1 0 ]
+[v _LATCbits LATCbits `VES817  1 e 1 @3979 ]
+[s S913 . 1 `uc 1 LATD0 1 0 :1:0 
 `uc 1 LATD1 1 0 :1:1 
 `uc 1 LATD2 1 0 :1:2 
 `uc 1 LATD3 1 0 :1:3 
@@ -219,7 +459,7 @@
 `uc 1 LATD7 1 0 :1:7 
 ]
 "1340
-[s S964 . 1 `uc 1 LD0 1 0 :1:0 
+[s S922 . 1 `uc 1 LD0 1 0 :1:0 
 `uc 1 LD1 1 0 :1:1 
 `uc 1 LD2 1 0 :1:2 
 `uc 1 LD3 1 0 :1:3 
@@ -228,20 +468,32 @@
 `uc 1 LD6 1 0 :1:6 
 `uc 1 LD7 1 0 :1:7 
 ]
-[u S973 . 1 `S955 1 . 1 0 `S964 1 . 1 0 ]
-[v _LATDbits LATDbits `VES973  1 e 1 @3980 ]
-[s S848 . 1 `uc 1 LATE0 1 0 :1:0 
+[u S931 . 1 `S913 1 . 1 0 `S922 1 . 1 0 ]
+[v _LATDbits LATDbits `VES931  1 e 1 @3980 ]
+[s S839 . 1 `uc 1 LATE0 1 0 :1:0 
 `uc 1 LATE1 1 0 :1:1 
 `uc 1 LATE2 1 0 :1:2 
 ]
 "1442
-[s S852 . 1 `uc 1 LE0 1 0 :1:0 
+[s S843 . 1 `uc 1 LE0 1 0 :1:0 
 `uc 1 LE1 1 0 :1:1 
 `uc 1 LE2 1 0 :1:2 
 ]
-[u S856 . 1 `S848 1 . 1 0 `S852 1 . 1 0 ]
-[v _LATEbits LATEbits `VES856  1 e 1 @3981 ]
-[s S768 . 1 `uc 1 TRISB0 1 0 :1:0 
+[u S847 . 1 `S839 1 . 1 0 `S843 1 . 1 0 ]
+[v _LATEbits LATEbits `VES847  1 e 1 @3981 ]
+[s S1709 . 1 `uc 1 TRISA0 1 0 :1:0 
+`uc 1 TRISA1 1 0 :1:1 
+`uc 1 TRISA2 1 0 :1:2 
+`uc 1 TRISA3 1 0 :1:3 
+`uc 1 TRISA4 1 0 :1:4 
+`uc 1 TRISA5 1 0 :1:5 
+`uc 1 TRISA6 1 0 :1:6 
+`uc 1 TRISA7 1 0 :1:7 
+]
+"1509
+[u S1727 . 1 `S1709 1 . 1 0 `S1718 1 . 1 0 ]
+[v _TRISAbits TRISAbits `VES1727  1 e 1 @3986 ]
+[s S759 . 1 `uc 1 TRISB0 1 0 :1:0 
 `uc 1 TRISB1 1 0 :1:1 
 `uc 1 TRISB2 1 0 :1:2 
 `uc 1 TRISB3 1 0 :1:3 
@@ -251,7 +503,7 @@
 `uc 1 TRISB7 1 0 :1:7 
 ]
 "1731
-[s S777 . 1 `uc 1 RB0 1 0 :1:0 
+[s S768 . 1 `uc 1 RB0 1 0 :1:0 
 `uc 1 RB1 1 0 :1:1 
 `uc 1 RB2 1 0 :1:2 
 `uc 1 RB3 1 0 :1:3 
@@ -260,9 +512,9 @@
 `uc 1 RB6 1 0 :1:6 
 `uc 1 RB7 1 0 :1:7 
 ]
-[u S786 . 1 `S768 1 . 1 0 `S777 1 . 1 0 ]
-[v _TRISBbits TRISBbits `VES786  1 e 1 @3987 ]
-[s S467 . 1 `uc 1 TRISC0 1 0 :1:0 
+[u S777 . 1 `S759 1 . 1 0 `S768 1 . 1 0 ]
+[v _TRISBbits TRISBbits `VES777  1 e 1 @3987 ]
+[s S448 . 1 `uc 1 TRISC0 1 0 :1:0 
 `uc 1 TRISC1 1 0 :1:1 
 `uc 1 TRISC2 1 0 :1:2 
 `uc 1 TRISC3 1 0 :1:3 
@@ -272,20 +524,11 @@
 `uc 1 TRISC7 1 0 :1:7 
 ]
 "1953
-[s S476 . 1 `uc 1 RC0 1 0 :1:0 
-`uc 1 RC1 1 0 :1:1 
-`uc 1 RC2 1 0 :1:2 
-`uc 1 RC3 1 0 :1:3 
-`uc 1 RC4 1 0 :1:4 
-`uc 1 RC5 1 0 :1:5 
-`uc 1 RC6 1 0 :1:6 
-`uc 1 RC7 1 0 :1:7 
-]
-[u S485 . 1 `S467 1 . 1 0 `S476 1 . 1 0 ]
-[v _TRISCbits TRISCbits `VES485  1 e 1 @3988 ]
+[u S466 . 1 `S448 1 . 1 0 `S457 1 . 1 0 ]
+[v _TRISCbits TRISCbits `VES466  1 e 1 @3988 ]
 "2143
 [v _TRISD TRISD `VEuc  1 e 1 @3989 ]
-[s S914 . 1 `uc 1 TRISD0 1 0 :1:0 
+[s S979 . 1 `uc 1 TRISD0 1 0 :1:0 
 `uc 1 TRISD1 1 0 :1:1 
 `uc 1 TRISD2 1 0 :1:2 
 `uc 1 TRISD3 1 0 :1:3 
@@ -295,18 +538,9 @@
 `uc 1 TRISD7 1 0 :1:7 
 ]
 "2175
-[s S923 . 1 `uc 1 RD0 1 0 :1:0 
-`uc 1 RD1 1 0 :1:1 
-`uc 1 RD2 1 0 :1:2 
-`uc 1 RD3 1 0 :1:3 
-`uc 1 RD4 1 0 :1:4 
-`uc 1 RD5 1 0 :1:5 
-`uc 1 RD6 1 0 :1:6 
-`uc 1 RD7 1 0 :1:7 
-]
-[u S932 . 1 `S914 1 . 1 0 `S923 1 . 1 0 ]
-[v _TRISDbits TRISDbits `VES932  1 e 1 @3989 ]
-[s S736 . 1 `uc 1 TRISE0 1 0 :1:0 
+[u S997 . 1 `S979 1 . 1 0 `S988 1 . 1 0 ]
+[v _TRISDbits TRISDbits `VES997  1 e 1 @3989 ]
+[s S727 . 1 `uc 1 TRISE0 1 0 :1:0 
 `uc 1 TRISE1 1 0 :1:1 
 `uc 1 TRISE2 1 0 :1:2 
 `uc 1 . 1 0 :1:3 
@@ -316,14 +550,14 @@
 `uc 1 IBF 1 0 :1:7 
 ]
 "2393
-[s S745 . 1 `uc 1 RE0 1 0 :1:0 
+[s S736 . 1 `uc 1 RE0 1 0 :1:0 
 `uc 1 RE1 1 0 :1:1 
 `uc 1 RE2 1 0 :1:2 
 `uc 1 RE3 1 0 :1:3 
 ]
-[u S750 . 1 `S736 1 . 1 0 `S745 1 . 1 0 ]
-[v _TRISEbits TRISEbits `VES750  1 e 1 @3990 ]
-[s S684 . 1 `uc 1 TMR1IE 1 0 :1:0 
+[u S741 . 1 `S727 1 . 1 0 `S736 1 . 1 0 ]
+[v _TRISEbits TRISEbits `VES741  1 e 1 @3990 ]
+[s S662 . 1 `uc 1 TMR1IE 1 0 :1:0 
 `uc 1 TMR2IE 1 0 :1:1 
 `uc 1 CCP1IE 1 0 :1:2 
 `uc 1 SSPIE 1 0 :1:3 
@@ -333,13 +567,13 @@
 `uc 1 PSPIE 1 0 :1:7 
 ]
 "2616
-[s S693 . 1 `uc 1 . 1 0 :4:0 
+[s S671 . 1 `uc 1 . 1 0 :4:0 
 `uc 1 TX1IE 1 0 :1:4 
 `uc 1 RC1IE 1 0 :1:5 
 ]
-[u S697 . 1 `S684 1 . 1 0 `S693 1 . 1 0 ]
-[v _PIE1bits PIE1bits `VES697  1 e 1 @3997 ]
-[s S77 . 1 `uc 1 TMR1IF 1 0 :1:0 
+[u S675 . 1 `S662 1 . 1 0 `S671 1 . 1 0 ]
+[v _PIE1bits PIE1bits `VES675  1 e 1 @3997 ]
+[s S81 . 1 `uc 1 TMR1IF 1 0 :1:0 
 `uc 1 TMR2IF 1 0 :1:1 
 `uc 1 CCP1IF 1 0 :1:2 
 `uc 1 SSPIF 1 0 :1:3 
@@ -349,13 +583,13 @@
 `uc 1 PSPIF 1 0 :1:7 
 ]
 "2693
-[s S86 . 1 `uc 1 . 1 0 :4:0 
+[s S90 . 1 `uc 1 . 1 0 :4:0 
 `uc 1 TX1IF 1 0 :1:4 
 `uc 1 RC1IF 1 0 :1:5 
 ]
-[u S90 . 1 `S77 1 . 1 0 `S86 1 . 1 0 ]
-[v _PIR1bits PIR1bits `VES90  1 e 1 @3998 ]
-[s S265 . 1 `uc 1 TMR1IP 1 0 :1:0 
+[u S94 . 1 `S81 1 . 1 0 `S90 1 . 1 0 ]
+[v _PIR1bits PIR1bits `VES94  1 e 1 @3998 ]
+[s S246 . 1 `uc 1 TMR1IP 1 0 :1:0 
 `uc 1 TMR2IP 1 0 :1:1 
 `uc 1 CCP1IP 1 0 :1:2 
 `uc 1 SSPIP 1 0 :1:3 
@@ -365,15 +599,36 @@
 `uc 1 PSPIP 1 0 :1:7 
 ]
 "2770
-[s S274 . 1 `uc 1 . 1 0 :4:0 
+[s S255 . 1 `uc 1 . 1 0 :4:0 
 `uc 1 TX1IP 1 0 :1:4 
 `uc 1 RC1IP 1 0 :1:5 
 ]
-[u S278 . 1 `S265 1 . 1 0 `S274 1 . 1 0 ]
-[v _IPR1bits IPR1bits `VES278  1 e 1 @3999 ]
+[u S259 . 1 `S246 1 . 1 0 `S255 1 . 1 0 ]
+[v _IPR1bits IPR1bits `VES259  1 e 1 @3999 ]
+[s S2389 . 1 `uc 1 RD 1 0 :1:0 
+`uc 1 WR 1 0 :1:1 
+`uc 1 WREN 1 0 :1:2 
+`uc 1 WRERR 1 0 :1:3 
+`uc 1 FREE 1 0 :1:4 
+`uc 1 . 1 0 :1:5 
+`uc 1 CFGS 1 0 :1:6 
+`uc 1 EEPGD 1 0 :1:7 
+]
+"3044
+[s S2398 . 1 `uc 1 . 1 0 :6:0 
+`uc 1 EEFS 1 0 :1:6 
+]
+[u S2401 . 1 `S2389 1 . 1 0 `S2398 1 . 1 0 ]
+[v _EECON1bits EECON1bits `VES2401  1 e 1 @4006 ]
+"3089
+[v _EECON2 EECON2 `VEuc  1 e 1 @4007 ]
+"3096
+[v _EEDATA EEDATA `VEuc  1 e 1 @4008 ]
+"3103
+[v _EEADR EEADR `VEuc  1 e 1 @4009 ]
 "3110
 [v _RCSTA RCSTA `VEuc  1 e 1 @4011 ]
-[s S1295 . 1 `uc 1 RX9D 1 0 :1:0 
+[s S1402 . 1 `uc 1 RX9D 1 0 :1:0 
 `uc 1 OERR 1 0 :1:1 
 `uc 1 FERR 1 0 :1:2 
 `uc 1 ADDEN 1 0 :1:3 
@@ -383,25 +638,25 @@
 `uc 1 SPEN 1 0 :1:7 
 ]
 "3151
-[s S1304 . 1 `uc 1 . 1 0 :3:0 
+[s S1411 . 1 `uc 1 . 1 0 :3:0 
 `uc 1 ADEN 1 0 :1:3 
 ]
-[s S1307 . 1 `uc 1 . 1 0 :5:0 
+[s S1414 . 1 `uc 1 . 1 0 :5:0 
 `uc 1 SRENA 1 0 :1:5 
 ]
-[s S1310 . 1 `uc 1 . 1 0 :6:0 
+[s S1417 . 1 `uc 1 . 1 0 :6:0 
 `uc 1 RC8_9 1 0 :1:6 
 ]
-[s S1313 . 1 `uc 1 . 1 0 :6:0 
+[s S1420 . 1 `uc 1 . 1 0 :6:0 
 `uc 1 RC9 1 0 :1:6 
 ]
-[s S1316 . 1 `uc 1 RCD8 1 0 :1:0 
+[s S1423 . 1 `uc 1 RCD8 1 0 :1:0 
 ]
-[u S1318 . 1 `S1295 1 . 1 0 `S1304 1 . 1 0 `S1307 1 . 1 0 `S1310 1 . 1 0 `S1313 1 . 1 0 `S1316 1 . 1 0 ]
-[v _RCSTAbits RCSTAbits `VES1318  1 e 1 @4011 ]
+[u S1425 . 1 `S1402 1 . 1 0 `S1411 1 . 1 0 `S1414 1 . 1 0 `S1417 1 . 1 0 `S1420 1 . 1 0 `S1423 1 . 1 0 ]
+[v _RCSTAbits RCSTAbits `VES1425  1 e 1 @4011 ]
 "3320
 [v _TXSTA TXSTA `VEuc  1 e 1 @4012 ]
-[s S1395 . 1 `uc 1 TX9D 1 0 :1:0 
+[s S1502 . 1 `uc 1 TX9D 1 0 :1:0 
 `uc 1 TRMT 1 0 :1:1 
 `uc 1 BRGH 1 0 :1:2 
 `uc 1 SENDB 1 0 :1:3 
@@ -411,7 +666,7 @@
 `uc 1 CSRC 1 0 :1:7 
 ]
 "3359
-[s S1404 . 1 `uc 1 TX9D1 1 0 :1:0 
+[s S1511 . 1 `uc 1 TX9D1 1 0 :1:0 
 `uc 1 TRMT1 1 0 :1:1 
 `uc 1 BRGH1 1 0 :1:2 
 `uc 1 SENDB1 1 0 :1:3 
@@ -420,13 +675,13 @@
 `uc 1 TX91 1 0 :1:6 
 `uc 1 CSRC1 1 0 :1:7 
 ]
-[s S1413 . 1 `uc 1 . 1 0 :6:0 
+[s S1520 . 1 `uc 1 . 1 0 :6:0 
 `uc 1 TX8_9 1 0 :1:6 
 ]
-[s S1416 . 1 `uc 1 TXD8 1 0 :1:0 
+[s S1523 . 1 `uc 1 TXD8 1 0 :1:0 
 ]
-[u S1418 . 1 `S1395 1 . 1 0 `S1404 1 . 1 0 `S1413 1 . 1 0 `S1416 1 . 1 0 ]
-[v _TXSTAbits TXSTAbits `VES1418  1 e 1 @4012 ]
+[u S1525 . 1 `S1502 1 . 1 0 `S1511 1 . 1 0 `S1520 1 . 1 0 `S1523 1 . 1 0 ]
+[v _TXSTAbits TXSTAbits `VES1525  1 e 1 @4012 ]
 "3576
 [v _TXREG TXREG `VEuc  1 e 1 @4013 ]
 "3588
@@ -439,7 +694,7 @@
 [v _CMCON CMCON `VEuc  1 e 1 @4020 ]
 "4221
 [v _BAUDCON BAUDCON `VEuc  1 e 1 @4024 ]
-[s S1349 . 1 `uc 1 ABDEN 1 0 :1:0 
+[s S1456 . 1 `uc 1 ABDEN 1 0 :1:0 
 `uc 1 WUE 1 0 :1:1 
 `uc 1 . 1 0 :1:2 
 `uc 1 BRG16 1 0 :1:3 
@@ -449,43 +704,94 @@
 `uc 1 ABDOVF 1 0 :1:7 
 ]
 "4257
-[s S1358 . 1 `uc 1 . 1 0 :4:0 
+[s S1465 . 1 `uc 1 . 1 0 :4:0 
 `uc 1 SCKP 1 0 :1:4 
 `uc 1 . 1 0 :1:5 
 `uc 1 RCMT 1 0 :1:6 
 ]
-[s S1363 . 1 `uc 1 . 1 0 :5:0 
+[s S1470 . 1 `uc 1 . 1 0 :5:0 
 `uc 1 RXCKP 1 0 :1:5 
 ]
-[s S1366 . 1 `uc 1 . 1 0 :1:0 
+[s S1473 . 1 `uc 1 . 1 0 :1:0 
 `uc 1 W4E 1 0 :1:1 
 ]
-[u S1369 . 1 `S1349 1 . 1 0 `S1358 1 . 1 0 `S1363 1 . 1 0 `S1366 1 . 1 0 ]
-[v _BAUDCONbits BAUDCONbits `VES1369  1 e 1 @4024 ]
-[s S112 . 1 `uc 1 PCFG 1 0 :4:0 
+[u S1476 . 1 `S1456 1 . 1 0 `S1465 1 . 1 0 `S1470 1 . 1 0 `S1473 1 . 1 0 ]
+[v _BAUDCONbits BAUDCONbits `VES1476  1 e 1 @4024 ]
+[s S1784 . 1 `uc 1 ADCS 1 0 :3:0 
+`uc 1 ACQT 1 0 :3:3 
+`uc 1 . 1 0 :1:6 
+`uc 1 ADFM 1 0 :1:7 
+]
+"4640
+[s S1789 . 1 `uc 1 ADCS0 1 0 :1:0 
+`uc 1 ADCS1 1 0 :1:1 
+`uc 1 ADCS2 1 0 :1:2 
+`uc 1 ACQT0 1 0 :1:3 
+`uc 1 ACQT1 1 0 :1:4 
+`uc 1 ACQT2 1 0 :1:5 
+]
+[u S1796 . 1 `S1784 1 . 1 0 `S1789 1 . 1 0 ]
+[v _ADCON2bits ADCON2bits `VES1796  1 e 1 @4032 ]
+[s S1749 . 1 `uc 1 PCFG 1 0 :4:0 
 `uc 1 VCFG 1 0 :2:4 
 ]
 "4715
-[s S115 . 1 `uc 1 PCFG0 1 0 :1:0 
+[s S1752 . 1 `uc 1 PCFG0 1 0 :1:0 
 `uc 1 PCFG1 1 0 :1:1 
 `uc 1 PCFG2 1 0 :1:2 
 `uc 1 PCFG3 1 0 :1:3 
 `uc 1 VCFG0 1 0 :1:4 
 `uc 1 VCFG1 1 0 :1:5 
 ]
-[s S122 . 1 `uc 1 . 1 0 :3:0 
+[s S1759 . 1 `uc 1 . 1 0 :3:0 
 `uc 1 CHSN3 1 0 :1:3 
 `uc 1 VCFG01 1 0 :1:4 
 `uc 1 VCFG11 1 0 :1:5 
 ]
-[u S127 . 1 `S112 1 . 1 0 `S115 1 . 1 0 `S122 1 . 1 0 ]
-[v _ADCON1bits ADCON1bits `VES127  1 e 1 @4033 ]
-[s S624 . 1 `uc 1 T2CKPS 1 0 :2:0 
+[u S1764 . 1 `S1749 1 . 1 0 `S1752 1 . 1 0 `S1759 1 . 1 0 ]
+[v _ADCON1bits ADCON1bits `VES1764  1 e 1 @4033 ]
+[s S1812 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 GO_NOT_DONE 1 0 :1:1 
+]
+"4819
+[s S1815 . 1 `uc 1 ADON 1 0 :1:0 
+`uc 1 GO_nDONE 1 0 :1:1 
+`uc 1 CHS 1 0 :4:2 
+]
+[s S1819 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 GO 1 0 :1:1 
+`uc 1 CHS0 1 0 :1:2 
+`uc 1 CHS1 1 0 :1:3 
+`uc 1 CHS2 1 0 :1:4 
+`uc 1 CHS3 1 0 :1:5 
+]
+[s S1826 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 DONE 1 0 :1:1 
+]
+[s S1829 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 NOT_DONE 1 0 :1:1 
+]
+[s S1832 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 nDONE 1 0 :1:1 
+]
+[s S1835 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 GO_DONE 1 0 :1:1 
+]
+[s S1838 . 1 `uc 1 . 1 0 :1:0 
+`uc 1 GODONE 1 0 :1:1 
+]
+[u S1841 . 1 `S1812 1 . 1 0 `S1815 1 . 1 0 `S1819 1 . 1 0 `S1826 1 . 1 0 `S1829 1 . 1 0 `S1832 1 . 1 0 `S1835 1 . 1 0 `S1838 1 . 1 0 ]
+[v _ADCON0bits ADCON0bits `VES1841  1 e 1 @4034 ]
+"4901
+[v _ADRESL ADRESL `VEuc  1 e 1 @4035 ]
+"4908
+[v _ADRESH ADRESH `VEuc  1 e 1 @4036 ]
+[s S602 . 1 `uc 1 T2CKPS 1 0 :2:0 
 `uc 1 TMR2ON 1 0 :1:2 
 `uc 1 T2OUTPS 1 0 :4:3 
 ]
 "5343
-[s S628 . 1 `uc 1 T2CKPS0 1 0 :1:0 
+[s S606 . 1 `uc 1 T2CKPS0 1 0 :1:0 
 `uc 1 T2CKPS1 1 0 :1:1 
 `uc 1 . 1 0 :1:2 
 `uc 1 T2OUTPS0 1 0 :1:3 
@@ -493,23 +799,23 @@
 `uc 1 T2OUTPS2 1 0 :1:5 
 `uc 1 T2OUTPS3 1 0 :1:6 
 ]
-[s S636 . 1 `uc 1 . 1 0 :3:0 
+[s S614 . 1 `uc 1 . 1 0 :3:0 
 `uc 1 TOUTPS0 1 0 :1:3 
 `uc 1 TOUTPS1 1 0 :1:4 
 `uc 1 TOUTPS2 1 0 :1:5 
 `uc 1 TOUTPS3 1 0 :1:6 
 ]
-[u S642 . 1 `S624 1 . 1 0 `S628 1 . 1 0 `S636 1 . 1 0 ]
-[v _T2CONbits T2CONbits `VES642  1 e 1 @4042 ]
+[u S620 . 1 `S602 1 . 1 0 `S606 1 . 1 0 `S614 1 . 1 0 ]
+[v _T2CONbits T2CONbits `VES620  1 e 1 @4042 ]
 "5413
 [v _PR2 PR2 `VEuc  1 e 1 @4043 ]
 "5523
 [v _TMR2 TMR2 `VEuc  1 e 1 @4044 ]
-[s S1190 . 1 `uc 1 . 1 0 :2:0 
+[s S1297 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 NOT_T1SYNC 1 0 :1:2 
 ]
 "5563
-[s S1193 . 1 `uc 1 TMR1ON 1 0 :1:0 
+[s S1300 . 1 `uc 1 TMR1ON 1 0 :1:0 
 `uc 1 TMR1CS 1 0 :1:1 
 `uc 1 nT1SYNC 1 0 :1:2 
 `uc 1 T1OSCEN 1 0 :1:3 
@@ -517,39 +823,39 @@
 `uc 1 T1RUN 1 0 :1:6 
 `uc 1 RD16 1 0 :1:7 
 ]
-[s S1201 . 1 `uc 1 . 1 0 :2:0 
+[s S1308 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 T1SYNC 1 0 :1:2 
 `uc 1 . 1 0 :1:3 
 `uc 1 T1CKPS0 1 0 :1:4 
 `uc 1 T1CKPS1 1 0 :1:5 
 ]
-[s S1207 . 1 `uc 1 . 1 0 :3:0 
+[s S1314 . 1 `uc 1 . 1 0 :3:0 
 `uc 1 SOSCEN 1 0 :1:3 
 `uc 1 . 1 0 :3:4 
 `uc 1 T1RD16 1 0 :1:7 
 ]
-[u S1212 . 1 `S1190 1 . 1 0 `S1193 1 . 1 0 `S1201 1 . 1 0 `S1207 1 . 1 0 ]
-[v _T1CONbits T1CONbits `VES1212  1 e 1 @4045 ]
+[u S1319 . 1 `S1297 1 . 1 0 `S1300 1 . 1 0 `S1308 1 . 1 0 `S1314 1 . 1 0 ]
+[v _T1CONbits T1CONbits `VES1319  1 e 1 @4045 ]
 "5640
 [v _TMR1L TMR1L `VEuc  1 e 1 @4046 ]
 "5647
 [v _TMR1H TMR1H `VEuc  1 e 1 @4047 ]
-[s S163 . 1 `uc 1 NOT_BOR 1 0 :1:0 
+[s S144 . 1 `uc 1 NOT_BOR 1 0 :1:0 
 ]
 "5697
-[s S165 . 1 `uc 1 . 1 0 :1:0 
+[s S146 . 1 `uc 1 . 1 0 :1:0 
 `uc 1 NOT_POR 1 0 :1:1 
 ]
-[s S168 . 1 `uc 1 . 1 0 :2:0 
+[s S149 . 1 `uc 1 . 1 0 :2:0 
 `uc 1 NOT_PD 1 0 :1:2 
 ]
-[s S171 . 1 `uc 1 . 1 0 :3:0 
+[s S152 . 1 `uc 1 . 1 0 :3:0 
 `uc 1 NOT_TO 1 0 :1:3 
 ]
-[s S174 . 1 `uc 1 . 1 0 :4:0 
+[s S155 . 1 `uc 1 . 1 0 :4:0 
 `uc 1 NOT_RI 1 0 :1:4 
 ]
-[s S177 . 1 `uc 1 nBOR 1 0 :1:0 
+[s S158 . 1 `uc 1 nBOR 1 0 :1:0 
 `uc 1 nPOR 1 0 :1:1 
 `uc 1 nPD 1 0 :1:2 
 `uc 1 nTO 1 0 :1:3 
@@ -558,15 +864,15 @@
 `uc 1 SBOREN 1 0 :1:6 
 `uc 1 IPEN 1 0 :1:7 
 ]
-[s S186 . 1 `uc 1 BOR 1 0 :1:0 
+[s S167 . 1 `uc 1 BOR 1 0 :1:0 
 `uc 1 POR 1 0 :1:1 
 `uc 1 PD 1 0 :1:2 
 `uc 1 TO 1 0 :1:3 
 `uc 1 RI 1 0 :1:4 
 ]
-[u S192 . 1 `S163 1 . 1 0 `S165 1 . 1 0 `S168 1 . 1 0 `S171 1 . 1 0 `S174 1 . 1 0 `S177 1 . 1 0 `S186 1 . 1 0 ]
-[v _RCONbits RCONbits `VES192  1 e 1 @4048 ]
-[s S508 . 1 `uc 1 T0PS 1 0 :3:0 
+[u S173 . 1 `S144 1 . 1 0 `S146 1 . 1 0 `S149 1 . 1 0 `S152 1 . 1 0 `S155 1 . 1 0 `S158 1 . 1 0 `S167 1 . 1 0 ]
+[v _RCONbits RCONbits `VES173  1 e 1 @4048 ]
+[s S489 . 1 `uc 1 T0PS 1 0 :3:0 
 `uc 1 PSA 1 0 :1:3 
 `uc 1 T0SE 1 0 :1:4 
 `uc 1 T0CS 1 0 :1:5 
@@ -574,24 +880,24 @@
 `uc 1 TMR0ON 1 0 :1:7 
 ]
 "6191
-[s S515 . 1 `uc 1 T0PS0 1 0 :1:0 
+[s S496 . 1 `uc 1 T0PS0 1 0 :1:0 
 `uc 1 T0PS1 1 0 :1:1 
 `uc 1 T0PS2 1 0 :1:2 
 `uc 1 T0PS3 1 0 :1:3 
 `uc 1 . 1 0 :2:4 
 `uc 1 T016BIT 1 0 :1:6 
 ]
-[u S522 . 1 `S508 1 . 1 0 `S515 1 . 1 0 ]
-[v _T0CONbits T0CONbits `VES522  1 e 1 @4053 ]
+[u S503 . 1 `S489 1 . 1 0 `S496 1 . 1 0 ]
+[v _T0CONbits T0CONbits `VES503  1 e 1 @4053 ]
 "6258
 [v _TMR0L TMR0L `VEuc  1 e 1 @4054 ]
 "6265
 [v _TMR0H TMR0H `VEuc  1 e 1 @4055 ]
-[s S230 . 1 `uc 1 . 1 0 :7:0 
+[s S211 . 1 `uc 1 . 1 0 :7:0 
 `uc 1 NOT_RBPU 1 0 :1:7 
 ]
 "6647
-[s S233 . 1 `uc 1 RBIP 1 0 :1:0 
+[s S214 . 1 `uc 1 RBIP 1 0 :1:0 
 `uc 1 . 1 0 :1:1 
 `uc 1 TMR0IP 1 0 :1:2 
 `uc 1 . 1 0 :1:3 
@@ -600,11 +906,11 @@
 `uc 1 INTEDG0 1 0 :1:6 
 `uc 1 nRBPU 1 0 :1:7 
 ]
-[s S242 . 1 `uc 1 . 1 0 :7:0 
+[s S223 . 1 `uc 1 . 1 0 :7:0 
 `uc 1 RBPU 1 0 :1:7 
 ]
-[u S245 . 1 `S230 1 . 1 0 `S233 1 . 1 0 `S242 1 . 1 0 ]
-[v _INTCON2bits INTCON2bits `VES245  1 e 1 @4081 ]
+[u S226 . 1 `S211 1 . 1 0 `S214 1 . 1 0 `S223 1 . 1 0 ]
+[v _INTCON2bits INTCON2bits `VES226  1 e 1 @4081 ]
 [s S28 . 1 `uc 1 RBIF 1 0 :1:0 
 `uc 1 INT0IF 1 0 :1:1 
 `uc 1 TMR0IF 1 0 :1:2 
@@ -630,10 +936,70 @@
 ]
 [u S50 . 1 `S28 1 . 1 0 `S37 1 . 1 0 `S46 1 . 1 0 ]
 [v _INTCONbits INTCONbits `VES50  1 e 1 @4082 ]
-"55 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Main.c
+"21 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
+[v _cnt_adc cnt_adc `uc  1 s 1 cnt_adc ]
+"119
+[v _D_SETPOINT D_SETPOINT `C[12]uc  1 s 12 D_SETPOINT ]
+"135
+[v _D_GUARDADO D_GUARDADO `C[12]uc  1 s 12 D_GUARDADO ]
+"150
+[v _Cfg_Fase Cfg_Fase `uc  1 s 1 Cfg_Fase ]
+"151
+[v _Cfg_Inactivo Cfg_Inactivo `uc  1 s 1 Cfg_Inactivo ]
+"152
+[v _Cfg_Paso Cfg_Paso `uc  1 s 1 Cfg_Paso ]
+"153
+[v _Cfg_T Cfg_T `uc  1 s 1 Cfg_T ]
+"154
+[v _Cfg_Quieto Cfg_Quieto `uc  1 s 1 Cfg_Quieto ]
+"155
+[v _Cfg_Visible Cfg_Visible `uc  1 s 1 Cfg_Visible ]
+"156
+[v _Cfg_Redibujar Cfg_Redibujar `uc  1 s 1 Cfg_Redibujar ]
+"157
+[v _Cfg_Dec Cfg_Dec `i  1 s 2 Cfg_Dec ]
+"269
+[v _Ctrl_Estado Ctrl_Estado `uc  1 s 1 Ctrl_Estado ]
+"270
+[v _Ctrl_Paso Ctrl_Paso `uc  1 s 1 Ctrl_Paso ]
+"271
+[v _Ctrl_T Ctrl_T `uc  1 s 1 Ctrl_T ]
+"272
+[v _Ctrl_Sensores Ctrl_Sensores `uc  1 s 1 Ctrl_Sensores ]
+"273
+[v _Comp_Off_T Comp_Off_T `ui  1 s 2 Comp_Off_T ]
+"366
+[v _D_DESHIELO D_DESHIELO `C[12]uc  1 s 12 D_DESHIELO ]
+"381
+[v _Def_Fase Def_Fase `uc  1 s 1 Def_Fase ]
+"382
+[v _Def_Paso Def_Paso `uc  1 s 1 Def_Paso ]
+"383
+[v _Def_T Def_T `uc  1 s 1 Def_T ]
+"384
+[v _Def_Tiempo Def_Tiempo `ui  1 s 2 Def_Tiempo ]
+"481
+[v _D_APAGADO D_APAGADO `C[4]uc  1 s 4 D_APAGADO ]
+"3 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\HC595.c
+[v _Leds_595 Leds_595 `VEuc  1 e 1 0 ]
+"28 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Keypad.c
+[v _K_Tiempo K_Tiempo `[10]ui  1 s 20 K_Tiempo ]
+"29
+[v _K_Flag K_Flag `[10]uc  1 s 10 K_Flag ]
+"30
+[v _K_Pulso K_Pulso `[10]uc  1 s 10 K_Pulso ]
+"31
+[v _K_Press_Ok K_Press_Ok `[10]uc  1 s 10 K_Press_Ok ]
+"32
+[v _K_Rep K_Rep `[10]uc  1 s 10 K_Rep ]
+"33
+[v _K_Largo K_Largo `[10]uc  1 s 10 K_Largo ]
+"59 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Main.c
 [v _Rx_Comando Rx_Comando `[32]uc  1 e 32 0 ]
-"56
+"60
 [v _Rx_Largo Rx_Largo `uc  1 e 1 0 ]
+"8 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\NTC.c
+[v _NTC_Tabla NTC_Tabla `C[91]us  1 s 182 NTC_Tabla ]
 "14 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Uart.c
 [v _Tx_Buf Tx_Buf `VE[64]uc  1 s 64 Tx_Buf ]
 "15
@@ -660,86 +1026,25 @@
 [v _Uart_ErrRxFull Uart_ErrRxFull `VEuc  1 e 1 0 ]
 "29
 [v _Flag_Uart Flag_Uart `VEuc  1 e 1 0 ]
-"73 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Main.c
+"77 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Main.c
 [v _main main `(v  1 e 1 0 ]
 {
-"120
+"124
 } 0
-"213 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Uart.c
-[v _Uart_WriteULong Uart_WriteULong `(v  1 e 1 0 ]
-{
-"214
-[v Uart_WriteULong@Tmp Tmp `[10]uc  1 a 10 24 ]
-"215
-[v Uart_WriteULong@i i `uc  1 a 1 34 ]
-"213
-[v Uart_WriteULong@Valor Valor `ul  1 p 4 20 ]
-"221
-} 0
-"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\llmod.c
-[v ___llmod __llmod `(ul  1 e 4 0 ]
-{
-"10
-[v ___llmod@counter counter `uc  1 a 1 15 ]
-"7
-[v ___llmod@dividend dividend `ul  1 p 4 7 ]
-[v ___llmod@divisor divisor `ul  1 p 4 11 ]
-"25
-} 0
-"207 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Uart.c
-[v _Uart_WriteLine Uart_WriteLine `(v  1 e 1 0 ]
-{
-[v Uart_WriteLine@Texto Texto `*.31Cuc  1 p 1 10 ]
-"211
-} 0
-"203
-[v _Uart_WriteString Uart_WriteString `(v  1 e 1 0 ]
-{
-[v Uart_WriteString@Texto Texto `*.31Cuc  1 p 1 9 ]
-"205
-} 0
-"233
-[v _Uart_WriteInt Uart_WriteInt `(v  1 e 1 0 ]
-{
-[v Uart_WriteInt@Valor Valor `s  1 p 2 27 ]
-"240
-} 0
-"223
-[v _Uart_WriteUInt Uart_WriteUInt `(v  1 e 1 0 ]
-{
-"224
-[v Uart_WriteUInt@Tmp Tmp `[5]uc  1 a 5 21 ]
-"225
-[v Uart_WriteUInt@i i `uc  1 a 1 26 ]
-"223
-[v Uart_WriteUInt@Valor Valor `us  1 p 2 19 ]
-"231
-} 0
-"199
+"199 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Uart.c
 [v _Uart_WriteBuffer Uart_WriteBuffer `(v  1 e 1 0 ]
 {
-[v Uart_WriteBuffer@Datos Datos `*.30Cuc  1 p 1 9 ]
-[v Uart_WriteBuffer@Largo Largo `uc  1 p 1 10 ]
+[v Uart_WriteBuffer@Datos Datos `*.39Cuc  1 p 2 20 ]
+[v Uart_WriteBuffer@Largo Largo `uc  1 p 1 22 ]
 "201
-} 0
-"186
-[v _Uart_WriteByte Uart_WriteByte `(v  1 e 1 0 ]
-{
-[v Uart_WriteByte@Dato Dato `uc  1 p 1 wreg ]
-"187
-[v Uart_WriteByte@Next Next `uc  1 a 1 8 ]
-"186
-[v Uart_WriteByte@Dato Dato `uc  1 p 1 wreg ]
-[v Uart_WriteByte@Dato Dato `uc  1 p 1 7 ]
-"197
 } 0
 "94
 [v _Uart_Init Uart_Init `(uc  1 e 1 0 ]
 {
 "122
-[v Uart_Init@d d `VEuc  1 a 1 45 ]
+[v Uart_Init@d d `VEuc  1 a 1 66 ]
 "94
-[v Uart_Init@Baud Baud `ul  1 p 4 41 ]
+[v Uart_Init@Baud Baud `ul  1 p 4 62 ]
 "132
 } 0
 "42
@@ -751,48 +1056,26 @@
 [v _Uart_SetBaud Uart_SetBaud `(uc  1 e 1 0 ]
 {
 "66
-[v Uart_SetBaud@Err Err `l  1 a 4 4 ]
+[v Uart_SetBaud@Err Err `l  1 a 4 56 ]
 "64
-[v Uart_SetBaud@Div Div `ul  1 a 4 0 ]
+[v Uart_SetBaud@Div Div `ul  1 a 4 52 ]
 "65
-[v Uart_SetBaud@n n `us  1 a 2 8 ]
+[v Uart_SetBaud@n n `us  1 a 2 60 ]
 "63
-[v Uart_SetBaud@Baud Baud `ul  1 p 4 33 ]
+[v Uart_SetBaud@Baud Baud `ul  1 p 4 44 ]
 "92
-} 0
-"15 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\Umul32.c
-[v ___lmul __lmul `(ul  1 e 4 0 ]
-{
-"17
-[v ___lmul@product product `ul  1 a 4 15 ]
-"15
-[v ___lmul@multiplier multiplier `ul  1 p 4 7 ]
-[v ___lmul@multiplicand multiplicand `ul  1 p 4 11 ]
-"129
-} 0
-"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\__lldiv.c
-[v ___lldiv __lldiv `(ul  1 e 4 0 ]
-{
-"10
-[v ___lldiv@quotient quotient `ul  1 a 4 15 ]
-"11
-[v ___lldiv@counter counter `uc  1 a 1 19 ]
-"7
-[v ___lldiv@dividend dividend `ul  1 p 4 7 ]
-[v ___lldiv@divisor divisor `ul  1 p 4 11 ]
-"30
 } 0
 "7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\aldiv.c
 [v ___aldiv __aldiv `(l  1 e 4 0 ]
 {
 "10
-[v ___aldiv@quotient quotient `l  1 a 4 29 ]
+[v ___aldiv@quotient quotient `l  1 a 4 40 ]
 "11
-[v ___aldiv@sign sign `uc  1 a 1 28 ]
-[v ___aldiv@counter counter `uc  1 a 1 27 ]
+[v ___aldiv@sign sign `uc  1 a 1 39 ]
+[v ___aldiv@counter counter `uc  1 a 1 38 ]
 "7
-[v ___aldiv@dividend dividend `l  1 p 4 19 ]
-[v ___aldiv@divisor divisor `l  1 p 4 23 ]
+[v ___aldiv@dividend dividend `l  1 p 4 30 ]
+[v ___aldiv@divisor divisor `l  1 p 4 34 ]
 "41
 } 0
 "280 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Uart.c
@@ -809,26 +1092,398 @@
 [v _Uart_GetCommand Uart_GetCommand `(uc  1 e 1 0 ]
 {
 "341
-[v Uart_GetCommand@d d `uc  1 a 1 11 ]
+[v Uart_GetCommand@d d `uc  1 a 1 23 ]
 "336
-[v Uart_GetCommand@Largo Largo `uc  1 a 1 12 ]
-[v Uart_GetCommand@n n `uc  1 a 1 10 ]
+[v Uart_GetCommand@Largo Largo `uc  1 a 1 24 ]
+[v Uart_GetCommand@n n `uc  1 a 1 22 ]
 "335
-[v Uart_GetCommand@Destino Destino `*.30uc  1 p 1 8 ]
-[v Uart_GetCommand@Max Max `uc  1 p 1 9 ]
+[v Uart_GetCommand@Destino Destino `*.39uc  1 p 2 19 ]
+[v Uart_GetCommand@Max Max `uc  1 p 1 21 ]
 "346
 } 0
 "299
 [v _Uart_Read Uart_Read `(uc  1 e 1 0 ]
 {
 "300
-[v Uart_Read@Dato Dato `uc  1 a 1 7 ]
+[v Uart_Read@Dato Dato `uc  1 a 1 18 ]
 "305
 } 0
 "295
 [v _Uart_Available Uart_Available `(uc  1 e 1 0 ]
 {
 "297
+} 0
+"697 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
+[v _Relay_Init Relay_Init `(v  1 e 1 0 ]
+{
+"708
+} 0
+"710
+[v _Set_Port_Rele Set_Port_Rele `(v  1 e 1 0 ]
+{
+[v Set_Port_Rele@Valor Valor `uc  1 p 1 wreg ]
+[v Set_Port_Rele@Valor Valor `uc  1 p 1 wreg ]
+[v Set_Port_Rele@Valor Valor `uc  1 p 1 20 ]
+"720
+} 0
+"594
+[v _Print_State Print_State `(v  1 e 1 0 ]
+{
+"625
+[v Print_State@pos4 pos4 `uc  1 a 1 9 ]
+"624
+[v Print_State@pos3 pos3 `uc  1 a 1 8 ]
+"623
+[v Print_State@pos2 pos2 `uc  1 a 1 7 ]
+"622
+[v Print_State@pos1 pos1 `uc  1 a 1 6 ]
+"695
+} 0
+"450
+[v _Print_Deshielo Print_Deshielo `(v  1 s 1 Print_Deshielo ]
+{
+"478
+} 0
+"525
+[v _Print_Config Print_Config `(v  1 s 1 Print_Config ]
+{
+"592
+} 0
+"517
+[v _Mostrar_Texto Mostrar_Texto `(v  1 s 1 Mostrar_Texto ]
+{
+"519
+[v Mostrar_Texto@p p `uc  1 a 1 23 ]
+"518
+[v Mostrar_Texto@k k `uc  1 a 1 24 ]
+"517
+[v Mostrar_Texto@Texto Texto `*.32Cuc  1 p 2 18 ]
+[v Mostrar_Texto@Paso Paso `uc  1 p 1 20 ]
+"523
+} 0
+"53 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Display.c
+[v _Display_Upload Display_Upload `(v  1 e 1 0 ]
+{
+"58
+[v Display_Upload@Aux Aux `f  1 a 4 0 ]
+"60
+[v Display_Upload@VAux VAux `ui  1 a 2 4 ]
+"53
+[v Display_Upload@Valor Valor `f  1 p 4 28 ]
+"79
+} 0
+"15 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\flneg.c
+[v ___flneg __flneg `(d  1 e 4 0 ]
+{
+[v ___flneg@f1 f1 `d  1 p 4 18 ]
+"20
+} 0
+"28 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\NTC.c
+[v _NTC_Temperatura NTC_Temperatura `(f  1 e 4 0 ]
+{
+"29
+[v NTC_Temperatura@R R `ul  1 a 4 6 ]
+"31
+[v NTC_Temperatura@R_alta R_alta `us  1 a 2 2 ]
+[v NTC_Temperatura@R_baja R_baja `us  1 a 2 0 ]
+"30
+[v NTC_Temperatura@Bajo Bajo `uc  1 a 1 10 ]
+[v NTC_Temperatura@Alto Alto `uc  1 a 1 5 ]
+[v NTC_Temperatura@Medio Medio `uc  1 a 1 4 ]
+"28
+[v NTC_Temperatura@Adc Adc `us  1 p 2 8 ]
+"56
+} 0
+"15 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\Umul32.c
+[v ___lmul __lmul `(ul  1 e 4 0 ]
+{
+"17
+[v ___lmul@product product `ul  1 a 4 26 ]
+"15
+[v ___lmul@multiplier multiplier `ul  1 p 4 18 ]
+[v ___lmul@multiplicand multiplicand `ul  1 p 4 22 ]
+"129
+} 0
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\awdiv.c
+[v ___awdiv __awdiv `(i  1 e 2 0 ]
+{
+"10
+[v ___awdiv@quotient quotient `i  1 a 2 24 ]
+"11
+[v ___awdiv@sign sign `uc  1 a 1 23 ]
+[v ___awdiv@counter counter `uc  1 a 1 22 ]
+"7
+[v ___awdiv@dividend dividend `i  1 p 2 18 ]
+[v ___awdiv@divisor divisor `i  1 p 2 20 ]
+"41
+} 0
+"76 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
+[v _LED_Init LED_Init `(v  1 e 1 0 ]
+{
+"90
+} 0
+"163 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Keypad.c
+[v _Keypad_Push Keypad_Push `(v  1 e 1 0 ]
+{
+"176
+[v Keypad_Push@Periodo Periodo `uc  1 a 1 31 ]
+"164
+[v Keypad_Push@i i `uc  1 a 1 32 ]
+"215
+} 0
+"41
+[v _Keypad_TieneLargo Keypad_TieneLargo `(uc  1 s 1 Keypad_TieneLargo ]
+{
+[v Keypad_TieneLargo@i i `uc  1 p 1 wreg ]
+[v Keypad_TieneLargo@i i `uc  1 p 1 wreg ]
+[v Keypad_TieneLargo@i i `uc  1 p 1 19 ]
+"43
+} 0
+"46
+[v _Keypad_T_Largo Keypad_T_Largo `(ui  1 s 2 Keypad_T_Largo ]
+{
+[v Keypad_T_Largo@i i `uc  1 p 1 wreg ]
+[v Keypad_T_Largo@i i `uc  1 p 1 wreg ]
+[v Keypad_T_Largo@i i `uc  1 p 1 20 ]
+"49
+} 0
+"36
+[v _Keypad_Repite Keypad_Repite `(uc  1 s 1 Keypad_Repite ]
+{
+[v Keypad_Repite@i i `uc  1 p 1 wreg ]
+[v Keypad_Repite@i i `uc  1 p 1 wreg ]
+[v Keypad_Repite@i i `uc  1 p 1 19 ]
+"38
+} 0
+"116
+[v _Keypad_Accion_Larga Keypad_Accion_Larga `(v  1 s 1 Keypad_Accion_Larga ]
+{
+[v Keypad_Accion_Larga@Tecla Tecla `uc  1 p 1 wreg ]
+[v Keypad_Accion_Larga@Tecla Tecla `uc  1 p 1 wreg ]
+[v Keypad_Accion_Larga@Tecla Tecla `uc  1 p 1 24 ]
+"127
+} 0
+"490 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
+[v _Config_Tecla_Power Config_Tecla_Power `(v  1 e 1 0 ]
+{
+"502
+} 0
+"82 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Reefer.c
+[v _Set_Power_Off Set_Power_Off `(v  1 e 1 0 ]
+{
+"85
+} 0
+"212 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
+[v _Config_Enter_Largo Config_Enter_Largo `(v  1 e 1 0 ]
+{
+"221
+} 0
+"130 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Keypad.c
+[v _Keypad_Accion Keypad_Accion `(v  1 s 1 Keypad_Accion ]
+{
+[v Keypad_Accion@Tecla Tecla `uc  1 p 1 wreg ]
+[v Keypad_Accion@Tecla Tecla `uc  1 p 1 wreg ]
+[v Keypad_Accion@Tecla Tecla `uc  1 p 1 30 ]
+"160
+} 0
+"505 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
+[v _Config_Tecla_Vista Config_Tecla_Vista `(v  1 e 1 0 ]
+{
+"514
+} 0
+"172
+[v _Cfg_Sincronizar Cfg_Sincronizar `(v  1 s 1 Cfg_Sincronizar ]
+{
+"175
+} 0
+"161
+[v _A_Decimas A_Decimas `(i  1 s 2 A_Decimas ]
+{
+[v A_Decimas@v v `f  1 p 4 18 ]
+"163
+} 0
+"244
+[v _Config_Tecla_Up Config_Tecla_Up `(v  1 e 1 0 ]
+{
+} 0
+"192
+[v _Config_Tecla_Set Config_Tecla_Set `(v  1 e 1 0 ]
+{
+"202
+} 0
+"20 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\HC595.c
+[v _HC595_Leds HC595_Leds `(v  1 e 1 0 ]
+{
+[v HC595_Leds@Valor Valor `uc  1 p 1 wreg ]
+[v HC595_Leds@Valor Valor `uc  1 p 1 wreg ]
+[v HC595_Leds@Valor Valor `uc  1 p 1 18 ]
+"22
+} 0
+"245 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
+[v _Config_Tecla_Down Config_Tecla_Down `(v  1 e 1 0 ]
+{
+} 0
+"225
+[v _Config_Cambiar Config_Cambiar `(v  1 e 1 0 ]
+{
+[v Config_Cambiar@Paso Paso `c  1 p 1 wreg ]
+"226
+[v Config_Cambiar@d d `i  1 a 2 22 ]
+[v Config_Cambiar@Max Max `i  1 a 2 20 ]
+[v Config_Cambiar@Min Min `i  1 a 2 18 ]
+"225
+[v Config_Cambiar@Paso Paso `c  1 p 1 wreg ]
+"227
+[v Config_Cambiar@Paso Paso `c  1 p 1 17 ]
+"242
+} 0
+"166
+[v _Dec_A_Celsius Dec_A_Celsius `(f  1 s 4 Dec_A_Celsius ]
+{
+[v Dec_A_Celsius@d d `i  1 p 2 8 ]
+"169
+} 0
+"205
+[v _Config_Enter_Corto Config_Enter_Corto `(v  1 e 1 0 ]
+{
+"209
+} 0
+"185
+[v _Config_Salir Config_Salir `(v  1 s 1 Config_Salir ]
+{
+"189
+} 0
+"51 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Keypad.c
+[v _Keypad_Init Keypad_Init `(v  1 e 1 0 ]
+{
+"63
+[v Keypad_Init@i i `uc  1 a 1 18 ]
+"71
+} 0
+"98
+[v _Keypad_Get Keypad_Get `(v  1 e 1 0 ]
+{
+"99
+[v Keypad_Get@i i `uc  1 a 1 19 ]
+"105
+} 0
+"74
+[v _Keypad_Leer Keypad_Leer `(uc  1 s 1 Keypad_Leer ]
+{
+[v Keypad_Leer@i i `uc  1 p 1 wreg ]
+[v Keypad_Leer@i i `uc  1 p 1 wreg ]
+[v Keypad_Leer@i i `uc  1 p 1 18 ]
+"88
+} 0
+"5 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\HC595.c
+[v _HC595_Init HC595_Init `(v  1 e 1 0 ]
+{
+"17
+} 0
+"5 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Display.c
+[v _Display_Init Display_Init `(v  1 e 1 0 ]
+{
+"23
+} 0
+"34 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Reefer.c
+[v _Config_Init Config_Init `(v  1 e 1 0 ]
+{
+"58
+} 0
+"213 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Uart.c
+[v _Uart_WriteULong Uart_WriteULong `(v  1 e 1 0 ]
+{
+"214
+[v Uart_WriteULong@Tmp Tmp `[10]uc  1 a 10 47 ]
+"215
+[v Uart_WriteULong@i i `uc  1 a 1 57 ]
+"213
+[v Uart_WriteULong@Valor Valor `ul  1 p 4 43 ]
+"221
+} 0
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\llmod.c
+[v ___llmod __llmod `(ul  1 e 4 0 ]
+{
+"10
+[v ___llmod@counter counter `uc  1 a 1 26 ]
+"7
+[v ___llmod@dividend dividend `ul  1 p 4 18 ]
+[v ___llmod@divisor divisor `ul  1 p 4 22 ]
+"25
+} 0
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\__lldiv.c
+[v ___lldiv __lldiv `(ul  1 e 4 0 ]
+{
+"10
+[v ___lldiv@quotient quotient `ul  1 a 4 38 ]
+"11
+[v ___lldiv@counter counter `uc  1 a 1 42 ]
+"7
+[v ___lldiv@dividend dividend `ul  1 p 4 30 ]
+[v ___lldiv@divisor divisor `ul  1 p 4 34 ]
+"30
+} 0
+"207 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Uart.c
+[v _Uart_WriteLine Uart_WriteLine `(v  1 e 1 0 ]
+{
+[v Uart_WriteLine@Texto Texto `*.32Cuc  1 p 2 22 ]
+"211
+} 0
+"203
+[v _Uart_WriteString Uart_WriteString `(v  1 e 1 0 ]
+{
+[v Uart_WriteString@Texto Texto `*.32Cuc  1 p 2 20 ]
+"205
+} 0
+"233
+[v _Uart_WriteInt Uart_WriteInt `(v  1 e 1 0 ]
+{
+[v Uart_WriteInt@Valor Valor `s  1 p 2 38 ]
+"240
+} 0
+"223
+[v _Uart_WriteUInt Uart_WriteUInt `(v  1 e 1 0 ]
+{
+"224
+[v Uart_WriteUInt@Tmp Tmp `[5]uc  1 a 5 32 ]
+"225
+[v Uart_WriteUInt@i i `uc  1 a 1 37 ]
+"223
+[v Uart_WriteUInt@Valor Valor `us  1 p 2 30 ]
+"231
+} 0
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\lwmod.c
+[v ___lwmod __lwmod `(ui  1 e 2 0 ]
+{
+"10
+[v ___lwmod@counter counter `uc  1 a 1 29 ]
+"7
+[v ___lwmod@dividend dividend `ui  1 p 2 25 ]
+[v ___lwmod@divisor divisor `ui  1 p 2 27 ]
+"25
+} 0
+"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\lwdiv.c
+[v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
+{
+"10
+[v ___lwdiv@quotient quotient `ui  1 a 2 23 ]
+"11
+[v ___lwdiv@counter counter `uc  1 a 1 22 ]
+"7
+[v ___lwdiv@dividend dividend `ui  1 p 2 18 ]
+[v ___lwdiv@divisor divisor `ui  1 p 2 20 ]
+"30
+} 0
+"186 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Uart.c
+[v _Uart_WriteByte Uart_WriteByte `(v  1 e 1 0 ]
+{
+[v Uart_WriteByte@Dato Dato `uc  1 p 1 wreg ]
+"187
+[v Uart_WriteByte@Next Next `uc  1 a 1 19 ]
+"186
+[v Uart_WriteByte@Dato Dato `uc  1 p 1 wreg ]
+[v Uart_WriteByte@Dato Dato `uc  1 p 1 18 ]
+"197
 } 0
 "134
 [v _Uart_GetBaudReal Uart_GetBaudReal `(ul  1 e 4 0 ]
@@ -838,213 +1493,321 @@
 [v _Uart_GetBaudError Uart_GetBaudError `(s  1 e 2 0 ]
 {
 } 0
-"133 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
-[v _Relay_Init Relay_Init `(v  1 e 1 0 ]
+"94 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Reefer.c
+[v _Set_Tipo Set_Tipo `(v  1 e 1 0 ]
 {
-"143
+[v Set_Tipo@Tipo Tipo `uc  1 p 1 wreg ]
+[v Set_Tipo@Tipo Tipo `uc  1 p 1 wreg ]
+[v Set_Tipo@Tipo Tipo `uc  1 p 1 21 ]
+"97
 } 0
-"145
-[v _Set_Port_Rele Set_Port_Rele `(v  1 e 1 0 ]
+"60
+[v _Set_SP Set_SP `(v  1 e 1 0 ]
 {
-[v Set_Port_Rele@Valor Valor `uc  1 p 1 wreg ]
-[v Set_Port_Rele@Valor Valor `uc  1 p 1 wreg ]
-[v Set_Port_Rele@Valor Valor `uc  1 p 1 9 ]
-"155
-} 0
-"82
-[v _Print_State Print_State `(v  1 e 1 0 ]
-{
-"88
-[v Print_State@pos4 pos4 `uc  1 a 1 45 ]
-"87
-[v Print_State@pos3 pos3 `uc  1 a 1 44 ]
-"86
-[v Print_State@pos2 pos2 `uc  1 a 1 43 ]
-"85
-[v Print_State@pos1 pos1 `uc  1 a 1 42 ]
-"131
-} 0
-"28 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\HC595.c
-[v _HC595_Leds HC595_Leds `(v  1 e 1 0 ]
-{
-[v HC595_Leds@Valve Valve `uc  1 p 1 wreg ]
-[v HC595_Leds@Valve Valve `uc  1 p 1 wreg ]
-[v HC595_Leds@Valve Valve `uc  1 p 1 15 ]
-"32
-} 0
-"99 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Display.c
-[v _Display_Upload Display_Upload `(v  1 e 1 0 ]
-{
-"101
-[v Display_Upload@Aux Aux `f  1 a 4 36 ]
-"103
-[v Display_Upload@VAux VAux `ui  1 a 2 40 ]
-"99
-[v Display_Upload@Valor Valor `f  1 p 4 32 ]
-"122
-} 0
-"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\lwmod.c
-[v ___lwmod __lwmod `(ui  1 e 2 0 ]
-{
-"10
-[v ___lwmod@counter counter `uc  1 a 1 18 ]
-"7
-[v ___lwmod@dividend dividend `ui  1 p 2 14 ]
-[v ___lwmod@divisor divisor `ui  1 p 2 16 ]
-"25
-} 0
-"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\lwdiv.c
-[v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
-{
-"10
-[v ___lwdiv@quotient quotient `ui  1 a 2 11 ]
-"11
-[v ___lwdiv@counter counter `uc  1 a 1 13 ]
-"7
-[v ___lwdiv@dividend dividend `ui  1 p 2 7 ]
-[v ___lwdiv@divisor divisor `ui  1 p 2 9 ]
-"30
+"62
+[v Set_SP@V V `i  1 a 2 22 ]
+"60
+[v Set_SP@Valor Valor `f  1 p 4 18 ]
+"65
 } 0
 "43 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\fltol.c
 [v ___fltol __fltol `(l  1 e 4 0 ]
 {
 "45
-[v ___fltol@exp1 exp1 `uc  1 a 1 16 ]
-[v ___fltol@sign1 sign1 `uc  1 a 1 15 ]
+[v ___fltol@exp1 exp1 `uc  1 a 1 17 ]
+[v ___fltol@sign1 sign1 `uc  1 a 1 16 ]
 "43
-[v ___fltol@f1 f1 `d  1 p 4 7 ]
+[v ___fltol@f1 f1 `d  1 p 4 8 ]
 "70
-} 0
-"15 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\flneg.c
-[v ___flneg __flneg `(d  1 e 4 0 ]
-{
-[v ___flneg@f1 f1 `d  1 p 4 7 ]
-"20
 } 0
 "8 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\sprcmul.c
 [v ___flmul __flmul `(d  1 e 4 0 ]
 {
-[s S1903 . 4 `uc 1 a 1 0 `uc 1 b 1 1 `uc 1 c 1 2 `uc 1 d 1 3 ]
+[s S2824 . 4 `uc 1 a 1 0 `uc 1 b 1 1 `uc 1 c 1 2 `uc 1 d 1 3 ]
 "13
-[s S1908 . 4 `s 1 wordA 2 0 `s 1 wordB 2 2 ]
-[u S1911 . 4 `l 1 i 4 0 `d 1 f 4 0 `S1903 1 fAsBytes 4 0 `S1908 1 fAsWords 4 0 ]
-[v ___flmul@prod prod `S1911  1 a 4 26 ]
+[s S2829 . 4 `s 1 wordA 2 0 `s 1 wordB 2 2 ]
+[u S2832 . 4 `l 1 i 4 0 `d 1 f 4 0 `S2824 1 fAsBytes 4 0 `S2829 1 fAsWords 4 0 ]
+[v ___flmul@prod prod `S2832  1 a 4 51 ]
 "12
-[v ___flmul@grs grs `ul  1 a 4 20 ]
-[s S1979 . 2 `uc 1 a 1 0 `uc 1 b 1 1 ]
+[v ___flmul@grs grs `ul  1 a 4 46 ]
+[s S2900 . 2 `uc 1 a 1 0 `uc 1 b 1 1 ]
 "14
-[u S1982 . 2 `s 1 i 2 0 `us 1 n 2 0 `S1979 1 nAsBytes 2 0 ]
-[v ___flmul@temp temp `S1982  1 a 2 30 ]
+[u S2903 . 2 `s 1 i 2 0 `us 1 n 2 0 `S2900 1 nAsBytes 2 0 ]
+[v ___flmul@temp temp `S2903  1 a 2 55 ]
 "10
-[v ___flmul@bexp bexp `uc  1 a 1 25 ]
+[v ___flmul@bexp bexp `uc  1 a 1 50 ]
 "11
-[v ___flmul@aexp aexp `uc  1 a 1 24 ]
+[v ___flmul@aexp aexp `uc  1 a 1 45 ]
 "9
-[v ___flmul@sign sign `uc  1 a 1 19 ]
+[v ___flmul@sign sign `uc  1 a 1 44 ]
 "8
-[v ___flmul@b b `d  1 p 4 7 ]
-[v ___flmul@a a `d  1 p 4 11 ]
+[v ___flmul@b b `d  1 p 4 32 ]
+[v ___flmul@a a `d  1 p 4 36 ]
 "205
+} 0
+"77 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Reefer.c
+[v _Set_Power_On Set_Power_On `(v  1 e 1 0 ]
+{
+"80
+} 0
+"13
+[v _EEPROM_Write EEPROM_Write `(v  1 e 1 0 ]
+{
+[v EEPROM_Write@Dir Dir `uc  1 p 1 wreg ]
+"14
+[v EEPROM_Write@Gie Gie `uc  1 a 1 20 ]
+"13
+[v EEPROM_Write@Dir Dir `uc  1 p 1 wreg ]
+[v EEPROM_Write@Dato Dato `uc  1 p 1 18 ]
+[v EEPROM_Write@Dir Dir `uc  1 p 1 19 ]
+"32
+} 0
+"99
+[v _Get_Tipo Get_Tipo `(uc  1 e 1 0 ]
+{
+"100
+[v Get_Tipo@v v `uc  1 a 1 19 ]
+"103
+} 0
+"67
+[v _Get_SP Get_SP `(f  1 e 4 0 ]
+{
+"71
+[v Get_SP@G G `f  1 a 4 0 ]
+"68
+[v Get_SP@V V `i  1 a 2 4 ]
+"74
+} 0
+"10 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\xxtofl.c
+[v ___xxtofl __xxtofl `(d  1 e 4 0 ]
+{
+[v ___xxtofl@sign sign `uc  1 p 1 wreg ]
+"13
+[v ___xxtofl@arg arg `ul  1 a 4 28 ]
+"12
+[v ___xxtofl@exp exp `uc  1 a 1 27 ]
+"10
+[v ___xxtofl@sign sign `uc  1 p 1 wreg ]
+[v ___xxtofl@val val `l  1 p 4 18 ]
+"15
+[v ___xxtofl@sign sign `uc  1 p 1 26 ]
+"44
+} 0
+"11 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\sprcdiv.c
+[v ___fldiv __fldiv `(d  1 e 4 0 ]
+{
+"21
+[v ___fldiv@grs grs `ul  1 a 4 76 ]
+"22
+[v ___fldiv@rem rem `ul  1 a 4 69 ]
+"20
+[v ___fldiv@new_exp new_exp `s  1 a 2 74 ]
+"19
+[v ___fldiv@aexp aexp `uc  1 a 1 81 ]
+"18
+[v ___fldiv@bexp bexp `uc  1 a 1 80 ]
+"16
+[v ___fldiv@sign sign `uc  1 a 1 73 ]
+"11
+[v ___fldiv@b b `d  1 p 4 57 ]
+[v ___fldiv@a a `d  1 p 4 61 ]
+"185
+} 0
+"87 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Reefer.c
+[v _Get_Power Get_Power `(uc  1 e 1 0 ]
+{
+"88
+[v Get_Power@v v `uc  1 a 1 19 ]
+"91
+} 0
+"4
+[v _EEPROM_Read EEPROM_Read `(uc  1 e 1 0 ]
+{
+[v EEPROM_Read@Dir Dir `uc  1 p 1 wreg ]
+[v EEPROM_Read@Dir Dir `uc  1 p 1 wreg ]
+[v EEPROM_Read@Dir Dir `uc  1 p 1 18 ]
+"11
+} 0
+"51 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
+[v _Clock_System Clock_System `(v  1 e 1 0 ]
+{
+"74
+} 0
+"91 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Keypad.c
+[v _Keypad_Tick10ms Keypad_Tick10ms `(v  1 e 1 0 ]
+{
+"92
+[v Keypad_Tick10ms@i i `uc  1 a 1 20 ]
+"95
+} 0
+"400 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
+[v _Control_Task Control_Task `(v  1 e 1 0 ]
+{
+"448
+} 0
+"300
+[v _Control_Refrigeracion Control_Refrigeracion `(v  1 s 1 Control_Refrigeracion ]
+{
+"301
+[v Control_Refrigeracion@Sp Sp `f  1 a 4 17 ]
+"305
+[v Control_Refrigeracion@Sensor Sensor `f  1 a 4 13 ]
+[v Control_Refrigeracion@Dif_On Dif_On `f  1 a 4 4 ]
+[v Control_Refrigeracion@Dif_Off Dif_Off `f  1 a 4 0 ]
+"304
+[v Control_Refrigeracion@Falla_Ret Falla_Ret `uc  1 a 1 12 ]
+"303
+[v Control_Refrigeracion@Falla_Sum Falla_Sum `uc  1 a 1 11 ]
+"302
+[v Control_Refrigeracion@Fresco Fresco `uc  1 a 1 8 ]
+"358
+} 0
+"245 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\sprcadd.c
+[v ___flsub __flsub `(d  1 e 4 0 ]
+{
+[v ___flsub@b b `d  1 p 4 8 ]
+[v ___flsub@a a `d  1 p 4 12 ]
+"250
+} 0
+"10
+[v ___fladd __fladd `(d  1 e 4 0 ]
+{
+"17
+[v ___fladd@grs grs `uc  1 a 1 7 ]
+"15
+[v ___fladd@bexp bexp `uc  1 a 1 6 ]
+"16
+[v ___fladd@aexp aexp `uc  1 a 1 5 ]
+"13
+[v ___fladd@signs signs `uc  1 a 1 4 ]
+"10
+[v ___fladd@b b `d  1 p 4 82 ]
+[v ___fladd@a a `d  1 p 4 86 ]
+"237
 } 0
 "4 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\flge.c
 [v ___flge __flge `(b  1 e 0 0 ]
 {
-[v ___flge@ff1 ff1 `d  1 p 4 7 ]
-[v ___flge@ff2 ff2 `d  1 p 4 11 ]
+[v ___flge@ff1 ff1 `d  1 p 4 16 ]
+[v ___flge@ff2 ff2 `d  1 p 4 20 ]
 "19
 } 0
-"63 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
-[v _LED_Init LED_Init `(v  1 e 1 0 ]
+"294 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
+[v _Control_Iniciar_Secuencia Control_Iniciar_Secuencia `(v  1 s 1 Control_Iniciar_Secuencia ]
 {
-"80
+"298
 } 0
-"3 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\HC595.c
-[v _HC595_Init HC595_Init `(v  1 e 1 0 ]
+"287
+[v _Control_Apagar_Frio Control_Apagar_Frio `(v  1 s 1 Control_Apagar_Frio ]
 {
-"15
+"291
 } 0
-"30 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Display.c
-[v _Display_Print Display_Print `(v  1 e 1 0 ]
+"277
+[v _Control_Apagar_Todo Control_Apagar_Todo `(v  1 e 1 0 ]
 {
-"92
+"285
 } 0
-"22 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\HC595.c
-[v _HC595_Ubicacion HC595_Ubicacion `(v  1 e 1 0 ]
+"177
+[v _Config_Tick100ms Config_Tick100ms `(v  1 e 1 0 ]
 {
-[v HC595_Ubicacion@Valve Valve `uc  1 p 1 wreg ]
-[v HC595_Ubicacion@Valve Valve `uc  1 p 1 wreg ]
-[v HC595_Ubicacion@Valve Valve `uc  1 p 1 15 ]
-"26
+"182
 } 0
-"7 C:\Program Files\Microchip\xc8\v3.00\pic\sources\c99\common\awmod.c
-[v ___awmod __awmod `(i  1 e 2 0 ]
+"108 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Keypad.c
+[v _Keypad_Activa Keypad_Activa `(uc  1 e 1 0 ]
 {
-"10
-[v ___awmod@sign sign `uc  1 a 1 12 ]
-[v ___awmod@counter counter `uc  1 a 1 11 ]
-"7
-[v ___awmod@dividend dividend `i  1 p 2 7 ]
-[v ___awmod@divisor divisor `i  1 p 2 9 ]
-"34
+"109
+[v Keypad_Activa@i i `uc  1 a 1 18 ]
+"113
 } 0
-"94 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Display.c
-[v _Display_Write Display_Write `(v  1 e 1 0 ]
-{
-[v Display_Write@Indicador Indicador `uc  1 p 1 wreg ]
-[v Display_Write@Indicador Indicador `uc  1 p 1 wreg ]
-[v Display_Write@Indicador Indicador `uc  1 p 1 12 ]
-"97
-} 0
-"34 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\HC595.c
-[v _HC595_Refresh HC595_Refresh `(v  1 e 1 0 ]
-{
-"36
-[v HC595_Refresh@i i `i  1 a 2 10 ]
-"42
-} 0
-"17
-[v _HC595_Display HC595_Display `(v  1 e 1 0 ]
-{
-[v HC595_Display@Valve Valve `uc  1 p 1 wreg ]
-[v HC595_Display@Valve Valve `uc  1 p 1 wreg ]
-[v HC595_Display@Valve Valve `uc  1 p 1 7 ]
-"20
-} 0
-"24 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Display.c
-[v _Display_Duration Display_Duration `(v  1 e 1 0 ]
-{
-[v Display_Duration@Ton Ton `ui  1 p 2 7 ]
-"28
-} 0
-"4
-[v _Display_Init Display_Init `(v  1 e 1 0 ]
-{
-"22
-} 0
-"40 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
-[v _Clock_System Clock_System `(v  1 e 1 0 ]
-{
-"61
-} 0
-"6
+"9 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
 [v _Clock_Init Clock_Init `(v  1 e 1 0 ]
 {
-"16
+"19
 } 0
-"62 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Main.c
+"87 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Adc.c
+[v _ADC_Task ADC_Task `(uc  1 e 1 0 ]
+{
+"106
+[v ADC_Task@c c `uc  1 a 1 41 ]
+"118
+} 0
+"51
+[v _ADC_Start ADC_Start `(v  1 e 1 0 ]
+{
+"56
+} 0
+"64
+[v _ADC_Filtrar ADC_Filtrar `(us  1 s 2 ADC_Filtrar ]
+{
+"69
+[v ADC_Filtrar@d d `us  1 a 2 33 ]
+"68
+[v ADC_Filtrar@i i `uc  1 a 1 32 ]
+"65
+[v ADC_Filtrar@Suma Suma `ul  1 a 4 24 ]
+"66
+[v ADC_Filtrar@Max Max `us  1 a 2 30 ]
+[v ADC_Filtrar@Min Min `us  1 a 2 28 ]
+"64
+[v ADC_Filtrar@Datos Datos `*.39us  1 p 2 18 ]
+"76
+} 0
+"20
+[v _ADC_Init ADC_Init `(v  1 e 1 0 ]
+{
+"47
+[v ADC_Init@c c `uc  1 a 1 18 ]
+"48
+} 0
+"66 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Main.c
 [v _isr_baja isr_baja `IIL(v  1 e 1 0 ]
 {
-"71
+"75
 } 0
-"18 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
+"37 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Display.c
+[v _Display_ISR Display_ISR `(v  1 e 1 0 ]
+{
+"46
+[v Display_ISR@d d `uc  1 a 1 12 ]
+"38
+[v Display_ISR@Paso Paso `uc  1 s 1 Paso ]
+"51
+} 0
+"39 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\HC595.c
+[v _HC595_Send HC595_Send `(v  1 e 1 0 ]
+{
+[v HC595_Send@Segmentos Segmentos `uc  1 p 1 wreg ]
+[v HC595_Send@Segmentos Segmentos `uc  1 p 1 wreg ]
+[v HC595_Send@Digito Digito `uc  1 p 1 7 ]
+[v HC595_Send@Segmentos Segmentos `uc  1 p 1 9 ]
+"44
+} 0
+"25
+[v _HC595_Byte HC595_Byte `(v  1 s 1 HC595_Byte ]
+{
+[v HC595_Byte@Dato Dato `uc  1 p 1 wreg ]
+"26
+[v HC595_Byte@i i `uc  1 a 1 6 ]
+"25
+[v HC595_Byte@Dato Dato `uc  1 p 1 wreg ]
+[v HC595_Byte@Dato Dato `uc  1 p 1 5 ]
+"32
+} 0
+"25 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Display.c
+[v _Display_Duration Display_Duration `(v  1 s 1 Display_Duration ]
+{
+[v Display_Duration@Ton Ton `ui  1 p 2 4 ]
+"29
+} 0
+"23 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Control.c
 [v _Clock_Interruptor Clock_Interruptor `(v  1 e 1 0 ]
 {
-"38
+"49
 } 0
-"58 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Main.c
+"62 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Main.c
 [v _isr_alta isr_alta `IIH(v  1 e 1 0 ]
 {
-"60
+"64
 } 0
 "140 C:\Users\LENOVO\Documents\Proyecto_Ztrack\Proyecto_Ztrack\Daikin_Monitor.X\Uart.c
 [v _Uart_ISR Uart_ISR `(v  1 e 1 0 ]

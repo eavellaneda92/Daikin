@@ -4626,15 +4626,16 @@ unsigned char __t3rd16on(void);
 # 34 "C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\\pic\\include/xc.h" 2 3
 # 16 "./Config.h" 2
 # 16 "./hc595.h" 2
-# 28 "./hc595.h"
-    unsigned int Buffer_595 = 0x0000;
+# 30 "./hc595.h"
+    extern volatile unsigned char Leds_595;
 
     void HC595_Init(void);
-    void HC595_Display(unsigned char Valve);
-    void HC595_Ubicacion(unsigned char Valve);
-    void HC595_Leds(unsigned char Valve);
-    void HC595_Refresh(void);
+    void HC595_Leds(unsigned char Valor);
+    void HC595_Send(unsigned char Segmentos,
+                    unsigned char Digito);
 # 2 "HC595.c" 2
+
+volatile unsigned char Leds_595 = 0;
 
 void HC595_Init(void) {
     TRISEbits.TRISE0 = 0;
@@ -4650,29 +4651,29 @@ void HC595_Init(void) {
     LATEbits.LATE2 = 1;
 }
 
-void HC595_Display(unsigned char Valve) {
-    Buffer_595 = Buffer_595 & 0xFF00;
-    Buffer_595 = Buffer_595 | Valve;
+
+void HC595_Leds(unsigned char Valor) {
+    Leds_595 = Valor & 0x0F;
 }
 
-void HC595_Ubicacion(unsigned char Valve) {
-    Buffer_595 = Buffer_595 & 0xF0FF;
-    Valve = Valve % 0xF;
-    Buffer_595 = Buffer_595 | ((unsigned int)Valve << 8);
-}
 
-void HC595_Leds(unsigned char Valve) {
-    Buffer_595 = Buffer_595 & 0x0FFF;
-    Valve = Valve % 0xF;
-    Buffer_595 = Buffer_595 | ((unsigned int)Valve << 12);
-}
-
-void HC595_Refresh(void) {
-    LATEbits.LATE2 = 0;
-    for (int i = 15; i >= 0; i--) {
+static void HC595_Byte(unsigned char Dato) {
+    for (unsigned char i = 0; i < 8; i++) {
         LATEbits.LATE0 = 0;
-        LATEbits.LATE1 = (Buffer_595 >> i) & 0x01;
+        LATEbits.LATE1 = (Dato & 0x80) ? 1 : 0;
+        Dato <<= 1;
         LATEbits.LATE0 = 1;
     }
+}
+
+
+
+
+
+
+void HC595_Send(unsigned char Segmentos, unsigned char Digito) {
+    LATEbits.LATE2 = 0;
+    HC595_Byte((unsigned char)((Leds_595 << 4) | (Digito & 0x0F)));
+    HC595_Byte(Segmentos);
     LATEbits.LATE2 = 1;
 }

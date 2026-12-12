@@ -477,150 +477,129 @@ Version 4.0 HI-TECH Software Intermediate Code
 "7001
 [; ;C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\pic\include\proc/pic18f4520.h: 7001: __asm("TOSU equ 0FFFh");
 [; <" TOSU equ 0FFFh ;# ">
-"28 ./hc595.h
-[; ;./hc595.h: 28:     unsigned int Buffer_595 = 0x0000;
-[v _Buffer_595 `ui ~T0 @X0 1 e ]
-[i _Buffer_595
--> -> 0 `i `ui
-]
 "3 HC595.c
-[; ;HC595.c: 3: void HC595_Init(void) {
+[; ;HC595.c: 3: volatile unsigned char Leds_595 = 0;
+[v _Leds_595 `Vuc ~T0 @X0 1 e ]
+[i _Leds_595
+-> -> 0 `i `uc
+]
+"5
+[; ;HC595.c: 5: void HC595_Init(void) {
 [v _HC595_Init `(v ~T0 @X0 1 ef ]
 {
 [e :U _HC595_Init ]
 [f ]
-"4
-[; ;HC595.c: 4:     TRISEbits.TRISE0 = 0;
-[e = . . _TRISEbits 0 0 -> -> 0 `i `uc ]
-"5
-[; ;HC595.c: 5:     TRISEbits.TRISE1 = 0;
-[e = . . _TRISEbits 0 1 -> -> 0 `i `uc ]
 "6
-[; ;HC595.c: 6:     TRISEbits.TRISE2 = 0;
-[e = . . _TRISEbits 0 2 -> -> 0 `i `uc ]
+[; ;HC595.c: 6:     TRISEbits.TRISE0 = 0;
+[e = . . _TRISEbits 0 0 -> -> 0 `i `uc ]
 "7
-[; ;HC595.c: 7:     TRISDbits.TRISD7 = 0;
-[e = . . _TRISDbits 0 7 -> -> 0 `i `uc ]
+[; ;HC595.c: 7:     TRISEbits.TRISE1 = 0;
+[e = . . _TRISEbits 0 1 -> -> 0 `i `uc ]
 "8
-[; ;HC595.c: 8:     LATEbits.LATE2 = 0;
-[e = . . _LATEbits 0 2 -> -> 0 `i `uc ]
+[; ;HC595.c: 8:     TRISEbits.TRISE2 = 0;
+[e = . . _TRISEbits 0 2 -> -> 0 `i `uc ]
 "9
-[; ;HC595.c: 9:     LATEbits.LATE0 = 0;
-[e = . . _LATEbits 0 0 -> -> 0 `i `uc ]
+[; ;HC595.c: 9:     TRISDbits.TRISD7 = 0;
+[e = . . _TRISDbits 0 7 -> -> 0 `i `uc ]
 "10
-[; ;HC595.c: 10:     LATEbits.LATE1 = 0;
-[e = . . _LATEbits 0 1 -> -> 0 `i `uc ]
+[; ;HC595.c: 10:     LATEbits.LATE2 = 0;
+[e = . . _LATEbits 0 2 -> -> 0 `i `uc ]
 "11
-[; ;HC595.c: 11:     LATDbits.LATD7 = 0;
-[e = . . _LATDbits 0 7 -> -> 0 `i `uc ]
+[; ;HC595.c: 11:     LATEbits.LATE0 = 0;
+[e = . . _LATEbits 0 0 -> -> 0 `i `uc ]
 "12
-[; ;HC595.c: 12:     _delay((unsigned long)((5)*(16000000UL/4000000.0)));
-[e ( __delay (1 -> * -> -> 5 `i `d / -> -> 16000000 `ul `d .4000000.0 `ul ]
+[; ;HC595.c: 12:     LATEbits.LATE1 = 0;
+[e = . . _LATEbits 0 1 -> -> 0 `i `uc ]
 "13
-[; ;HC595.c: 13:     LATDbits.LATD7 = 1;
-[e = . . _LATDbits 0 7 -> -> 1 `i `uc ]
+[; ;HC595.c: 13:     LATDbits.LATD7 = 0;
+[e = . . _LATDbits 0 7 -> -> 0 `i `uc ]
 "14
-[; ;HC595.c: 14:     LATEbits.LATE2 = 1;
-[e = . . _LATEbits 0 2 -> -> 1 `i `uc ]
+[; ;HC595.c: 14:     _delay((unsigned long)((5)*(16000000UL/4000000.0)));
+[e ( __delay (1 -> * -> -> 5 `i `d / -> -> 16000000 `ul `d .4000000.0 `ul ]
 "15
-[; ;HC595.c: 15: }
+[; ;HC595.c: 15:     LATDbits.LATD7 = 1;
+[e = . . _LATDbits 0 7 -> -> 1 `i `uc ]
+"16
+[; ;HC595.c: 16:     LATEbits.LATE2 = 1;
+[e = . . _LATEbits 0 2 -> -> 1 `i `uc ]
+"17
+[; ;HC595.c: 17: }
 [e :UE 281 ]
 }
-"17
-[; ;HC595.c: 17: void HC595_Display(unsigned char Valve) {
-[v _HC595_Display `(v ~T0 @X0 1 ef1`uc ]
-{
-[e :U _HC595_Display ]
-[v _Valve `uc ~T0 @X0 1 r1 ]
-[f ]
-"18
-[; ;HC595.c: 18:     Buffer_595 = Buffer_595 & 0xFF00;
-[e = _Buffer_595 & _Buffer_595 -> 65280 `ui ]
-"19
-[; ;HC595.c: 19:     Buffer_595 = Buffer_595 | Valve;
-[e = _Buffer_595 | _Buffer_595 -> _Valve `ui ]
 "20
-[; ;HC595.c: 20: }
-[e :UE 282 ]
-}
-"22
-[; ;HC595.c: 22: void HC595_Ubicacion(unsigned char Valve) {
-[v _HC595_Ubicacion `(v ~T0 @X0 1 ef1`uc ]
-{
-[e :U _HC595_Ubicacion ]
-[v _Valve `uc ~T0 @X0 1 r1 ]
-[f ]
-"23
-[; ;HC595.c: 23:     Buffer_595 = Buffer_595 & 0xF0FF;
-[e = _Buffer_595 & _Buffer_595 -> 61695 `ui ]
-"24
-[; ;HC595.c: 24:     Valve = Valve % 0xF;
-[e = _Valve -> % -> _Valve `i -> 15 `i `uc ]
-"25
-[; ;HC595.c: 25:     Buffer_595 = Buffer_595 | ((unsigned int)Valve << 8);
-[e = _Buffer_595 | _Buffer_595 << -> _Valve `ui -> 8 `i ]
-"26
-[; ;HC595.c: 26: }
-[e :UE 283 ]
-}
-"28
-[; ;HC595.c: 28: void HC595_Leds(unsigned char Valve) {
+[; ;HC595.c: 20: void HC595_Leds(unsigned char Valor) {
 [v _HC595_Leds `(v ~T0 @X0 1 ef1`uc ]
 {
 [e :U _HC595_Leds ]
-[v _Valve `uc ~T0 @X0 1 r1 ]
+[v _Valor `uc ~T0 @X0 1 r1 ]
 [f ]
+"21
+[; ;HC595.c: 21:     Leds_595 = Valor & 0x0F;
+[e = _Leds_595 -> & -> _Valor `i -> 15 `i `uc ]
+"22
+[; ;HC595.c: 22: }
+[e :UE 282 ]
+}
+"25
+[; ;HC595.c: 25: static void HC595_Byte(unsigned char Dato) {
+[v _HC595_Byte `(v ~T0 @X0 1 sf1`uc ]
+{
+[e :U _HC595_Byte ]
+[v _Dato `uc ~T0 @X0 1 r1 ]
+[f ]
+"26
+[; ;HC595.c: 26:     for (unsigned char i = 0; i < 8; i++) {
+{
+[v _i `uc ~T0 @X0 1 a ]
+[e = _i -> -> 0 `i `uc ]
+[e $ < -> _i `i -> 8 `i 284  ]
+[e $U 285  ]
+[e :U 284 ]
+{
+"27
+[; ;HC595.c: 27:         LATEbits.LATE0 = 0;
+[e = . . _LATEbits 0 0 -> -> 0 `i `uc ]
+"28
+[; ;HC595.c: 28:         LATEbits.LATE1 = (Dato & 0x80) ? 1 : 0;
+[e = . . _LATEbits 0 1 -> ? != & -> _Dato `i -> 128 `i -> 0 `i : -> 1 `i -> 0 `i `uc ]
 "29
-[; ;HC595.c: 29:     Buffer_595 = Buffer_595 & 0x0FFF;
-[e = _Buffer_595 & _Buffer_595 -> -> 4095 `i `ui ]
+[; ;HC595.c: 29:         Dato <<= 1;
+[e =<< _Dato -> -> 1 `i `uc ]
 "30
-[; ;HC595.c: 30:     Valve = Valve % 0xF;
-[e = _Valve -> % -> _Valve `i -> 15 `i `uc ]
+[; ;HC595.c: 30:         LATEbits.LATE0 = 1;
+[e = . . _LATEbits 0 0 -> -> 1 `i `uc ]
 "31
-[; ;HC595.c: 31:     Buffer_595 = Buffer_595 | ((unsigned int)Valve << 12);
-[e = _Buffer_595 | _Buffer_595 << -> _Valve `ui -> 12 `i ]
+[; ;HC595.c: 31:     }
+}
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `i -> 8 `i 284  ]
+[e :U 285 ]
+}
 "32
 [; ;HC595.c: 32: }
-[e :UE 284 ]
+[e :UE 283 ]
 }
-"34
-[; ;HC595.c: 34: void HC595_Refresh(void) {
-[v _HC595_Refresh `(v ~T0 @X0 1 ef ]
-{
-[e :U _HC595_Refresh ]
-[f ]
-"35
-[; ;HC595.c: 35:     LATEbits.LATE2 = 0;
-[e = . . _LATEbits 0 2 -> -> 0 `i `uc ]
-"36
-[; ;HC595.c: 36:     for (int i = 15; i >= 0; i--) {
-{
-[v _i `i ~T0 @X0 1 a ]
-[e = _i -> 15 `i ]
-[e $ >= _i -> 0 `i 286  ]
-[e $U 287  ]
-[e :U 286 ]
-{
-"37
-[; ;HC595.c: 37:         LATEbits.LATE0 = 0;
-[e = . . _LATEbits 0 0 -> -> 0 `i `uc ]
-"38
-[; ;HC595.c: 38:         LATEbits.LATE1 = (Buffer_595 >> i) & 0x01;
-[e = . . _LATEbits 0 1 -> & >> _Buffer_595 _i -> -> 1 `i `ui `uc ]
 "39
-[; ;HC595.c: 39:         LATEbits.LATE0 = 1;
-[e = . . _LATEbits 0 0 -> -> 1 `i `uc ]
+[; ;HC595.c: 39: void HC595_Send(unsigned char Segmentos, unsigned char Digito) {
+[v _HC595_Send `(v ~T0 @X0 1 ef2`uc`uc ]
+{
+[e :U _HC595_Send ]
+[v _Segmentos `uc ~T0 @X0 1 r1 ]
+[v _Digito `uc ~T0 @X0 1 r2 ]
+[f ]
 "40
-[; ;HC595.c: 40:     }
-}
-[e -- _i -> 1 `i ]
-[e $ >= _i -> 0 `i 286  ]
-[e :U 287 ]
-}
+[; ;HC595.c: 40:     LATEbits.LATE2 = 0;
+[e = . . _LATEbits 0 2 -> -> 0 `i `uc ]
 "41
-[; ;HC595.c: 41:     LATEbits.LATE2 = 1;
-[e = . . _LATEbits 0 2 -> -> 1 `i `uc ]
+[; ;HC595.c: 41:     HC595_Byte((unsigned char)((Leds_595 << 4) | (Digito & 0x0F)));
+[e ( _HC595_Byte (1 -> | << -> _Leds_595 `i -> 4 `i & -> _Digito `i -> 15 `i `uc ]
 "42
-[; ;HC595.c: 42: }
-[e :UE 285 ]
+[; ;HC595.c: 42:     HC595_Byte(Segmentos);
+[e ( _HC595_Byte (1 _Segmentos ]
+"43
+[; ;HC595.c: 43:     LATEbits.LATE2 = 1;
+[e = . . _LATEbits 0 2 -> -> 1 `i `uc ]
+"44
+[; ;HC595.c: 44: }
+[e :UE 287 ]
 }

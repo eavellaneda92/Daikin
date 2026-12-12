@@ -4626,7 +4626,7 @@ unsigned char __t3rd16on(void);
 # 34 "C:/Program Files/Microchip/MPLABX/v6.15/packs/Microchip/PIC18Fxxxx_DFP/1.4.151/xc8\\pic\\include/xc.h" 2 3
 # 16 "./Config.h" 2
 # 15 "./Display.h" 2
-# 35 "./Display.h"
+# 42 "./Display.h"
     unsigned char D_Numero[10] = {
         0b00111111,
         0b00000110,
@@ -4666,37 +4666,82 @@ unsigned char __t3rd16on(void);
     };
 
     unsigned char D_DEFROST[4] = {
-        0b00111101,
-        0b01001111,
-        0b01000111,
-        0b00000111
+        0b01011110,
+        0b01111001,
+        0b01110001,
+        0b00110001
     };
+
+    unsigned char D_RUN[4] = {
+        0b00000000,
+        0b00110001,
+        0b00111110,
+        0b00110111
+    };
+
+    unsigned char D_SP[4] = {
+        0b00000000,
+        0b00000000,
+        0b01101101,
+        0b01110011
+    };
+
+    unsigned char D_POWER_OFF[4] = {
+        0b00000000,
+        0b00111111,
+        0b01110001,
+        0b01110001
+    };
+
 
     unsigned char D_Negativo = 0b01000000;
     unsigned char D_Clear = 0b00000000;
 
-    unsigned char Show_Display[4];
 
-    unsigned char Display_Vector = 0;
-    unsigned char Flag_Display = 0;
+    volatile unsigned char Show_Display[4];
 
-
-    void Display_Print(void);
-    void Display_Upload(float Valor);
     void Display_Init(void);
-    void Display_Write(char Indicador);
-    void Display_Duration(unsigned int Ton);
+    void Display_ISR(void);
+    void Display_Upload(float Valor);
 # 2 "Display.c" 2
 # 1 "./hc595.h" 1
-# 28 "./hc595.h"
-    unsigned int Buffer_595 = 0x0000;
+# 30 "./hc595.h"
+    extern volatile unsigned char Leds_595;
 
     void HC595_Init(void);
-    void HC595_Display(unsigned char Valve);
-    void HC595_Ubicacion(unsigned char Valve);
-    void HC595_Leds(unsigned char Valve);
-    void HC595_Refresh(void);
+    void HC595_Leds(unsigned char Valor);
+    void HC595_Send(unsigned char Segmentos,
+                    unsigned char Digito);
 # 3 "Display.c" 2
+# 1 "./Reefer.h" 1
+# 23 "./Reefer.h"
+    unsigned char IMEI[20];
+
+    unsigned char Reefer_Power = 1;
+    unsigned char Reefer_Celcius = 1;
+    float Reefer_Setpoint = 0;
+    float Reefer_Suministro = 0;
+    float Reefer_Retorno = 0;
+    float Reefer_Evaporador = 0;
+    float Reefer_Aux_Setpoint = 0;
+
+    unsigned char Config_T_Init = 0;
+    unsigned char Config_F_Init = 0;
+
+    void Config_Init(void);
+    void Set_SP(float Valor);
+    float Get_SP(void);
+    void Set_Power_On(void);
+    void Set_Power_Off(void);
+    unsigned char Get_Power(void);
+    void Set_Tipo(unsigned char Tipo);
+    unsigned char Get_Tipo(void);
+    void Set_IMEI(unsigned char *Data);
+    void Get_IMEI(void);
+
+    unsigned char EEPROM_Read(unsigned char Dir);
+    void EEPROM_Write(unsigned char Dir, unsigned char Dato);
+# 4 "Display.c" 2
 
 void Display_Init(void) {
 
@@ -4718,83 +4763,39 @@ void Display_Init(void) {
     T0CONbits.TMR0ON = 1;
 }
 
-void Display_Duration(unsigned int Ton){
+static void Display_Duration(unsigned int Ton){
     Ton = 65535 - Ton;
     TMR0H = (Ton >> 8) & 0xFF;
     TMR0L = (Ton & 0xFF);
 }
 
-void Display_Print(void) {
-    if(Flag_Display == 1){
 
-        if(Display_Vector == 0){
-            Display_Write(1);
-            Display_Duration(2000);
-            HC595_Ubicacion(0b0001);
-            HC595_Refresh();
-        }
 
-        if(Display_Vector == 1){
-            HC595_Display(D_Clear);
-            HC595_Ubicacion(0b0000);
-            HC595_Refresh();
-            Display_Duration(50);
-        }
 
-        if(Display_Vector == 2){
-            Display_Write(2);
-            HC595_Ubicacion(0b0010);
-            HC595_Refresh();
-            Display_Duration(2000);
-        }
 
-        if(Display_Vector == 3){
-            HC595_Ubicacion(0b0000);
-            HC595_Display(D_Clear);
-            HC595_Refresh();
-            Display_Duration(50);
-        }
 
-        if(Display_Vector == 4){
-            Display_Write(3);
-            HC595_Ubicacion(0b0100);
-            HC595_Refresh();
-            Display_Duration(2000);
-        }
 
-        if(Display_Vector == 5){
-            HC595_Display(D_Clear);
-            HC595_Ubicacion(0b0000);
-            HC595_Refresh();
-            Display_Duration(50);
-        }
+void Display_ISR(void) {
+    static unsigned char Paso = 0;
 
-        if(Display_Vector == 6){
-            Display_Write(4);
-            HC595_Ubicacion(0b1000);
-            HC595_Refresh();
-            Display_Duration(2000);
-        }
+    if (Paso & 0x01) {
 
-        if(Display_Vector == 7){
-            HC595_Display(D_Clear);
-            HC595_Ubicacion(0b0000);
-            HC595_Refresh();
-            Display_Duration(50);
-        }
-        Display_Vector++;
-        if(Display_Vector >= 8) Display_Vector = 0;
-        Flag_Display = 0;
+        Display_Duration(100);
+        HC595_Send(D_Clear, 0b0000);
+    } else {
+
+        unsigned char d = Paso >> 1;
+        Display_Duration(925);
+        HC595_Send(Show_Display[d], (unsigned char)(1 << d));
     }
-}
-
-void Display_Write(char Indicador){
-    HC595_Display(Show_Display[Indicador - 1]);
-    HC595_Refresh();
+    Paso = (Paso + 1) & 0x07;
 }
 
 void Display_Upload(float Valor){
     if(Valor >= -99 && Valor <= 99){
+        if(Reefer_Celcius == 0){
+            Valor = Valor * 9 / 5 + 32;
+        }
         float Aux = Valor * 10;
         if(Aux < 0) Aux = -Aux;
         unsigned int VAux = (unsigned int)Aux;

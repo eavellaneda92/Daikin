@@ -4,4 +4,8 @@ Config.h  \
 Display.h  \
 Control.h  \
 hc595.h  \
-Uart.h 
+Uart.h  \
+Adc.h  \
+NTC.h  \
+Reefer.h  \
+Keypad.h 

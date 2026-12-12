@@ -13,9 +13,16 @@ extern "C" {
 #endif
 #include "Config.h"
 
-/* Tiempos en us: Timer0 con prescaler 1:4 a 16 MHz -> 1 tick = 1 us */
-#define T_ON_SEG 2000   // 10 ms encendido por digito
-#define T_OFF_SEG 50   // 1 ms apagado entre digitos   
+    /* Tiempos en us: Timer0 con prescaler 1:4 a 16 MHz -> 1 tick = 1 us */
+    /* 4 x (925 + 100) us = 4.1 ms -> ~244 Hz de refresco */
+#define T_ON_SEG 925     // us encendido por digito
+#define T_OFF_SEG 100    // us apagado entre digitos (anti-ghosting)
+
+    /* La ISR del display tarda ~60-80 us (envio de 16 bits al 595): ningun
+     * tiempo puede ser menor, o el Timer0 se desborda antes de salir de ella */
+#if (T_OFF_SEG < 100) || (T_ON_SEG < 100)
+#error "T_ON_SEG y T_OFF_SEG deben ser >= 100 us"
+#endif
 
 #define D_A LATDbits.LATD0
 #define D_B LATDbits.LATD1
@@ -64,37 +71,53 @@ extern "C" {
     };
 
     unsigned char D_CONFIG[4] = {
-        0b01011011,
-        0b01001111,
-        0b00001111,
+        0b01011011, //S
+        0b01001111, //E
+        0b00001111, //t
         0b10000000
     };
 
     unsigned char D_DEFROST[4] = {
-        0b00111101,
-        0b01001111,
-        0b01000111,
-        0b00000111
+        0b01011110, //d
+        0b01111001, //E
+        0b01110001, //F
+        0b00110001 //R
+    };
+
+    unsigned char D_RUN[4] = {
+        0b00000000, //
+        0b00110001, //r
+        0b00111110, //U
+        0b00110111 //N
+    };
+
+    unsigned char D_SP[4] = {
+        0b00000000, //
+        0b00000000, //
+        0b01101101, //S
+        0b01110011 //P
     };
     
+    unsigned char D_POWER_OFF[4] = {
+        0b00000000, //
+        0b00111111, //O
+        0b01110001, //F
+        0b01110001 //F
+    };
+
+
     unsigned char D_Negativo = 0b01000000;
     unsigned char D_Clear = 0b00000000;
 
-    unsigned char Show_Display[4];
+    /* Lo que se muestra en cada digito. Lo escribe el main, lo lee la ISR */
+    volatile unsigned char Show_Display[4];
 
-    unsigned char Display_Vector = 0;
-    unsigned char Flag_Display = 0;
-
-
-    void Display_Print(void);
-    void Display_Upload(float Valor);
     void Display_Init(void);
-    void Display_Write(char Indicador);
-    void Display_Duration(unsigned int Ton);
+    void Display_ISR(void); /* llamar en isr_baja con TMR0IF */
+    void Display_Upload(float Valor); /* desde el main */
 
 #ifdef	__cplusplus
 }
 #endif
 
 #endif	/* DISPLAY_H */
-

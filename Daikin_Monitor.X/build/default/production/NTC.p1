@@ -1,0 +1,191 @@
+Version 4.0 HI-TECH Software Intermediate Code
+"8 NTC.c
+[; ;NTC.c: 8: static const uint16_t NTC_Tabla[91] = {
+[v _NTC_Tabla `Cus ~T0 @X0 -> 91 `i s ]
+[i _NTC_Tabla
+:U ..
+-> -> 52810 `l `us
+-> -> 49850 `l `us
+-> -> 47070 `l `us
+-> -> 44460 `l `us
+-> -> 42020 `l `us
+-> -> 39720 `l `us
+-> -> 37560 `l `us
+-> -> 35530 `l `us
+-> -> 33630 `l `us
+-> -> 31830 `i `us
+-> -> 30150 `i `us
+-> -> 28560 `i `us
+-> -> 27060 `i `us
+-> -> 25660 `i `us
+-> -> 24330 `i `us
+-> -> 23080 `i `us
+-> -> 21910 `i `us
+-> -> 20800 `i `us
+-> -> 19750 `i `us
+-> -> 18760 `i `us
+-> -> 17830 `i `us
+-> -> 16950 `i `us
+-> -> 16120 `i `us
+-> -> 15330 `i `us
+-> -> 14590 `i `us
+-> -> 13880 `i `us
+-> -> 13220 `i `us
+-> -> 12590 `i `us
+-> -> 11990 `i `us
+-> -> 11430 `i `us
+-> -> 10890 `i `us
+-> -> 10390 `i `us
+-> -> 9909 `i `us
+-> -> 9454 `i `us
+-> -> 9023 `i `us
+-> -> 8614 `i `us
+-> -> 8226 `i `us
+-> -> 7857 `i `us
+-> -> 7508 `i `us
+-> -> 7176 `i `us
+-> -> 6860 `i `us
+-> -> 6560 `i `us
+-> -> 6275 `i `us
+-> -> 6004 `i `us
+-> -> 5747 `i `us
+-> -> 5501 `i `us
+-> -> 5268 `i `us
+-> -> 5046 `i `us
+-> -> 4834 `i `us
+-> -> 4633 `i `us
+-> -> 4441 `i `us
+-> -> 4258 `i `us
+-> -> 4083 `i `us
+-> -> 3917 `i `us
+-> -> 3758 `i `us
+-> -> 3607 `i `us
+-> -> 3463 `i `us
+-> -> 3325 `i `us
+-> -> 3193 `i `us
+-> -> 3068 `i `us
+-> -> 2948 `i `us
+-> -> 2833 `i `us
+-> -> 2724 `i `us
+-> -> 2619 `i `us
+-> -> 2519 `i `us
+-> -> 2423 `i `us
+-> -> 2331 `i `us
+-> -> 2244 `i `us
+-> -> 2160 `i `us
+-> -> 2080 `i `us
+-> -> 2003 `i `us
+-> -> 1929 `i `us
+-> -> 1859 `i `us
+-> -> 1791 `i `us
+-> -> 1727 `i `us
+-> -> 1665 `i `us
+-> -> 1605 `i `us
+-> -> 1548 `i `us
+-> -> 1493 `i `us
+-> -> 1441 `i `us
+-> -> 1390 `i `us
+-> -> 1342 `i `us
+-> -> 1296 `i `us
+-> -> 1251 `i `us
+-> -> 1208 `i `us
+-> -> 1167 `i `us
+-> -> 1128 `i `us
+-> -> 1090 `i `us
+-> -> 1054 `i `us
+-> -> 1018 `i `us
+-> -> 985 `i `us
+..
+]
+"28
+[; ;NTC.c: 28: float NTC_Temperatura(uint16_t Adc) {
+[v _NTC_Temperatura `(f ~T0 @X0 1 ef1`us ]
+{
+[e :U _NTC_Temperatura ]
+[v _Adc `us ~T0 @X0 1 r1 ]
+[f ]
+"29
+[; ;NTC.c: 29:     uint32_t R;
+[v _R `ul ~T0 @X0 1 a ]
+"30
+[; ;NTC.c: 30:     uint8_t Bajo, Alto, Medio;
+[v _Bajo `uc ~T0 @X0 1 a ]
+[v _Alto `uc ~T0 @X0 1 a ]
+[v _Medio `uc ~T0 @X0 1 a ]
+"31
+[; ;NTC.c: 31:     uint16_t R_alta, R_baja;
+[v _R_alta `us ~T0 @X0 1 a ]
+[v _R_baja `us ~T0 @X0 1 a ]
+"33
+[; ;NTC.c: 33:     if (Adc >= 1015) return 999.0f;
+[e $ ! >= -> _Adc `ui -> -> 1015 `i `ui 2  ]
+[e ) -> .999.0 `f ]
+[e $UE 1  ]
+[e :U 2 ]
+"34
+[; ;NTC.c: 34:     if (Adc <= 50) return -999.0f;
+[e $ ! <= -> _Adc `ui -> -> 50 `i `ui 3  ]
+[e ) -U -> .999.0 `f ]
+[e $UE 1  ]
+[e :U 3 ]
+"37
+[; ;NTC.c: 37:     R = (2000UL * (uint32_t)Adc + (1024UL - Adc) / 2UL) / (1024UL - Adc);
+[e = _R / + * -> 2000 `ul -> _Adc `ul / - -> 1024 `ul -> _Adc `ul -> 2 `ul - -> 1024 `ul -> _Adc `ul ]
+"39
+[; ;NTC.c: 39:     if (R >= NTC_Tabla[0]) return (float)(-40);
+[e $ ! >= _R -> *U + &U _NTC_Tabla * -> -> -> 0 `i `ui `ux -> -> # *U &U _NTC_Tabla `ui `ux `ul 4  ]
+[e ) -> -U -> 40 `i `f ]
+[e $UE 1  ]
+[e :U 4 ]
+"40
+[; ;NTC.c: 40:     if (R <= NTC_Tabla[91 - 1]) return (float)((-40) + 91 - 1);
+[e $ ! <= _R -> *U + &U _NTC_Tabla * -> -> - -> 91 `i -> 1 `i `ui `ux -> -> # *U &U _NTC_Tabla `ui `ux `ul 5  ]
+[e ) -> - + -U -> 40 `i -> 91 `i -> 1 `i `f ]
+[e $UE 1  ]
+[e :U 5 ]
+"43
+[; ;NTC.c: 43:     Bajo = 0;
+[e = _Bajo -> -> 0 `i `uc ]
+"44
+[; ;NTC.c: 44:     Alto = 91 - 1;
+[e = _Alto -> - -> 91 `i -> 1 `i `uc ]
+"45
+[; ;NTC.c: 45:     while ((uint8_t)(Alto - Bajo) > 1) {
+[e $U 6  ]
+[e :U 7 ]
+{
+"46
+[; ;NTC.c: 46:         Medio = (uint8_t)((Bajo + Alto) / 2);
+[e = _Medio -> / + -> _Bajo `i -> _Alto `i -> 2 `i `uc ]
+"47
+[; ;NTC.c: 47:         if (R <= NTC_Tabla[Medio]) Bajo = Medio;
+[e $ ! <= _R -> *U + &U _NTC_Tabla * -> _Medio `ux -> -> # *U &U _NTC_Tabla `ui `ux `ul 9  ]
+[e = _Bajo _Medio ]
+[e $U 10  ]
+"48
+[; ;NTC.c: 48:         else Alto = Medio;
+[e :U 9 ]
+[e = _Alto _Medio ]
+[e :U 10 ]
+"49
+[; ;NTC.c: 49:     }
+}
+[e :U 6 ]
+"45
+[; ;NTC.c: 45:     while ((uint8_t)(Alto - Bajo) > 1) {
+[e $ > -> -> - -> _Alto `i -> _Bajo `i `uc `i -> 1 `i 7  ]
+[e :U 8 ]
+"51
+[; ;NTC.c: 51:     R_alta = NTC_Tabla[Bajo];
+[e = _R_alta *U + &U _NTC_Tabla * -> _Bajo `ux -> -> # *U &U _NTC_Tabla `ui `ux ]
+"52
+[; ;NTC.c: 52:     R_baja = NTC_Tabla[Alto];
+[e = _R_baja *U + &U _NTC_Tabla * -> _Alto `ux -> -> # *U &U _NTC_Tabla `ui `ux ]
+"54
+[; ;NTC.c: 54:     return (float)((-40) + (int8_t)Bajo)
+[e ) + -> + -U -> 40 `i -> -> _Bajo `c `i `f / -> - -> _R_alta `ui -> -> _R `us `ui `f -> - -> _R_alta `ui -> _R_baja `ui `f ]
+[e $UE 1  ]
+"56
+[; ;NTC.c: 56: }
+[e :UE 1 ]
+}

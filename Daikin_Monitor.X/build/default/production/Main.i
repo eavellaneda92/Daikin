@@ -9,8 +9,8 @@
 # 1 "Main.c" 2
 # 10 "Main.c"
 #pragma config OSC = HS
-#pragma config FCMEN = ON
-#pragma config IESO = ON
+#pragma config FCMEN = OFF
+#pragma config IESO = OFF
 
 
 #pragma config PWRT = ON
@@ -4663,7 +4663,7 @@ unsigned char __t3rd16on(void);
 # 16 "./Config.h" 2
 # 48 "Main.c" 2
 # 1 "./Display.h" 1
-# 35 "./Display.h"
+# 42 "./Display.h"
     unsigned char D_Numero[10] = {
         0b00111111,
         0b00000110,
@@ -4703,26 +4703,43 @@ unsigned char __t3rd16on(void);
     };
 
     unsigned char D_DEFROST[4] = {
-        0b00111101,
-        0b01001111,
-        0b01000111,
-        0b00000111
+        0b01011110,
+        0b01111001,
+        0b01110001,
+        0b00110001
     };
+
+    unsigned char D_RUN[4] = {
+        0b00000000,
+        0b00110001,
+        0b00111110,
+        0b00110111
+    };
+
+    unsigned char D_SP[4] = {
+        0b00000000,
+        0b00000000,
+        0b01101101,
+        0b01110011
+    };
+
+    unsigned char D_POWER_OFF[4] = {
+        0b00000000,
+        0b00111111,
+        0b01110001,
+        0b01110001
+    };
+
 
     unsigned char D_Negativo = 0b01000000;
     unsigned char D_Clear = 0b00000000;
 
-    unsigned char Show_Display[4];
 
-    unsigned char Display_Vector = 0;
-    unsigned char Flag_Display = 0;
+    volatile unsigned char Show_Display[4];
 
-
-    void Display_Print(void);
-    void Display_Upload(float Valor);
     void Display_Init(void);
-    void Display_Write(char Indicador);
-    void Display_Duration(unsigned int Ton);
+    void Display_ISR(void);
+    void Display_Upload(float Valor);
 # 49 "Main.c" 2
 # 1 "./Control.h" 1
 # 30 "./Control.h"
@@ -4739,7 +4756,22 @@ unsigned char __t3rd16on(void);
     void Clock_System(void);
 
     void LED_Init(void);
-# 51 "./Control.h"
+# 53 "./Control.h"
+    void Config_Tick100ms(void);
+    void Config_Tecla_Set(void);
+    void Config_Tecla_Up(void);
+    void Config_Tecla_Down(void);
+    void Config_Cambiar(signed char Paso);
+    void Config_Enter_Corto(void);
+    void Config_Enter_Largo(void);
+    void Config_Tecla_Power(void);
+    void Config_Tecla_Vista(void);
+    void Config_Tecla_Defrost(void);
+
+
+    void Control_Task(void);
+    void Control_Apagar_Todo(void);
+
     char Old_State = 100;
     char State_Proceso = 0;
     void Print_State(void);
@@ -4751,7 +4783,7 @@ unsigned char __t3rd16on(void);
 
     char V_Run = 0;
     char T_Run = 0;
-# 73 "./Control.h"
+# 110 "./Control.h"
     void Relay_Init(void);
     void Set_Port_Rele(unsigned char Valor);
 
@@ -4759,14 +4791,13 @@ unsigned char __t3rd16on(void);
     unsigned char Rele_paso = 0;
 # 50 "Main.c" 2
 # 1 "./hc595.h" 1
-# 28 "./hc595.h"
-    unsigned int Buffer_595 = 0x0000;
+# 30 "./hc595.h"
+    extern volatile unsigned char Leds_595;
 
     void HC595_Init(void);
-    void HC595_Display(unsigned char Valve);
-    void HC595_Ubicacion(unsigned char Valve);
-    void HC595_Leds(unsigned char Valve);
-    void HC595_Refresh(void);
+    void HC595_Leds(unsigned char Valor);
+    void HC595_Send(unsigned char Segmentos,
+                    unsigned char Digito);
 # 51 "Main.c" 2
 # 1 "./Uart.h" 1
 # 63 "./Uart.h"
@@ -4811,6 +4842,77 @@ uint8_t Uart_ReadLine(char *Destino, uint8_t Max);
 uint8_t Uart_GetCommand(uint8_t *Destino, uint8_t Max);
 void Uart_ClearRx(void);
 # 52 "Main.c" 2
+# 1 "./Adc.h" 1
+# 48 "./Adc.h"
+extern volatile uint8_t Flag_ADC;
+
+
+extern uint16_t ADC_Buffer[4][10];
+
+
+extern uint16_t ADC_Valor[4];
+
+
+extern uint8_t ADC_Nuevo;
+
+void ADC_Init(void);
+void ADC_Start(void);
+uint8_t ADC_Task(void);
+uint16_t ADC_GetValor(uint8_t Canal);
+float ADC_GetVoltaje(uint8_t Canal);
+# 53 "Main.c" 2
+# 1 "./NTC.h" 1
+# 44 "./NTC.h"
+float NTC_Temperatura(uint16_t Adc);
+# 54 "Main.c" 2
+# 1 "./Reefer.h" 1
+# 23 "./Reefer.h"
+    unsigned char IMEI[20];
+
+    unsigned char Reefer_Power = 1;
+    unsigned char Reefer_Celcius = 1;
+    float Reefer_Setpoint = 0;
+    float Reefer_Suministro = 0;
+    float Reefer_Retorno = 0;
+    float Reefer_Evaporador = 0;
+    float Reefer_Aux_Setpoint = 0;
+
+    unsigned char Config_T_Init = 0;
+    unsigned char Config_F_Init = 0;
+
+    void Config_Init(void);
+    void Set_SP(float Valor);
+    float Get_SP(void);
+    void Set_Power_On(void);
+    void Set_Power_Off(void);
+    unsigned char Get_Power(void);
+    void Set_Tipo(unsigned char Tipo);
+    unsigned char Get_Tipo(void);
+    void Set_IMEI(unsigned char *Data);
+    void Get_IMEI(void);
+
+    unsigned char EEPROM_Read(unsigned char Dir);
+    void EEPROM_Write(unsigned char Dir, unsigned char Dato);
+# 55 "Main.c" 2
+# 1 "./Keypad.h" 1
+# 43 "./Keypad.h"
+    char Menu_Estado = 0;
+# 61 "./Keypad.h"
+    void Config_Tecla_Set(void);
+    void Config_Tecla_Up(void);
+    void Config_Tecla_Down(void);
+    void Config_Enter_Corto(void);
+    void Config_Enter_Largo(void);
+    void Config_Tecla_Power(void);
+    void Config_Tecla_Vista(void);
+
+
+    void Keypad_Init(void);
+    void Keypad_Tick10ms(void);
+    void Keypad_Get(void);
+    void Keypad_Push(void);
+    unsigned char Keypad_Activa(void);
+# 56 "Main.c" 2
 
 
 
@@ -4823,8 +4925,8 @@ void __attribute__((picinterrupt(("high_priority")))) isr_alta(void){
 
 void __attribute__((picinterrupt(("low_priority")))) isr_baja(void){
     if(INTCONbits.TMR0IF){
-        Flag_Display = 1;
         INTCONbits.TMR0IF = 0;
+        Display_ISR();
     }
     if(PIR1bits.TMR2IF){
         Clock_Interruptor();
@@ -4834,9 +4936,11 @@ void __attribute__((picinterrupt(("low_priority")))) isr_baja(void){
 
 void main(void) {
     CMCON = 0x07;
-    ADCON1bits.PCFG = 0x0F;
+    ADC_Init();
+    ADC_Start();
     Display_Init();
     HC595_Init();
+    Keypad_Init();
 
     LED_Init();
     Clock_Init();
@@ -4847,19 +4951,24 @@ void main(void) {
     Uart_Init(9600);
     INTCONbits.GIE = 1;
     INTCONbits.PEIE = 1;
-    State_Proceso = 1;
+    State_Proceso = 2;
 
-    Uart_WriteLine("Daikin Monitor listo");
-    Uart_WriteString("Baud real: ");
-    Uart_WriteULong(Uart_GetBaudReal());
-    Uart_WriteString("  error: ");
-    Uart_WriteInt(Uart_GetBaudError());
-    Uart_WriteLine(" /1000");
+
     Relay_Init();
+
     while (1) {
-        Display_Print();
         Clock_System();
         Print_State();
+        Config_Init();
+        Keypad_Get();
+        Keypad_Push();
+        if(ADC_Task()){
+
+            Reefer_Suministro = NTC_Temperatura(ADC_Valor[0]);
+            Reefer_Retorno = NTC_Temperatura(ADC_Valor[1]);
+            Reefer_Evaporador = NTC_Temperatura(ADC_Valor[2]);
+
+        }
 
         if(Flag_Uart){
             Rx_Largo = Uart_GetCommand(Rx_Comando, sizeof(Rx_Comando));
@@ -4869,13 +4978,6 @@ void main(void) {
             Uart_WriteString("): ");
             Uart_WriteBuffer(Rx_Comando, Rx_Largo);
             Uart_WriteLine("");
-        }
-
-        if(Rele_Test_Tiempo >= 2){
-            if(Rele_paso == 0b11111111) Rele_paso = 0;
-            Rele_paso = (Rele_paso << 1) | 1;
-            Set_Port_Rele(Rele_paso);
-            Rele_Test_Tiempo = 0;
         }
         __asm(" clrwdt");
     }
